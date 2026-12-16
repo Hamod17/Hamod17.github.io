@@ -597,7 +597,7 @@ function mpBroadcast(m){if(MP)MP.conns.forEach(c=>{try{c.send(m)}catch(e){}})}
 function mpRoster(){mpBroadcast({t:"roster",players:MP.players});mpRefresh()}
 function mpRefresh(){
   if(!MP)return;
-  if(MP.screen==="lobby")mpLobby();
+if(!MP.host&&MP.live&&(MP.screen==="join"||MP.screen==="msg"||MP.screen===""))mpLobby();else if(MP.screen==="lobby")mpLobby();
   else if(MP.screen==="wait")mpWait();
   mpCheck();
 }
