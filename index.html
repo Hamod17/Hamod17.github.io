@@ -72,6 +72,12 @@ html[lang=ar] .logo{letter-spacing:0;font-weight:900;font-size:clamp(2.2rem,9vw,
 ul.rules{line-height:1.8;padding-inline-start:22px}
 .shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
 .item{text-align:center}.item .ic{font-size:2.4rem}
+.boxes{display:flex;gap:12px;justify-content:center;margin:8px 0}
+.bx{font:inherit;font-size:2.4rem;font-weight:bold;min-width:96px;min-height:84px;border-radius:16px;border:3px solid var(--line);background:#ffffff1c;color:#fff;cursor:pointer;transition:.15s}
+.bx:hover:not(:disabled){transform:translateY(-4px);background:#ffffff38}
+.bx:disabled{cursor:default;font-size:1.1rem;opacity:.55}
+.bx.plus{background:var(--green);color:#073}.bx.minus{background:var(--red);color:#fff}.bx.zero{background:#ffffff30}
+.bx.pick{opacity:1;border-color:#fff;transform:scale(1.08)}
 </style>
 </head>
 <body>
@@ -296,6 +302,7 @@ function rules(){
   <li>💎 Gems buy things in the 🛒 shop: hearts, free hints, time freezes and avatars. The first time you clear a step you also win bonus gems.</li>
   <li>★ Every step gives <b>1 to 3 stars</b>. Get every question right for 3 stars. Replay a step any time to win more stars. New questions every time!</li>
   <li>👾 Defeat a boss: <b>VICTORY MATH!</b> and <b>+500 bonus points</b>. Get <b>10/10</b> to earn <b>YOU ARE ISAAC NEWTON</b> 🍎.</li>
+  <li>🎁 After every correct answer, pick one of <b>3 mystery boxes</b>. It can give you points, take a few away, or hold nothing.</li>
   <li>⌨️ On a keyboard: press <b>1–4</b> to answer, <b>H</b> for a hint and <b>Enter</b> for Next. 🔊 Tap the speaker to turn sound off.</li>
   <li>🏅 Collect all <b>27 badges</b>. Your progress is saved automatically in this browser.</li>`;
   const ar=`<li><b>3 عوالم</b> (الصف الأول والثاني والثالث)، في كل عالم <b>8 خطوات</b>. الخطوات 1–7 فيها <b>4 أسئلة</b>. الخطوة 8 هي <b>معركة الزعيم</b> وفيها <b>10 أسئلة</b>. المجموع <b>114 سؤالاً</b>.</li>
@@ -308,6 +315,7 @@ function rules(){
   <li>💎 الجواهر تشتري من 🛒 المتجر: قلوباً وتلميحات مجانية وتجميد الوقت وشخصيات. عند اجتياز كل خطوة لأول مرة تربح جواهر إضافية.</li>
   <li>★ كل خطوة تعطيك <b>من نجمة إلى 3 نجوم</b>. أجب عن كل الأسئلة بشكل صحيح لتنال 3 نجوم. أعد اللعب لتحسين نجومك. الأسئلة جديدة في كل مرة!</li>
   <li>👾 اهزم الزعيم: <b>نصر الرياضيات!</b> و<b>+500 نقطة مكافأة</b>. احصل على <b>10/10</b> لتنال وسام <b>أنت إسحاق نيوتن</b> 🍎.</li>
+  <li>🎁 بعد كل إجابة صحيحة اختر واحداً من <b>3 صناديق غامضة</b>. قد يعطيك نقاطاً، أو يأخذ منك بعضها، أو يكون فارغاً.</li>
   <li>⌨️ على لوحة المفاتيح: اضغط <b>1–4</b> للإجابة، و<b>H</b> للتلميح، و<b>Enter</b> للتالي. 🔊 اضغط على السماعة لإيقاف الصوت.</li>
   <li>🏅 اجمع كل الأوسمة الـ <b>27</b>. يُحفظ تقدمك تلقائياً في هذا المتصفح.</li>`;
   app.innerHTML=`${hud()}<h1 class="center">📜 ${T("Rules","القواعد")}</h1><div class="card"><ul class="rules">${T(en,ar)}</ul></div>
@@ -439,7 +447,23 @@ function answer(k){
   $("msg").textContent=m;save();updateHud();
   const last=G.i===G.qs.length-1,dead=S.hearts<=0;
   $("tools").style.display="none";
-  $("nextwrap").innerHTML=`<button class="btn green" onclick="${dead?"fail()":last?"finish()":"nextQ()"}">${dead?T("Continue","متابعة"):last?T("Finish ➜","إنهاء ⬅"):T("Next ➜","التالي ⬅")}</button>`;
+  const nb=`<button class="btn green go" onclick="${dead?"fail()":last?"finish()":"nextQ()"}">${dead?T("Continue","متابعة"):last?T("Finish ➜","إنهاء ⬅"):T("Next ➜","التالي ⬅")}</button>`;
+  if(ok){G.nxt=nb;showBoxes()}else $("nextwrap").innerHTML=nb;
+}
+/* 3 mystery boxes after every correct answer: each one is plus, minus or nothing */
+function boxVal(){const r=Math.random();return r<.6?(Math.random()<.5?50:100):r<.8?0:(Math.random()<.5?-25:-50)}
+const boxTxt=v=>v>0?`➕ ${v}`:v<0?`➖ ${-v}`:`🫥 ${T("Nothing","لا شيء")}`;
+function showBoxes(){
+  G.box=[boxVal(),boxVal(),boxVal()];G.picked=false;
+  $("nextwrap").innerHTML=`<p><b>🎁 ${T("Pick a mystery box!","اختر صندوقاً غامضاً!")}</b></p><div class="boxes">${[0,1,2].map(i=>`<button class="bx" id="bx${i}" onclick="pickBox(${i})" aria-label="${T("Box","صندوق")} ${i+1}">🎁</button>`).join("")}</div>`;
+}
+function pickBox(i){
+  if(!G||G.picked)return;G.picked=true;
+  const v=G.box[i];S.points=Math.max(0,S.points+v);save();updateHud();
+  G.box.forEach((x,k)=>{const b=$("bx"+k);b.disabled=true;b.textContent=boxTxt(x);b.classList.add(x>0?"plus":x<0?"minus":"zero");if(k===i)b.classList.add("pick")});
+  if(v>0)sfx.ok();else if(v<0)sfx.bad();
+  $("msg").textContent=v>0?T(`🎁 Lucky! +${v} points`,`🎁 محظوظ! +${v} نقطة`):v<0?T(`🎁 Oh no! −${-v} points`,`🎁 يا للأسف! −${-v} نقطة`):T("🎁 Nothing inside this time","🎁 الصندوق فارغ هذه المرة");
+  $("nextwrap").insertAdjacentHTML("beforeend",G.nxt);
 }
 function nextQ(){G.i++;showQ()}
 function quit(){
@@ -494,7 +518,7 @@ document.addEventListener("keydown",e=>{
   if(/^[1-4]$/.test(k)){const b=$("o"+(k-1));if(b&&!b.disabled)answer(k-1)}
   else if(k==="h"||k==="H")hint();
   else if((k==="Enter"||k===" ")&&!(e.target&&e.target.tagName==="BUTTON")){
-    const n=document.querySelector("#nextwrap button");if(n){e.preventDefault();n.click()}
+    const n=document.querySelector("#nextwrap .go");if(n){e.preventDefault();n.click()}
   }
 });
 home();
