@@ -7,6 +7,7 @@ function ownerAll(){
     try{ensureOwnerBadge()}catch(e){}
     let ch=false;
     BADGES.forEach(b=>{if(!S.badges[b.id]){S.badges[b.id]=1;ch=true}});
+WORLDS.forEach(w=>{if(w.id===15)return;for(let i=0;i<8;i++){const k=w.id+"_"+i;if(!S.done[k]){S.done[k]=1;ch=true}if((S.stars[k]||0)<3){S.stars[k]=3;ch=true}}});
     if(ch)save();
   }catch(e){}
 }
