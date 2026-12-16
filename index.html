@@ -228,9 +228,17 @@ BADGES.push({id:"shop",ic:"🛍️",n:{en:"First Purchase",ar:"أول مشتري
 /* ============ STATE ============ */
 const KEY="mathworld11_save";   // same key as before, so existing progress is kept; language is stored inside it
 const fresh=()=>({points:0,gems:0,hearts:5,streak:0,done:{},badges:{},stars:{},freeHints:0,freezes:0,skin:"🧑‍🎓",skins:["🧑‍🎓"],seenRules:false,mute:false,lang:null,mode:null});
+const AKEY="mathworld11_accounts";   // profiles on this device: {users:{name:{pin,data}},cur:name,guest:bool}
+let ACC=null;
+function accLoad(){try{const a=JSON.parse(localStorage.getItem(AKEY));return a&&a.users?a:{users:{},cur:null,guest:false}}catch(e){return{users:{},cur:null,guest:false}}}
+function accStore(a){try{localStorage.setItem(AKEY,JSON.stringify(a))}catch(e){}}
 let S=load();
+(function(){const a=accLoad();if(a.cur&&a.users[a.cur]){ACC=a.cur;S=Object.assign(fresh(),a.users[a.cur].data)}})();
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return x?Object.assign(fresh(),x):fresh()}catch(e){return fresh()}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){
+  if(ACC){const a=accLoad();if(a.users[ACC]){a.users[ACC].data=S;accStore(a)}return}
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+}
 if(S.lang==="en"||S.lang==="ar")LANG=S.lang;
 applyLang();
 const $=id=>document.getElementById(id);
@@ -305,6 +313,7 @@ function home(){
     <button class="btn" onclick="badges()">🏅 ${T("Badges","الأوسمة")} ${nb}/27</button>
     <button class="btn alt" onclick="modePick()">🎮 ${S.mode==="conf"?T("Confidence","الثقة"):S.mode==="normal"?T("Normal","عادي"):T("Mode","الوضع")}</button>
     <button class="btn alt" onclick="langPick()">🌐 ${T("العربية","English")}</button>
+    <button class="btn" onclick="accMenu()">👤 ${ACC?esc(ACC):T("Guest","ضيف")}</button>
     <button class="btn red" onclick="resetAll()">${T("Reset","إعادة تعيين")}</button></div>`;
   if(!S.seenRules){S.seenRules=true;save();rules()}
 }
@@ -322,6 +331,7 @@ function rules(){
   <li>👾 Defeat a boss: <b>VICTORY MATH!</b> and <b>+500 bonus points</b>. Get <b>10/10</b> to earn <b>YOU ARE ISAAC NEWTON</b> 🍎.</li>
   <li>🎮 Choose a mode: <b>Normal</b> (just the questions) or <b>Confidence</b>. In Confidence mode, after every correct answer you pick one of <b>3 mystery boxes</b> 🎁. It can give you points, take a few away, or hold nothing. Change mode any time with the 🎮 button on the home screen.</li>
   <li>👥 Press a world to choose <b>Solo</b> or <b>Multiplayer</b>. In Multiplayer (2 to 4 players), one player creates a party and shares the 4-character code; the others join with it. You all play the same questions. When everyone finishes: 1st place gets <b>+200</b>, 2nd <b>+150</b>, 3rd <b>+100</b>, 4th <b>+50</b>. Tied players share the bonus equally. Use the 💬 button to chat.</li>
+<li>👤 Make an <b>account</b> (name + 4-digit PIN) so your progress is saved on this device. Use <b>Save code</b> to move it to another device.</li>
   <li>⌨️ On a keyboard: press <b>1–4</b> to answer, <b>H</b> for a hint and <b>Enter</b> for Next. 🔊 Tap the speaker to turn sound off.</li>
   <li>🏅 Collect all <b>27 badges</b>. Your progress is saved automatically in this browser.</li>`;
   const ar=`<li><b>3 عوالم</b> (الصف الأول والثاني والثالث)، في كل عالم <b>8 خطوات</b>. الخطوات 1–7 فيها <b>4 أسئلة</b>. الخطوة 8 هي <b>معركة الزعيم</b> وفيها <b>10 أسئلة</b>. المجموع <b>114 سؤالاً</b>.</li>
@@ -336,6 +346,7 @@ function rules(){
   <li>👾 اهزم الزعيم: <b>نصر الرياضيات!</b> و<b>+500 نقطة مكافأة</b>. احصل على <b>10/10</b> لتنال وسام <b>أنت إسحاق نيوتن</b> 🍎.</li>
   <li>🎮 اختر وضع اللعب: <b>الوضع العادي</b> (الأسئلة فقط) أو <b>وضع الثقة</b>. في وضع الثقة، بعد كل إجابة صحيحة تختار واحداً من <b>3 صناديق غامضة</b> 🎁. قد يعطيك نقاطاً، أو يأخذ منك بعضها، أو يكون فارغاً. يمكنك تغيير الوضع في أي وقت بزر 🎮 في الشاشة الرئيسية.</li>
   <li>👥 اضغط على أي عالم لتختار <b>فردي</b> أو <b>جماعي</b>. في اللعب الجماعي (من 2 إلى 4 لاعبين) ينشئ لاعب مجموعة ويشارك الرمز المكوّن من 4 خانات، وينضم الآخرون به. تلعبون الأسئلة نفسها. عند انتهاء الجميع: المركز الأول <b>+200</b>، الثاني <b>+150</b>، الثالث <b>+100</b>، الرابع <b>+50</b>. المتعادلون يتقاسمون المكافأة بالتساوي. استخدم زر 💬 للدردشة.</li>
+<li>👤 أنشئ <b>حساباً</b> (اسم + رمز سري من 4 أرقام) ليُحفظ تقدمك على هذا الجهاز. استخدم <b>رمز الحفظ</b> لنقله إلى جهاز آخر.</li>
   <li>⌨️ على لوحة المفاتيح: اضغط <b>1–4</b> للإجابة، و<b>H</b> للتلميح، و<b>Enter</b> للتالي. 🔊 اضغط على السماعة لإيقاف الصوت.</li>
   <li>🏅 اجمع كل الأوسمة الـ <b>27</b>. يُحفظ تقدمك تلقائياً في هذا المتصفح.</li>`;
   app.innerHTML=`${hud()}<h1 class="center">📜 ${T("Rules","القواعد")}</h1><div class="card"><ul class="rules">${T(en,ar)}</ul></div>
@@ -835,7 +846,96 @@ document.addEventListener("keydown",e=>{
     const n=document.querySelector("#nextwrap .go");if(n){e.preventDefault();n.click()}
   }
 });
-home();
+/* ============ ACCOUNTS (profiles on this device + save code) ============ */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const D=(en,ar)=>`${en} · ${ar}`;   // both languages, for screens shown before a language is chosen
+const pinHash=(pin,name)=>{let h=5381;const t=name.toLowerCase()+"|"+pin;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return String(h)};
+function accScreen(msg=""){
+  clearTimer();G=null;const a=accLoad(),names=Object.keys(a.users);
+  document.documentElement.dir="ltr";
+  app.innerHTML=`<div class="logo">MATH WORLD</div><div class="sub">${D("Who is playing?","من يلعب؟")}</div>
+  ${names.length?`<div class="boxes" style="flex-wrap:wrap">${names.map(n=>`<button class="lang m1" style="min-width:140px;font-size:1.4rem" onclick="accAsk(${JSON.stringify(n).replace(/"/g,"&quot;")})">👤 ${esc(n)}</button>`).join("")}</div>`:""}
+  <div class="msg" id="amsg">${msg}</div>
+  <div class="center">
+    <button class="btn green" onclick="accCreateForm()">➕ ${D("Create account","أنشئ حساباً")}</button>
+    <button class="btn alt" onclick="accImportForm()">📥 ${D("Use a save code","استخدم رمز الحفظ")}</button>
+    <button class="btn" onclick="accGuest()">🧍 ${D("Play as guest","العب كضيف")}</button></div>`;
+}
+function accGuest(){const a=accLoad();a.guest=true;a.cur=null;accStore(a);ACC=null;S=load();if(S.lang==="en"||S.lang==="ar")LANG=S.lang;applyLang();home()}
+function accAsk(name,msg=""){
+  document.documentElement.dir="ltr";
+  app.innerHTML=`<div class="logo">MATH WORLD</div><div class="sub">👤 ${esc(name)}</div>
+  <p class="center">${D("Type your 4-digit PIN","اكتب الرمز السري المكوّن من 4 أرقام")}</p>
+  <div class="center"><input id="apin" class="codeinp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>
+  <div class="msg" id="amsg">${msg}</div>
+  <div class="center"><button class="btn green" id="abtn">${D("Go","ابدأ")}</button><button class="btn" onclick="accScreen()">${D("Back","رجوع")}</button></div>`;
+  const go=()=>accLogin(name,$("apin").value);
+  $("abtn").onclick=go;$("apin").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+}
+function accLogin(name,pin){
+  const a=accLoad(),u=a.users[name];
+  if(!u)return accScreen();
+  if(u.pin!==pinHash(pin,name)){accAsk(name,D("Wrong PIN","الرمز السري غير صحيح"));return}
+  a.cur=name;a.guest=false;accStore(a);ACC=name;S=Object.assign(fresh(),u.data);
+  if(S.lang==="en"||S.lang==="ar")LANG=S.lang;applyLang();home();
+}
+function accCreateForm(msg=""){
+  document.documentElement.dir="ltr";
+  app.innerHTML=`<div class="logo">MATH WORLD</div><div class="sub">➕ ${D("Create account","أنشئ حساباً")}</div>
+  <div class="center"><p>${D("Your name (up to 12 letters)","اسمك (حتى 12 حرفاً)")}</p><input id="aname" class="codeinp" style="letter-spacing:1px;font-size:1.5rem;text-transform:none" maxlength="12" autocomplete="off">
+  <p>${D("Make a 4-digit PIN","اختر رمزاً سرياً من 4 أرقام")}</p><input id="apin" class="codeinp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>
+  <div class="msg" id="amsg">${msg}</div>
+  <div class="center"><button class="btn green" id="abtn">${D("Create","إنشاء")}</button><button class="btn" onclick="${ACC?"accMenu()":"accScreen()"}">${D("Back","رجوع")}</button></div>`;
+  $("abtn").onclick=()=>accCreate($("aname").value,$("apin").value);
+}
+function accCreate(name,pin,data){
+  name=(name||"").trim().slice(0,12);
+  if(!name)return accCreateForm(D("Type a name","اكتب اسماً"));
+  if(!/^\d{4}$/.test(pin||""))return accCreateForm(D("The PIN is 4 digits","الرمز السري 4 أرقام"));
+  const a=accLoad();
+  if(Object.keys(a.users).some(n=>n.toLowerCase()===name.toLowerCase()))return accCreateForm(D("That name is taken","هذا الاسم مستخدم"));
+  const base=data||(ACC?Object.assign(fresh(),{lang:S.lang,mode:S.mode,seenRules:true}):JSON.parse(JSON.stringify(S)));
+  a.users[name]={pin:pinHash(pin,name),data:base};a.cur=name;a.guest=false;accStore(a);
+  ACC=name;S=Object.assign(fresh(),base);if(S.lang==="en"||S.lang==="ar")LANG=S.lang;applyLang();
+  toast("✅ "+T("Account ready","الحساب جاهز"));home();
+}
+function accImportForm(msg=""){
+  document.documentElement.dir="ltr";
+  app.innerHTML=`<div class="logo">MATH WORLD</div><div class="sub">📥 ${D("Use a save code","استخدم رمز الحفظ")}</div>
+  <div class="center"><p>${D("Paste the save code","الصق رمز الحفظ")}</p><textarea id="acode" rows="4" style="width:min(520px,92vw);font:inherit;border-radius:12px;padding:8px;direction:ltr"></textarea>
+  <p>${D("Make a 4-digit PIN","اختر رمزاً سرياً من 4 أرقام")}</p><input id="apin" class="codeinp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>
+  <div class="msg" id="amsg">${msg}</div>
+  <div class="center"><button class="btn green" id="abtn">${D("Load","تحميل")}</button><button class="btn" onclick="${ACC?"accMenu()":"accScreen()"}">${D("Back","رجوع")}</button></div>`;
+  $("abtn").onclick=()=>{
+    let o;try{const c=$("acode").value.trim().replace(/\s+/g,"");if(!c.startsWith("MW1."))throw 0;o=JSON.parse(decodeURIComponent(escape(atob(c.slice(4)))));if(!o||!o.d||typeof o.d.points!=="number")throw 0}catch(e){return accImportForm(D("That code does not work","هذا الرمز لا يعمل"))}
+    const a=accLoad();let n=(o.n||"Player").trim().slice(0,12)||"Player",k=n,i=2;
+    while(Object.keys(a.users).some(x=>x.toLowerCase()===k.toLowerCase()))k=n.slice(0,10)+i++;
+    accCreate(k,$("apin").value,Object.assign(fresh(),o.d));
+  };
+}
+function accMenu(){
+  clearTimer();G=null;
+  app.innerHTML=`${hud()}<h1 class="center">👤 ${ACC?esc(ACC):T("Guest","ضيف")}</h1>
+  <p class="center">${ACC?T("Your progress is saved in this account on this device.","تقدمك محفوظ في هذا الحساب على هذا الجهاز."):T("You are playing as a guest. Create an account to keep your progress safe.","أنت تلعب كضيف. أنشئ حساباً لتحفظ تقدمك.")}</p>
+  <div class="center">
+    ${ACC?"":`<button class="btn green" onclick="accCreateForm()">➕ ${T("Create account","أنشئ حساباً")}</button>`}
+    <button class="btn alt" onclick="accShowCode()">💾 ${T("Save code","رمز الحفظ")}</button>
+    <button class="btn alt" onclick="accImportForm()">📥 ${T("Use a save code","استخدم رمز الحفظ")}</button>
+    <button class="btn" onclick="accSwitch()">🔁 ${T("Switch account","تبديل الحساب")}</button>
+    <button class="btn" onclick="home()">${back()}</button></div>`;
+}
+function accSwitch(){const a=accLoad();a.cur=null;a.guest=false;accStore(a);ACC=null;S=load();if(S.lang==="en"||S.lang==="ar")LANG=S.lang;applyLang();accScreen()}
+function accCode(){return"MW1."+btoa(unescape(encodeURIComponent(JSON.stringify({n:ACC||"",d:S}))))}
+function accShowCode(){
+  const c=accCode();
+  app.innerHTML=`${hud()}<h1 class="center">💾 ${T("Save code","رمز الحفظ")}</h1>
+  <p class="center">${T("Copy this code. On another device, press 'Use a save code' and paste it to get your progress there.","انسخ هذا الرمز. على جهاز آخر اضغط «استخدم رمز الحفظ» والصقه لتحصل على تقدمك هناك.")}</p>
+  <div class="center"><textarea id="acode" rows="5" readonly style="width:min(520px,92vw);font:inherit;border-radius:12px;padding:8px;direction:ltr" onclick="this.select()">${c}</textarea></div>
+  <div class="center"><button class="btn green" onclick="accCopy()">📋 ${T("Copy","نسخ")}</button><button class="btn" onclick="accMenu()">${back()}</button></div>`;
+}
+function accCopy(){const t=$("acode");t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast("📋 "+T("Copied","تم النسخ")),()=>{document.execCommand("copy");toast("📋 "+T("Copied","تم النسخ"))})}catch(e){try{document.execCommand("copy");toast("📋 "+T("Copied","تم النسخ"))}catch(_){}}}
+function boot(){const a=accLoad();if(ACC||a.guest)home();else accScreen()}
+boot();
 </script>
 </body>
 </html>
