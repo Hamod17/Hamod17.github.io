@@ -883,14 +883,14 @@ function accLogin(name,pin){
 function accCreateForm(msg=""){
   document.documentElement.dir="ltr";
   app.innerHTML=`<div class="logo">MATH WORLD</div><div class="sub">➕ ${D("Create account","أنشئ حساباً")}</div>
-  <div class="center"><p>${D("Your name (up to 12 letters)","اسمك (حتى 12 حرفاً)")}</p><input id="aname" class="codeinp" style="letter-spacing:1px;font-size:1.5rem;text-transform:none" maxlength="12" autocomplete="off">
+<div class="center"><p>${D("Your name (up to 20 letters)","اسمك (حتى 20 حرفاً)")}</p><input id="aname" class="codeinp" style="letter-spacing:1px;font-size:1.5rem;text-transform:none" maxlength="20" autocomplete="off">
   <p>${D("Make a 4-digit PIN","اختر رمزاً سرياً من 4 أرقام")}</p><input id="apin" class="codeinp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>
   <div class="msg" id="amsg">${msg}</div>
   <div class="center"><button class="btn green" id="abtn">${D("Create","إنشاء")}</button><button class="btn" onclick="${ACC?"accMenu()":"accScreen()"}">${D("Back","رجوع")}</button></div>`;
   $("abtn").onclick=()=>accCreate($("aname").value,$("apin").value);
 }
 function accCreate(name,pin,data){
-  name=(name||"").trim().slice(0,12);
+name=(name||"").trim().slice(0,20);
   if(!name)return accCreateForm(D("Type a name","اكتب اسماً"));
   if(!/^\d{4}$/.test(pin||""))return accCreateForm(D("The PIN is 4 digits","الرمز السري 4 أرقام"));
   const a=accLoad();
@@ -909,7 +909,7 @@ function accImportForm(msg=""){
   <div class="center"><button class="btn green" id="abtn">${D("Load","تحميل")}</button><button class="btn" onclick="${ACC?"accMenu()":"accScreen()"}">${D("Back","رجوع")}</button></div>`;
   $("abtn").onclick=()=>{
     let o;try{const c=$("acode").value.trim().replace(/\s+/g,"");if(!c.startsWith("MW1."))throw 0;o=JSON.parse(decodeURIComponent(escape(atob(c.slice(4)))));if(!o||!o.d||typeof o.d.points!=="number")throw 0}catch(e){return accImportForm(D("That code does not work","هذا الرمز لا يعمل"))}
-    const a=accLoad();let n=(o.n||"Player").trim().slice(0,12)||"Player",k=n,i=2;
+const a=accLoad();let n=(o.n||"Player").trim().slice(0,20)||"Player",k=n,i=2;
     while(Object.keys(a.users).some(x=>x.toLowerCase()===k.toLowerCase()))k=n.slice(0,10)+i++;
     accCreate(k,$("apin").value,Object.assign(fresh(),o.d));
   };
