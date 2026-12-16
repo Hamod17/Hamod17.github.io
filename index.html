@@ -289,7 +289,8 @@ function langPick(){
     <button class="lang ar" onclick="setLang('ar')">العربية<small>العب باللغة العربية</small></button>
   </div>`;
 }
-function setLang(l){
+function setLang(l){const a=accLoad();LANG=l;S.lang=l;save();applyLang();if(!ACC&&!a.guest)accScreen();else home()}
+function setLangOld(l){
   LANG=l;S.lang=l;save();applyLang();
   home();
 }
@@ -934,7 +935,7 @@ function accShowCode(){
   <div class="center"><button class="btn green" onclick="accCopy()">📋 ${T("Copy","نسخ")}</button><button class="btn" onclick="accMenu()">${back()}</button></div>`;
 }
 function accCopy(){const t=$("acode");t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast("📋 "+T("Copied","تم النسخ")),()=>{document.execCommand("copy");toast("📋 "+T("Copied","تم النسخ"))})}catch(e){try{document.execCommand("copy");toast("📋 "+T("Copied","تم النسخ"))}catch(_){}}}
-function boot(){const a=accLoad();if(ACC||a.guest)home();else accScreen()}
+function boot(){const a=accLoad();if(!S.lang)langPick();else if(ACC||a.guest)home();else accScreen()}
 boot();
 </script>
 </body>
