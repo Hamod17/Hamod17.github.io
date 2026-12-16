@@ -83,6 +83,18 @@ ul.rules{line-height:1.8;padding-inline-start:22px}
 .pcode{direction:ltr;text-align:left;width:fit-content;font-weight:bold;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:6px 0}
 .pcode b{font-size:1.5rem;letter-spacing:4px;color:var(--gold)}
 .codeinp{font:inherit;font-size:2rem;font-weight:bold;text-align:center;letter-spacing:8px;text-transform:uppercase;width:230px;border-radius:14px;border:3px solid var(--line);background:#ffffff1c;color:#fff;padding:10px;direction:ltr}
+.prow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0;direction:ltr}
+.pl{font-size:2.4rem;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:6px 12px;text-align:center}
+.pl small{display:block;font-size:1rem}.pl.me{border-color:var(--gold)}.pl.empty{opacity:.35}
+.rrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:1.5rem;background:#ffffff14;border:2px solid var(--line);border-radius:14px;padding:8px 14px;margin:8px 0;direction:ltr}
+.rrow.me{border-color:var(--gold)}.rrow b{color:var(--gold)}
+.chatbtn{position:fixed;bottom:14px;right:14px;z-index:70;font-size:1.8rem;width:58px;height:58px;border-radius:50%;border:3px solid #fff;background:var(--blue);cursor:pointer;box-shadow:0 4px 14px #0008}
+.chatbtn i{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;font:bold .85rem sans-serif;border-radius:10px;padding:2px 7px}
+.chatp{position:fixed;bottom:82px;right:14px;z-index:70;width:min(320px,calc(100vw - 28px));background:#1b1464f2;border:2px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 8px 24px #000a}
+.chl{height:min(220px,32vh);overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.cm{background:#ffffff1c;border-radius:12px;padding:6px 10px;align-self:flex-start;max-width:90%;word-break:break-word}
+.cm.me{align-self:flex-end;background:#3ddc8455}
+.chr{display:flex;gap:6px;align-items:center}.chr input{flex:1;min-width:0;font:inherit;border-radius:10px;border:2px solid var(--line);background:#ffffff1c;color:#fff;padding:8px}.chr .btn{margin:0;padding:8px 14px}
 </style>
 </head>
 <body>
@@ -309,7 +321,7 @@ function rules(){
   <li>★ Every step gives <b>1 to 3 stars</b>. Get every question right for 3 stars. Replay a step any time to win more stars. New questions every time!</li>
   <li>👾 Defeat a boss: <b>VICTORY MATH!</b> and <b>+500 bonus points</b>. Get <b>10/10</b> to earn <b>YOU ARE ISAAC NEWTON</b> 🍎.</li>
   <li>🎮 Choose a mode: <b>Normal</b> (just the questions) or <b>Confidence</b>. In Confidence mode, after every correct answer you pick one of <b>3 mystery boxes</b> 🎁. It can give you points, take a few away, or hold nothing. Change mode any time with the 🎮 button on the home screen.</li>
-  <li>👥 Press a world to choose <b>Solo</b> or <b>Multiplayer</b>. In Multiplayer, one player creates a party and shares the 4-character code; the other joins with it. You play the same questions together. The player with the most points wins <b>+200</b>, the other gets <b>+50</b>.</li>
+  <li>👥 Press a world to choose <b>Solo</b> or <b>Multiplayer</b>. In Multiplayer (2 to 4 players), one player creates a party and shares the 4-character code; the others join with it. You all play the same questions. When everyone finishes: 1st place gets <b>+200</b>, 2nd <b>+150</b>, 3rd <b>+100</b>, 4th <b>+50</b>. Tied players share the bonus equally. Use the 💬 button to chat.</li>
   <li>⌨️ On a keyboard: press <b>1–4</b> to answer, <b>H</b> for a hint and <b>Enter</b> for Next. 🔊 Tap the speaker to turn sound off.</li>
   <li>🏅 Collect all <b>27 badges</b>. Your progress is saved automatically in this browser.</li>`;
   const ar=`<li><b>3 عوالم</b> (الصف الأول والثاني والثالث)، في كل عالم <b>8 خطوات</b>. الخطوات 1–7 فيها <b>4 أسئلة</b>. الخطوة 8 هي <b>معركة الزعيم</b> وفيها <b>10 أسئلة</b>. المجموع <b>114 سؤالاً</b>.</li>
@@ -323,7 +335,7 @@ function rules(){
   <li>★ كل خطوة تعطيك <b>من نجمة إلى 3 نجوم</b>. أجب عن كل الأسئلة بشكل صحيح لتنال 3 نجوم. أعد اللعب لتحسين نجومك. الأسئلة جديدة في كل مرة!</li>
   <li>👾 اهزم الزعيم: <b>نصر الرياضيات!</b> و<b>+500 نقطة مكافأة</b>. احصل على <b>10/10</b> لتنال وسام <b>أنت إسحاق نيوتن</b> 🍎.</li>
   <li>🎮 اختر وضع اللعب: <b>الوضع العادي</b> (الأسئلة فقط) أو <b>وضع الثقة</b>. في وضع الثقة، بعد كل إجابة صحيحة تختار واحداً من <b>3 صناديق غامضة</b> 🎁. قد يعطيك نقاطاً، أو يأخذ منك بعضها، أو يكون فارغاً. يمكنك تغيير الوضع في أي وقت بزر 🎮 في الشاشة الرئيسية.</li>
-  <li>👥 اضغط على أي عالم لتختار <b>فردي</b> أو <b>جماعي</b>. في اللعب الجماعي ينشئ لاعب مجموعة ويشارك الرمز المكوّن من 4 خانات، وينضم الآخر به. تلعبان الأسئلة نفسها معاً. صاحب أعلى نقاط يربح <b>+200</b> والآخر يربح <b>+50</b>.</li>
+  <li>👥 اضغط على أي عالم لتختار <b>فردي</b> أو <b>جماعي</b>. في اللعب الجماعي (من 2 إلى 4 لاعبين) ينشئ لاعب مجموعة ويشارك الرمز المكوّن من 4 خانات، وينضم الآخرون به. تلعبون الأسئلة نفسها. عند انتهاء الجميع: المركز الأول <b>+200</b>، الثاني <b>+150</b>، الثالث <b>+100</b>، الرابع <b>+50</b>. المتعادلون يتقاسمون المكافأة بالتساوي. استخدم زر 💬 للدردشة.</li>
   <li>⌨️ على لوحة المفاتيح: اضغط <b>1–4</b> للإجابة، و<b>H</b> للتلميح، و<b>Enter</b> للتالي. 🔊 اضغط على السماعة لإيقاف الصوت.</li>
   <li>🏅 اجمع كل الأوسمة الـ <b>27</b>. يُحفظ تقدمك تلقائياً في هذا المتصفح.</li>`;
   app.innerHTML=`${hud()}<h1 class="center">📜 ${T("Rules","القواعد")}</h1><div class="card"><ul class="rules">${T(en,ar)}</ul></div>
@@ -536,18 +548,18 @@ function finish(){
     <button class="btn" onclick="worldMap(${w})">${T("World map","خريطة العالم")}</button><button class="btn alt" onclick="home()">${T("Home","الرئيسية")}</button></div>`;
 }
 
-
-/* ============ MULTIPLAYER (2 players, peer to peer; the 4-character code is the party) ============ */
+/* ============ MULTIPLAYER (2 to 4 players, peer to peer; the host is the hub and the 4-character code is the party) ============ */
 let MP=null,MPW=0;
 const AVS=["🧑‍🎓","🦊","🤖","🦄","🐯","🐼","🐸","🦁"];
 const CODECH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const BONUS=[200,150,100,50],MEDAL=["🥇","🥈","🥉","4️⃣"];
 const newCode=()=>Array.from({length:4},()=>CODECH[Math.floor(Math.random()*CODECH.length)]).join("");
 function worldEntry(w){
   clearTimer();G=null;MPW=w;const W=WORLDS[w];
   app.innerHTML=`${hud()}<h1 class="center">${W.icon} ${tr(W.name)}</h1>
   <div class="langs">
     <button class="lang m1" onclick="worldMap(${w})">🧍 ${T("Solo mode","اللعب الفردي")}<small>${T("Play the steps on your own","العب الخطوات وحدك")}</small></button>
-    <button class="lang m2" onclick="mpMenu()">👥 ${T("Multiplayer","اللعب الجماعي")}<small>${T("Play together with a friend","العب مع صديق")}</small></button>
+    <button class="lang m2" onclick="mpMenu()">👥 ${T("Multiplayer","اللعب الجماعي")}<small>${T("Play together with friends (2 to 4 players)","العب مع أصدقائك (من 2 إلى 4 لاعبين)")}</small></button>
   </div>
   <div class="center"><button class="btn" onclick="home()">${back()}</button></div>`;
 }
@@ -565,10 +577,12 @@ function mpAvPick(kind){
   <div class="center"><button class="btn" onclick="mpMenu()">${back()}</button></div>`;
 }
 function mpAv(kind,av){
-  MP={host:kind==="create",w:MPW,myAv:av,oppAv:null,code:"",live:false,me:{done:false,score:0},opp:{done:false,score:0},applied:false};
-  if(MP.host)mpStartHost();else mpJoinScreen();
+  MP={host:kind==="create",w:MPW,myAv:av,id:0,players:[],code:"",live:false,inRound:false,playing:false,screen:"",conns:[],applied:false,myDone:false,myScore:0,chat:[],unread:0,chatOpen:false};
+  if(MP.host){MP.players=[{id:0,av,done:false,score:0}];mpStartHost()}else mpJoinScreen();
+  chatBtn();
 }
-function mpMsg(txt){app.innerHTML=`${hud()}<div class="card center"><h2>${txt}</h2><button class="btn" onclick="mpLeave()">${back()}</button></div>`}
+const mpMe=()=>MP.players.find(p=>p.id===MP.id);
+function mpMsg(txt){MP.screen="msg";app.innerHTML=`${hud()}<div class="card center"><h2>${txt}</h2><button class="btn" onclick="mpLeave()">${back()}</button></div>`}
 function mpLoad(ok){
   if(window.Peer){ok();return}
   mpMsg(T("Connecting…","جارٍ الاتصال…"));
@@ -576,22 +590,50 @@ function mpLoad(ok){
   sc.onload=ok;sc.onerror=()=>mpMsg(T("Online play is not available right now. Check your internet.","اللعب عبر الإنترنت غير متاح الآن. تأكد من اتصالك بالإنترنت."));
   document.head.appendChild(sc);
 }
+function mpBroadcast(m){if(MP)MP.conns.forEach(c=>{try{c.send(m)}catch(e){}})}
+function mpRoster(){mpBroadcast({t:"roster",players:MP.players});mpRefresh()}
+function mpRefresh(){
+  if(!MP)return;
+  if(MP.screen==="lobby")mpLobby();
+  else if(MP.screen==="wait")mpWait();
+  mpCheck();
+}
 function mpStartHost(){
   mpLoad(()=>{
     const tryId=n=>{
       MP.code=newCode();
       const p=new Peer("mw1-"+MP.code);MP.peer=p;
       p.on("open",()=>mpLobby());
-      p.on("connection",c=>{if(MP&&MP.conn){c.close();return}mpSetup(c)});
+      p.on("connection",c=>{c.on("data",m=>mpHostMsg(c,m));c.on("close",()=>mpDrop(c))});
       p.on("error",e=>{
         if(e.type==="unavailable-id"&&n<5){try{p.destroy()}catch(_){}tryId(n+1)}
-        else if(!MP||!MP.live)mpMsg(T("Could not create a party. Try again.","تعذّر إنشاء المجموعة. حاول مجدداً."));
+        else if(MP&&!MP.live)mpMsg(T("Could not create a party. Try again.","تعذّر إنشاء المجموعة. حاول مجدداً."));
       });
     };
     tryId(0);
   });
 }
+function mpHostMsg(c,m){
+  if(!MP||!m)return;
+  if(m.t==="hello"){
+    if(MP.playing){try{c.send({t:"busy"})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},300);return}
+    if(MP.players.length>=4){try{c.send({t:"full"})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},300);return}
+    let id=1;while(MP.players.some(p=>p.id===id))id++;
+    c.pid=id;MP.conns.push(c);MP.players.push({id,av:m.av,done:false,score:0});MP.live=true;
+    c.send({t:"welcome",id,w:MP.w});mpRoster();
+  }else if(m.t==="chat"&&c.pid!==undefined){mpChatIn(c.pid,String(m.txt||"").slice(0,120))}
+  else if(m.t==="done"&&c.pid!==undefined){const p=MP.players.find(x=>x.id===c.pid);if(p){p.done=true;p.score=Math.max(0,+m.score||0)}mpRoster()}
+}
+function mpDrop(c){
+  if(!MP||c.pid===undefined)return;
+  const p=MP.players.find(x=>x.id===c.pid);
+  MP.conns=MP.conns.filter(x=>x!==c);MP.players=MP.players.filter(x=>x.id!==c.pid);
+  if(p)toast(`${p.av} ${T("left the party","غادر المجموعة")}`);
+  if(MP.players.length<2){MP.inRound=false;MP.playing=false;G=null;clearTimer();mpLobby()}
+  mpRoster();
+}
 function mpJoinScreen(msg=""){
+  MP.screen="join";
   app.innerHTML=`${hud()}<h1 class="center">🔑 ${T("Join party","انضم إلى مجموعة")}</h1>
   <p class="center">${T("Type the code from your friend's screen:","اكتب الرمز الظاهر في شاشة صديقك:")}</p>
   <div class="center"><input id="pcode" class="codeinp" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD"></div>
@@ -605,72 +647,129 @@ function mpJoin(){
   mpLoad(()=>{
     MP.code=code;
     const p=new Peer();MP.peer=p;
-    const bad=()=>{if(!MP||MP.live)return;clearTimeout(MP.t);try{p.destroy()}catch(_){}MP.peer=null;MP.conn=null;mpJoinScreen(T("Could not find that party. Check the code.","لم نجد هذه المجموعة. تأكد من الرمز."))};
+    const fail=msg=>{if(!MP||MP.live)return;clearTimeout(MP.t);try{p.destroy()}catch(_){}MP.peer=null;MP.conn=null;mpJoinScreen(msg)};
+    MP.fail=fail;
+    const bad=()=>fail(T("Could not find that party. Check the code.","لم نجد هذه المجموعة. تأكد من الرمز."));
     p.on("open",()=>{
       const c=p.connect("mw1-"+code,{reliable:true});
-      MP.t=setTimeout(bad,12000);
-      mpSetup(c);
+      MP.t=setTimeout(bad,12000);MP.conn=c;
+      c.on("data",mpGuestMsg);
       c.on("open",()=>c.send({t:"hello",av:MP.myAv}));
+      c.on("close",()=>{if(MP&&MP.conn===c&&MP.live){toast(T("The party ended","انتهت المجموعة"));mpLeave()}});
     });
     p.on("error",bad);
   });
 }
-function mpSetup(c){
-  MP.conn=c;
-  c.on("data",mpOnMsg);
-  c.on("close",()=>{if(MP&&MP.conn===c&&MP.live){toast(T("Your friend left the party","غادر صديقك المجموعة"));mpLeave()}});
-}
-function mpOnMsg(m){
+function mpGuestMsg(m){
   if(!MP||!m)return;
-  if(m.t==="hello"){MP.oppAv=m.av;MP.live=true;MP.conn.send({t:"welcome",av:MP.myAv,w:MP.w});mpLobby()}
-  else if(m.t==="welcome"){clearTimeout(MP.t);MP.oppAv=m.av;MP.w=m.w;MP.live=true;mpLobby()}
-  else if(m.t==="start"){mpStart(m.w,m.s,m.seed)}
-  else if(m.t==="done"){MP.opp={done:true,score:m.score};if(MP.me.done)mpResults()}
+  if(m.t==="welcome"){clearTimeout(MP.t);MP.id=m.id;MP.w=m.w;MP.live=true}
+  else if(m.t==="full"){MP.fail(T("This party is full (4 players).","هذه المجموعة ممتلئة (4 لاعبين)."))}
+  else if(m.t==="busy"){MP.fail(T("This party is already playing. Try again after the round.","هذه المجموعة تلعب الآن. حاول بعد انتهاء الجولة."))}
+  else if(m.t==="roster"){
+    MP.players=m.players;
+    if(MP.myDone){const me=mpMe();if(me){me.done=true;me.score=MP.myScore}}
+    if(MP.live)mpRefresh();
+  }
+  else if(m.t==="start"){MP.players.forEach(p=>{p.done=false;p.score=0});mpStart(m.w,m.s,m.seed)}
+  else if(m.t==="chat"){chatAdd({id:m.id,av:m.av,txt:m.txt})}
 }
+function mpPlayersRow(){return `<div class="center prow">${MP.players.map(p=>`<span class="pl ${p.id===MP.id?"me":""}">${p.av}</span>`).join("")}${MP.players.length<4?`<span class="pl empty">❔</span>`:""}</div>`}
 function mpLobby(){
-  clearTimer();G=null;
-  const W=WORLDS[MP.w];
+  clearTimer();G=null;MP.screen="lobby";MP.inRound=false;
+  const W=WORLDS[MP.w],n=MP.players.length;
   app.innerHTML=`<div style="direction:ltr"><div class="pcode">🎟️ ${T("Party code","رمز المجموعة")}: <b>${MP.code}</b></div></div>
-  ${hud()}<h1 class="center">${W.icon} ${tr(W.name)} · 👥</h1>
-  <div class="center" style="font-size:3rem;direction:ltr">${MP.myAv} 🤝 ${MP.oppAv||"❔"}</div>
-  <p class="center">${MP.oppAv?T("You and your friend are in the party!","أنت وصديقك في المجموعة!"):T("Waiting for a friend to join…","بانتظار انضمام صديق…")}</p>
-  ${MP.oppAv?(MP.host?`<h3 class="center">${T("Pick a step to play together","اختر خطوة لتلعبا معاً")}</h3><div class="steps">${W.steps.map((s,i)=>`<div class="step" onclick="mpPick(${i})">${T("Step","الخطوة")} ${i+1}<br><b>${tr(s.n)}</b></div>`).join("")}<div class="step boss" onclick="mpPick(7)">${W.bossIcon} <b>${tr(W.boss)}</b><small>${T("BOSS · 10 questions","الزعيم · 10 أسئلة")}</small></div></div>`:`<p class="center"><b>${T("Waiting for the host to pick a step…","بانتظار أن يختار المضيف خطوة…")}</b></p>`):""}
+  ${hud()}<h1 class="center">${W.icon} ${tr(W.name)} · 👥 ${n}/4</h1>
+  ${mpPlayersRow()}
+  <p class="center">${n>1?T("Your party is ready!","مجموعتك جاهزة!"):T("Waiting for friends to join… (2 to 4 players)","بانتظار انضمام الأصدقاء… (من 2 إلى 4 لاعبين)")}</p>
+  ${n>1?(MP.host?`<h3 class="center">${T("Pick a step to play together","اختر خطوة لتلعبوا معاً")}</h3><div class="steps">${W.steps.map((s,i)=>`<div class="step" onclick="mpPick(${i})">${T("Step","الخطوة")} ${i+1}<br><b>${tr(s.n)}</b></div>`).join("")}<div class="step boss" onclick="mpPick(7)">${W.bossIcon} <b>${tr(W.boss)}</b><small>${T("BOSS · 10 questions","الزعيم · 10 أسئلة")}</small></div></div>`:`<p class="center"><b>${T("Waiting for the host to pick a step…","بانتظار أن يختار المضيف خطوة…")}</b></p>`):""}
   <div class="center" style="margin-top:14px"><button class="btn red" onclick="mpLeave()">${T("Leave party","غادر المجموعة")}</button></div>`;
 }
 function mpPick(s){
+  if(MP.players.length<2)return;
   const seed=(Math.random()*4294967296)>>>0;
-  try{MP.conn.send({t:"start",w:MP.w,s,seed})}catch(e){}
+  MP.players.forEach(p=>{p.done=false;p.score=0});MP.playing=true;
+  mpBroadcast({t:"start",w:MP.w,s,seed});
   mpStart(MP.w,s,seed);
 }
 function mpStart(w,s,seed){
-  MP.me={done:false,score:0};MP.opp={done:false,score:0};MP.applied=false;
+  MP.inRound=true;MP.playing=true;MP.myDone=false;MP.myScore=0;MP.applied=false;MP.screen="play";
   if(S.hearts<=0)S.hearts=5;
   G={w,s,qs:questionsFor(w,s,seed),i:0,correct:0,boss:s===7,hints:0,locked:false,frozen:false,removed:[],mp:true,p0:S.points};
   showQ();
 }
 function mpFinish(){
   clearTimer();
-  MP.me={done:true,score:Math.max(0,S.points-G.p0)};
-  try{MP.conn.send({t:"done",score:MP.me.score})}catch(e){}
-  if(MP.opp.done)mpResults();else mpWait();
+  MP.myDone=true;MP.myScore=Math.max(0,S.points-G.p0);
+  const me=mpMe();if(me){me.done=true;me.score=MP.myScore}
+  G=null;MP.screen="wait";
+  if(MP.host)mpRoster();else{try{MP.conn.send({t:"done",score:MP.myScore})}catch(e){}mpWait()}
 }
-function mpWait(){app.innerHTML=`${hud()}<div class="card center"><h1>⏳ ${T("Waiting for your friend…","بانتظار صديقك…")}</h1><p>${T("Your score","نتيجتك")}: ⭐ ${MP.me.score}</p><button class="btn red" onclick="mpLeave()">${T("Leave party","غادر المجموعة")}</button></div>`}
+function mpWait(){
+  MP.screen="wait";
+  app.innerHTML=`${hud()}<div class="card center"><h1>⏳ ${T("Waiting for the others…","بانتظار الآخرين…")}</h1><p>${T("Your score","نتيجتك")}: ⭐ ${MP.myScore}</p>
+  <div class="prow">${MP.players.map(p=>`<span class="pl ${p.id===MP.id?"me":""}">${p.av}<small>${p.done?"✅":"⏳"}</small></span>`).join("")}</div>
+  <button class="btn red" onclick="mpLeave()">${T("Leave party","غادر المجموعة")}</button></div>`;
+}
+function mpCheck(){
+  if(!MP||!MP.inRound||!MP.myDone||MP.players.length<2)return;
+  if(MP.players.every(p=>p.done))mpResults();
+}
+function mpRank(){
+  const L=[...MP.players].sort((a,b)=>b.score-a.score||a.id-b.id),out=[];
+  for(let i=0;i<L.length;){let j=i;while(j+1<L.length&&L[j+1].score===L[i].score)j++;
+    const sl=BONUS.slice(i,j+1),b=sl.reduce((x,y)=>x+y,0)/sl.length;
+    for(let k=i;k<=j;k++)out.push({...L[k],rank:i,bonus:b});i=j+1}
+  return out;
+}
 function mpResults(){
-  const a=MP.me.score,b=MP.opp.score;let bonus=125,head;
-  if(a>b){bonus=200;head=T("🏆 You win!","🏆 فزت!")}else if(a<b){bonus=50;head=T("👏 Good try!","👏 محاولة جيدة!")}else head=T("🤝 It's a tie!","🤝 تعادل!");
-  if(!MP.applied){MP.applied=true;S.points+=bonus;save()}
+  MP.inRound=false;MP.playing=false;MP.screen="results";
+  const R=mpRank(),mine=R.find(r=>r.id===MP.id);
+  if(!MP.applied){MP.applied=true;S.points+=mine.bonus;save()}
+  const head=mine.rank===0?T("🏆 You win!","🏆 فزت!"):T("👏 Good game!","👏 لعبة جيدة!");
   app.innerHTML=`${hud()}<div class="card center"><h1>${head}</h1>
-   <div style="font-size:2.2rem;direction:ltr">${MP.myAv} ⭐ ${a} &nbsp;vs&nbsp; ${MP.oppAv} ⭐ ${b}</div>
-   <p><b>+${bonus} ${T("points","نقطة")}</b>${a===b?" "+T("(tie: each gets 125)","(تعادل: لكل منكما 125)"):""}</p>
+   ${R.map(r=>`<div class="rrow ${r.id===MP.id?"me":""}"><span>${MEDAL[r.rank]} ${r.av}</span><span>⭐ ${r.score}</span><b>+${r.bonus}</b></div>`).join("")}
+   <p><b>${T("Your bonus","مكافأتك")}: +${mine.bonus} ${T("points","نقطة")}</b></p>
    <button class="btn green" onclick="mpLobby()">${T("Back to party","العودة إلى المجموعة")}</button><button class="btn red" onclick="mpLeave()">${T("Leave party","غادر المجموعة")}</button></div>`;
 }
+/* ---- chat ---- */
+function chatBtn(){
+  if(!MP)return;let b=$("chatbtn");
+  if(!b){b=document.createElement("button");b.id="chatbtn";b.className="chatbtn";b.setAttribute("aria-label",T("Chat","الدردشة"));b.onclick=chatToggle;document.body.appendChild(b)}
+  b.innerHTML="💬"+(MP.unread?`<i>${MP.unread}</i>`:"");
+}
+function chatToggle(){
+  if(!MP)return;let p=$("chatp");
+  if(p){p.remove();MP.chatOpen=false;return}
+  MP.chatOpen=true;MP.unread=0;chatBtn();
+  p=document.createElement("div");p.id="chatp";p.className="chatp";
+  p.innerHTML=`<div class="chl" id="chl"></div><div class="chr"><input id="chin" maxlength="120" autocomplete="off" placeholder="${T("Say something…","اكتب رسالة…")}"><button class="btn green" onclick="chatSend()">➤</button></div>`;
+  document.body.appendChild(p);
+  $("chin").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();chatSend()}});
+  chatRender();
+}
+function chatRender(){
+  const l=$("chl");if(!l||!MP)return;l.innerHTML="";
+  MP.chat.forEach(m=>{const d=document.createElement("div");d.className="cm"+(m.id===MP.id?" me":"");d.textContent=m.av+" "+m.txt;l.appendChild(d)});
+  l.scrollTop=l.scrollHeight;
+}
+function chatSend(){
+  if(!MP)return;const i=$("chin");if(!i)return;const t=(i.value||"").trim().slice(0,120);if(!t)return;i.value="";
+  if(MP.host)mpChatIn(0,t);else{try{MP.conn.send({t:"chat",txt:t})}catch(e){}}
+}
+function mpChatIn(id,txt){
+  const p=MP.players.find(x=>x.id===id),m={id,av:p?p.av:"❔",txt};
+  mpBroadcast({t:"chat",id:m.id,av:m.av,txt:m.txt});chatAdd(m);
+}
+function chatAdd(m){if(!MP)return;MP.chat.push(m);if(MP.chatOpen)chatRender();else{MP.unread++;chatBtn()}}
 function mpLeave(){
-  if(MP){clearTimeout(MP.t);const c=MP.conn,p=MP.peer;MP=null;try{c&&c.close()}catch(e){}try{p&&p.destroy()}catch(e){}}
+  if(MP){clearTimeout(MP.t);const cs=MP.host?MP.conns:[MP.conn],p=MP.peer;MP=null;cs.forEach(c=>{try{c&&c.close()}catch(e){}});try{p&&p.destroy()}catch(e){}}
+  ["chatbtn","chatp"].forEach(i=>{const e=$(i);if(e)e.remove()});
   home();
 }
 
 /* ============ KEYBOARD ============ */
 document.addEventListener("keydown",e=>{
+  if(e.target&&e.target.tagName==="INPUT")return;
   if(!G||!$("opts")||$("qd")||e.ctrlKey||e.metaKey||e.altKey)return;
   const k=e.key;
   if(/^[1-4]$/.test(k)){const b=$("o"+(k-1));if(b&&!b.disabled)answer(k-1)}
