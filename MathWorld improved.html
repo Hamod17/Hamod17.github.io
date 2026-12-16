@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH WORLD 1.1</title>
+<meta name="claude:search" content="MATH WORLD 1.1 is a kids' maths adventure game with three worlds (Grade 1, 2 and 3), eight steps each and a boss at the end. Answer multiple-choice questions against a 30-second clock, earn points, gems, hearts, stars and 27 badges, and spend gems in a reward shop. Colourful purple game look, like a quiz platformer. Keyboard, sound and emoji picture help. Progress is saved in the browser.">
+<style>
+:root{--bg:#1b1464;--bg2:#2d1b8f;--card:#ffffff14;--line:#ffffff30;--gold:#ffd23f;--green:#3ddc84;--red:#ff5c6c;--blue:#4cc9f0;--ink:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 20% 0%,#4a2fc0,var(--bg) 60%) fixed}
+#app{max-width:860px;margin:0 auto;padding:12px 14px 40px}
+h1,h2,h3{margin:.3em 0}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.logo{font-size:clamp(2rem,8vw,3.6rem);text-align:center;letter-spacing:2px;color:var(--gold);text-shadow:0 4px 0 #b8860b,0 8px 18px #0006;margin:.4em 0 0}
+.sub{text-align:center;opacity:.85;margin-bottom:18px}
+.hud{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;position:sticky;top:6px;z-index:5;backdrop-filter:blur(6px)}
+.hud span{font-weight:bold;font-size:1.05rem;white-space:nowrap}
+.mute{font:inherit;font-size:1.2rem;background:none;border:0;color:#fff;cursor:pointer;padding:0 4px}
+.btn{font:inherit;font-weight:bold;border:0;border-radius:12px;padding:12px 20px;margin:5px;cursor:pointer;color:#1b1464;background:var(--gold);box-shadow:0 4px 0 #b8860b;transition:transform .08s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #b8860b}
+.btn.alt{background:var(--blue);box-shadow:0 4px 0 #1f8fb0}.btn.green{background:var(--green);box-shadow:0 4px 0 #1b9a57}.btn.red{background:var(--red);box-shadow:0 4px 0 #b02a3a;color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.center{text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.world{border-radius:18px;padding:16px;text-align:center;cursor:pointer;border:2px solid var(--line);transition:.15s}
+.world:hover:not(.locked){transform:translateY(-4px)}
+.world.locked{opacity:.45;cursor:not-allowed;filter:grayscale(.8)}
+.w1{background:linear-gradient(135deg,#2bb673,#0f7a4a)}.w2{background:linear-gradient(135deg,#f7971e,#c2570c)}.w3{background:linear-gradient(135deg,#a855f7,#5b21b6)}
+.world .big{font-size:2.6rem}
+.bar{height:10px;background:#0004;border-radius:6px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.step{padding:14px 8px;border-radius:14px;text-align:center;background:var(--card);border:2px solid var(--line);cursor:pointer;font-weight:bold}
+.step small{display:block;font-weight:normal;opacity:.8;margin-top:4px}
+.step .st{display:block;color:var(--gold);letter-spacing:2px;margin-top:4px}
+.step.done{border-color:var(--green)}.step.boss{border-color:var(--red);background:#ff5c6c22}
+.step.locked{opacity:.4;cursor:not-allowed}
+.qbox{font-size:clamp(1.5rem,6vw,2.4rem);text-align:center;padding:24px 10px 12px;font-weight:bold}
+.vis{text-align:center;font-size:clamp(1.4rem,5vw,2rem);line-height:1.5;padding:0 8px 12px;word-break:break-word}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{position:relative;font:inherit;font-size:1.6rem;font-weight:bold;padding:18px;border-radius:14px;border:2px solid var(--line);background:#ffffff1c;color:#fff;cursor:pointer}
+.opt::before{content:attr(data-k);position:absolute;left:10px;top:6px;font-size:.7rem;opacity:.5}
+.opt:hover:not(:disabled){background:#ffffff38}
+.opt.right{background:var(--green);color:#073;border-color:#fff}.opt.wrong{background:var(--red);border-color:#fff}
+.opt.gone{opacity:.15;text-decoration:line-through}
+.timer{height:14px;background:#0005;border-radius:8px;overflow:hidden;margin:6px 0}.timer i{display:block;height:100%;width:100%;background:var(--green);transition:width 1s linear,background .3s}
+.msg{min-height:2.4em;text-align:center;font-size:1.15rem;font-weight:bold;margin:8px 0}
+.hintbox{background:#ffd23f22;border:1px dashed var(--gold);border-radius:12px;padding:8px 12px;margin:8px 0;text-align:center}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.badge{text-align:center;padding:10px 6px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:.85rem}
+.badge .ic{font-size:2.2rem;display:block}
+.badge.off{opacity:.3;filter:grayscale(1)}
+.victory{font-size:clamp(2.2rem,9vw,4rem);color:var(--gold);text-shadow:0 4px 0 #b8860b;text-align:center;animation:pop .6s}
+.bigstars{font-size:2.4rem;color:var(--gold);letter-spacing:6px}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--gold);color:#1b1464;padding:10px 18px;border-radius:14px;font-weight:bold;z-index:50;box-shadow:0 6px 20px #0008;animation:pop .4s}
+.conf{position:fixed;top:-30px;font-size:1.6rem;pointer-events:none;z-index:60;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.conf{display:none}.victory,.toast{animation:none}.timer i{transition:none}}
+ul.rules{line-height:1.8;padding-left:22px}
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.item{text-align:center}.item .ic{font-size:2.4rem}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+/* ============ DATA ============ */
+const WORLDS=[
+ {id:0,name:"G1 World",grade:"Grade 1",icon:"🌱",cls:"w1",boss:"Count Crunch",bossIcon:"👾",
+  steps:[
+   {n:"Counting",tip:"Count up in order. Skip-counting by 2 means add 2 each time."},
+   {n:"Add within 10",tip:"Start at the bigger number and count up."},
+   {n:"Subtract within 10",tip:"Start at the big number and count back."},
+   {n:"Add within 20",tip:"Make a 10 first, then add the rest."},
+   {n:"Subtract within 20",tip:"Count back, or think: what plus the small number makes the big one?"},
+   {n:"Tens & Ones",tip:"Each ten is worth 10. Add the ones at the end."},
+   {n:"Add & Subtract to 100",tip:"Work with tens first, then the ones."}]},
+ {id:1,name:"G2 World",grade:"Grade 2",icon:"🌋",cls:"w2",boss:"Dragon Digits",bossIcon:"🐉",
+  steps:[
+   {n:"Add within 100",tip:"Add the tens, then add the ones, then put them together."},
+   {n:"Subtract within 100",tip:"Take away the tens first, then the ones."},
+   {n:"Place Value",tip:"Hundreds, tens, ones: a digit's value depends on its place."},
+   {n:"Add within 1000",tip:"Add hundreds, then tens, then ones."},
+   {n:"Subtract within 1000",tip:"Subtract hundreds, then tens, then ones."},
+   {n:"Times 2, 5 & 10",tip:"Times means equal groups. 5s end in 0 or 5; 10s end in 0."},
+   {n:"Coins",tip:"Penny 1, nickel 5, dime 10, quarter 25 cents. Add them up."}]},
+ {id:2,name:"G3 World",grade:"Grade 3",icon:"🔮",cls:"w3",boss:"Professor Product",bossIcon:"🧙",
+  steps:[
+   {n:"Multiplication",tip:"Use skip-counting or a fact you already know, like 5 × 6 = 30."},
+   {n:"Division",tip:"Division is the opposite of times: 12 ÷ 3 asks 3 × ? = 12."},
+   {n:"Add big numbers",tip:"Line up the digits and carry when you pass 9."},
+   {n:"Subtract big numbers",tip:"Line up the digits and borrow when you need to."},
+   {n:"Fractions of a number",tip:"For 1/4 of a number, split it into 4 equal groups."},
+   {n:"Perimeter",tip:"Perimeter is the distance around: 2 × (length + width)."},
+   {n:"Area",tip:"Area of a rectangle = length × width."}]}
+];
+const BOSS_TIP="Remember the trick for each topic in this world. Take it one question at a time!";
+const SKINS=[{id:"🧑‍🎓",n:"Student",c:0},{id:"🦊",n:"Fox",c:8},{id:"🤖",n:"Robot",c:8},{id:"🦄",n:"Unicorn",c:8}];
+
+/* ============ RNG + GENERATORS ============ */
+/* A generator returns [question, answer, extra?]. extra = {vis:"emoji picture", dis:[good wrong answers]} */
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const GEN=[
+ [ // G1
+  r=>{if(r()<.5){const n=ri(r,1,17);return[`What comes next?  ${n}, ${n+1}, ${n+2}, ?`,n+3]}const n=ri(r,0,6)*2;return[`Count by 2s:  ${n}, ${n+2}, ${n+4}, ?`,n+6]},
+  r=>{const a=ri(r,1,8),b=ri(r,1,10-a);return[`${a} + ${b} = ?`,a+b,{vis:"🍎".repeat(a)+" ➕ "+"🍏".repeat(b)}]},
+  r=>{const a=ri(r,3,10),b=ri(r,1,a);return[`${a} − ${b} = ?`,a-b,{vis:"🍎".repeat(a-b)+"❌".repeat(b)}]},
+  r=>{const a=ri(r,6,12),b=ri(r,3,20-a);return[`${a} + ${b} = ?`,a+b]},
+  r=>{const a=ri(r,11,20),b=ri(r,2,9);return[`${a} − ${b} = ?`,a-b]},
+  r=>{const t=ri(r,1,9),o=ri(r,0,9);return[`${t} tens and ${o} ones = ?`,t*10+o]},
+  r=>{const k=ri(r,0,2);if(k==0){const a=ri(r,1,5)*10,b=ri(r,1,4)*10;return[`${a} + ${b} = ?`,a+b]}if(k==1){const a=ri(r,4,9)*10,b=ri(r,1,3)*10;return[`${a} − ${b} = ?`,a-b]}const a=ri(r,2,8)*10+ri(r,1,4),b=ri(r,1,5);return[`${a} + ${b} = ?`,a+b]}
+ ],
+ [ // G2
+  r=>{const a=ri(r,11,60),b=ri(r,11,99-a);return[`${a} + ${b} = ?`,a+b]},
+  r=>{const a=ri(r,30,99),b=ri(r,11,a-5);return[`${a} − ${b} = ?`,a-b]},
+  r=>{const h=ri(r,1,9),t=ri(r,1,9),o=ri(r,1,9),n=h*100+t*10+o,k=ri(r,0,2),dis=[h*100,t*10,o,h*10,t*100,o*10,h,t];return k==0?[`In ${n}, what is the value of the digit ${h}?`,h*100,{dis}]:k==1?[`In ${n}, what is the value of the digit ${t}?`,t*10,{dis}]:[`In ${n}, what is the value of the digit ${o}?`,o,{dis}]},
+  r=>{const a=ri(r,12,70)*10,b=ri(r,5,90)*10+(r()<.5?0:ri(r,1,9));return[`${a} + ${b} = ?`,a+b]},
+  r=>{const a=ri(r,50,95)*10+ri(r,0,9),b=ri(r,10,Math.floor(a/10)-5)*10;return[`${a} − ${b} = ?`,a-b]},
+  r=>{const t=[2,5,10][ri(r,0,2)],b=ri(r,1,10);return[`${t} × ${b} = ?`,t*b]},
+  r=>{const d=ri(r,1,4),n=ri(r,1,4),q=ri(r,0,2);return[`${d} dime${d>1?"s":""} (10¢ each) and ${n} nickel${n>1?"s":""} (5¢ each)${q?` and ${q} quarter${q>1?"s":""} (25¢ each)`:""}. How many cents in all?`,d*10+n*5+q*25]}
+ ],
+ [ // G3
+  r=>{const a=ri(r,2,10),b=ri(r,2,10);return[`${a} × ${b} = ?`,a*b]},
+  r=>{const b=ri(r,2,10),q=ri(r,2,10);return[`${b*q} ÷ ${b} = ?`,q]},
+  r=>{const a=ri(r,1200,5600),b=ri(r,300,4000);return[`${a} + ${b} = ?`,a+b]},
+  r=>{const a=ri(r,4000,9800),b=ri(r,500,3900);return[`${a} − ${b} = ?`,a-b]},
+  r=>{const d=ri(r,2,5),k=ri(r,2,9);return[`1/${d} of ${d*k} = ?`,k]},
+  r=>{const l=ri(r,3,15),w=ri(r,2,l);return[`A rectangle is ${l} long and ${w} wide. What is its perimeter?`,2*(l+w),{dis:[l*w,l+w,2*l,2*w+l]}]},
+  r=>{const l=ri(r,3,12),w=ri(r,2,12);return[`A rectangle is ${l} long and ${w} wide. What is its area?`,l*w,{dis:[2*(l+w),l+w,l*w+l,l*w-w]}]}
+ ]];
+function mk(r,gen){
+  const [q,ans,extra]=gen(r),ex=extra||{};
+  const ok=c=>c>=0&&c!==ans&&Number.isFinite(c);
+  const d=[];
+  // 1) smart wrong answers from the generator (common mistakes), shuffled
+  if(ex.dis){
+    const pool=[...new Set(ex.dis)].filter(ok);
+    while(pool.length&&d.length<3){d.push(pool.splice(Math.floor(r()*pool.length),1)[0])}
+  }
+  // 2) near-misses, sized to the answer so they never look silly
+  const offs=[1,2,3,5];if(ans>=20)offs.push(10);if(ans>=300)offs.push(100);
+  const pool=[];offs.forEach(o=>{pool.push(ans+o,ans-o)});
+  while(d.length<3){
+    if(!pool.length)pool.push(ans+d.length+11+Math.floor(r()*40));
+    const c=pool.splice(Math.floor(r()*pool.length),1)[0];
+    if(ok(c)&&!d.includes(c))d.push(c);
+  }
+  const opts=[ans,...d];
+  for(let i=3;i>0;i--){const j=Math.floor(r()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
+  return{q,ans,opts,vis:ex.vis||""};
+}
+/* New random questions every attempt, and no repeats inside one attempt */
+function questionsFor(w,s){
+  const r=rng((Math.random()*4294967296)>>>0),out=[],seen=new Set(),n=s<7?4:10;
+  for(let i=0,tries=0;i<n;tries++){
+    const g=s<7?GEN[w][s]:GEN[w][(i*3+ri(r,0,2))%7],q=mk(r,g);
+    if(seen.has(q.q)&&tries<60)continue;
+    seen.add(q.q);out.push(q);i++;
+  }
+  return out;
+}
+
+/* ============ BADGES (27) ============ */
+const BADGES=[];
+WORLDS.forEach(w=>{
+  w.steps.forEach((s,i)=>BADGES.push({id:`s${w.id}_${i}`,ic:["🔢","➕","➖","🎯","🧮","🔟","⭐"][i],n:`${w.grade}: ${s.n}`,d:`Clear step ${i+1} in ${w.name}`}));
+  BADGES.push({id:`b${w.id}`,ic:w.bossIcon,n:`${w.boss} Slayer`,d:`Defeat the ${w.name} boss`});
+});
+BADGES.push({id:"newton",ic:"🍎",n:"YOU ARE ISAAC NEWTON",d:"Score 10/10 on a boss"});
+BADGES.push({id:"streak",ic:"🔥",n:"Streak Master",d:"Get 9 correct answers in a row"});
+BADGES.push({id:"shop",ic:"🛍️",n:"First Purchase",d:"Buy something in the shop"});
+
+/* ============ STATE ============ */
+const KEY="mathworld11_save";
+const fresh=()=>({points:0,gems:0,hearts:5,streak:0,done:{},badges:{},stars:{},freeHints:0,freezes:0,skin:"🧑‍🎓",skins:["🧑‍🎓"],seenRules:false,mute:false});
+let S=load();
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return x?Object.assign(fresh(),x):fresh()}catch(e){return fresh()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const app=$("app");
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function award(id){if(S.badges[id])return;S.badges[id]=1;const b=BADGES.find(x=>x.id===id);toast(`🏅 Badge unlocked: ${b.n}`);save()}
+const worldDone=w=>!!S.done[`${w}_7`];
+const worldUnlocked=w=>w===0||worldDone(w-1);
+const stepUnlocked=(w,s)=>worldUnlocked(w)&&(s===0||!!S.done[`${w}_${s-1}`]);
+const hearts=n=>"❤️".repeat(Math.max(0,n))+"🖤".repeat(Math.max(0,5-n));
+const starStr=n=>"★".repeat(n)+"☆".repeat(3-n);
+function hud(extra=""){return`<div class="hud"><span>${S.skin} MATH WORLD 1.1</span><span>⭐ ${S.points}</span><span>💎 ${S.gems}</span><span>${hearts(S.hearts)}</span><button class="mute" onclick="toggleMute()" aria-label="Sound on or off">${S.mute?"🔇":"🔊"}</button>${extra}</div>`}
+function nextTodo(){for(const W of WORLDS)for(let s=0;s<8;s++)if(stepUnlocked(W.id,s)&&!S.done[`${W.id}_${s}`])return[W.id,s];return null}
+
+/* ============ SOUND + CONFETTI ============ */
+let AC=null;
+function beep(freqs,dur=.12,type="sine"){
+  if(S.mute)return;
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+    if(AC.resume)AC.resume();
+    const t=AC.currentTime;
+    freqs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),s=t+i*dur;
+      o.type=type;o.frequency.value=f;
+      g.gain.setValueAtTime(.001,s);g.gain.exponentialRampToValueAtTime(.12,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+dur);
+      o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+dur+.02)});
+  }catch(e){}
+}
+const sfx={ok:()=>beep([523,659,784]),bad:()=>beep([260,196],.16,"sawtooth"),win:()=>beep([523,659,784,1047,784,1047],.14),clear:()=>beep([523,659,784,1047],.12),low:()=>beep([880],.06)};
+function toggleMute(){S.mute=!S.mute;save();updateHud()}
+function confetti(){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const em=["🎉","⭐","✨","🎊","💎","🏆"];
+  for(let i=0;i<60;i++){const d=document.createElement("div");d.className="conf";d.textContent=em[i%em.length];
+    d.style.left=Math.random()*100+"vw";d.style.animationDuration=(2+Math.random()*2.5)+"s";d.style.animationDelay=(Math.random()*.8)+"s";
+    document.body.appendChild(d);setTimeout(()=>d.remove(),5500)}
+}
+
+/* ============ SCREENS ============ */
+function home(){
+  clearTimer();G=null;
+  const nb=Object.keys(S.badges).length,nt=nextTodo();
+  app.innerHTML=`${hud()}
+  <div class="logo">MATH WORLD 1.1</div><div class="sub">Three worlds. 114 questions. Become a maths hero!</div>
+  ${nt?`<div class="center"><button class="btn green" onclick="startStep(${nt[0]},${nt[1]})">▶ Continue: ${WORLDS[nt[0]].grade} · ${nt[1]<7?WORLDS[nt[0]].steps[nt[1]].n:WORLDS[nt[0]].boss}</button></div>`:""}
+  <div class="worlds">${WORLDS.map(w=>{
+    const dn=[...Array(8).keys()].filter(i=>S.done[`${w.id}_${i}`]).length,lk=!worldUnlocked(w.id);
+    return`<div class="world ${w.cls} ${lk?"locked":""}" onclick="${lk?"":`worldMap(${w.id})`}">
+      <div class="big">${lk?"🔒":w.icon}</div><h2>${w.name}</h2><div>${w.grade} · boss: ${w.boss}</div>
+      <div class="bar"><i style="width:${dn/8*100}%"></i></div><small>${dn}/8 steps${lk?` · beat the ${WORLDS[w.id-1].boss} to unlock`:""}</small></div>`}).join("")}</div>
+  <div class="center" style="margin-top:14px">
+    <button class="btn alt" onclick="rules()">📜 Rules</button>
+    <button class="btn green" onclick="shop()">🛒 Shop</button>
+    <button class="btn" onclick="badges()">🏅 Badges ${nb}/27</button>
+    <button class="btn red" onclick="resetAll()">Reset</button></div>`;
+  if(!S.seenRules){S.seenRules=true;save();rules()}
+}
+function rules(){
+  clearTimer();
+  app.innerHTML=`${hud()}<h1 class="center">📜 Rules</h1><div class="card"><ul class="rules">
+  <li><b>3 worlds</b> (G1, G2, G3), each with <b>8 steps</b>. Steps 1–7 have <b>4 questions</b>. Step 8 is the <b>Boss</b> with <b>10 questions</b>. That is <b>114 questions</b> in total.</li>
+  <li>Beat the boss to <b>unlock the next world</b>. Steps unlock one after another.</li>
+  <li>✅ Correct answer: <b>+100 points</b> and +1 💎. ❌ Wrong answer: <b>+10 points</b> but you lose a ❤️.</li>
+  <li>🔥 Every <b>3 correct answers in a row</b> gives <b>+50 bonus points</b>.</li>
+  <li>💡 Hints cost <b>25 points</b>. You can use at most <b>2 per question</b>. Hint 2 removes two wrong answers.</li>
+  <li>⏱️ You have <b>30 seconds</b> per question. If time runs out, it counts as wrong.</li>
+  <li>❤️ You have <b>5 hearts</b>. If you run out, the step ends. Try again with full hearts.</li>
+  <li>💎 Gems buy things in the 🛒 shop: hearts, free hints, time freezes and avatars. The first time you clear a step you also win bonus gems.</li>
+  <li>★ Every step gives <b>1 to 3 stars</b>. Get every question right for 3 stars. Replay a step any time to win more stars. New questions every time!</li>
+  <li>👾 Defeat a boss: <b>VICTORY MATH!</b> and <b>+500 bonus points</b>. Get <b>10/10</b> to earn <b>YOU ARE ISAAC NEWTON</b> 🍎.</li>
+  <li>⌨️ On a keyboard: press <b>1–4</b> to answer, <b>H</b> for a hint and <b>Enter</b> for Next. 🔊 Tap the speaker to turn sound off.</li>
+  <li>🏅 Collect all <b>27 badges</b>. Your progress is saved automatically in this browser.</li></ul></div>
+  <div class="center"><button class="btn" onclick="home()">Got it!</button></div>`;
+}
+function badges(){
+  clearTimer();
+  app.innerHTML=`${hud()}<h1 class="center">🏅 Badges ${Object.keys(S.badges).length}/27</h1>
+  <div class="badges">${BADGES.map(b=>`<div class="badge ${S.badges[b.id]?"":"off"}"><span class="ic">${b.ic}</span><b>${b.n}</b><br><small>${b.d}</small></div>`).join("")}</div>
+  <div class="center"><button class="btn" onclick="home()">⬅ Back</button></div>`;
+}
+function shop(){
+  clearTimer();
+  const items=[
+    {ic:"❤️",n:"Heart +1",c:4,d:"Restore one heart",f:()=>{if(S.hearts>=5)return"Hearts already full";S.hearts++}},
+    {ic:"💖",n:"Full Hearts",c:10,d:"Restore all 5 hearts",f:()=>{if(S.hearts>=5)return"Hearts already full";S.hearts=5}},
+    {ic:"💡",n:"Free Hint",c:5,d:"Your next hint costs 0 points",f:()=>{S.freeHints++}},
+    {ic:"🧊",n:"Time Freeze",c:4,d:"Stop the clock on one question",f:()=>{S.freezes++}},
+    ...SKINS.map(k=>({ic:k.id,n:`${k.n} Avatar`,c:k.c,skin:1,d:S.skin===k.id?"Wearing now":S.skins.includes(k.id)?"Owned, tap to wear":"Show off your style",f:()=>{if(S.skins.includes(k.id)){S.skin=k.id;return null}S.skins.push(k.id);S.skin=k.id}}))
+  ];
+  window._items=items;
+  app.innerHTML=`${hud()}<h1 class="center">🛒 Reward Shop</h1>
+  <p class="center">You have 💎 ${S.gems} · 💡 free hints: ${S.freeHints} · 🧊 freezes: ${S.freezes}</p>
+  <div class="shop">${items.map((it,i)=>{const own=!!it.skin&&S.skins.includes(it.ic);return`<div class="card item"><div class="ic">${it.ic}</div><h3>${it.n}</h3><p>${it.d}</p>
+  <button class="btn green" onclick="buy(${i})" ${own&&S.skin===it.ic?"disabled":""}>${own?"Wear":`💎 ${it.c}`}</button></div>`}).join("")}</div>
+  <div class="center"><button class="btn" onclick="home()">⬅ Back</button></div>`;
+}
+function buy(i){
+  const it=window._items[i],own=!!it.skin&&S.skins.includes(it.ic);
+  if(!own&&S.gems<it.c){toast("Not enough gems 💎");return}
+  const err=it.f();if(err){toast(err);return}
+  if(!own){S.gems-=it.c;award("shop")}
+  save();shop();
+}
+function worldMap(w){
+  clearTimer();G=null;
+  const W=WORLDS[w];
+  app.innerHTML=`${hud()}<h1 class="center">${W.icon} ${W.name}</h1><p class="center">${W.grade} · Beat <b>${W.boss}</b> to unlock the next world</p>
+  <div class="steps">${W.steps.map((s,i)=>stepCard(w,i,s.n,"4 questions")).join("")}${stepCard(w,7,`${W.bossIcon} ${W.boss}`,"BOSS · 10 questions")}</div>
+  <div class="center" style="margin-top:14px"><button class="btn" onclick="home()">⬅ Worlds</button></div>`;
+}
+function stepCard(w,i,name,sub){
+  const ok=stepUnlocked(w,i),d=S.done[`${w}_${i}`],st=S.stars[`${w}_${i}`]||(d?1:0);
+  return`<div class="step ${i==7?"boss":""} ${d?"done":""} ${ok?"":"locked"}" onclick="${ok?`startStep(${w},${i})`:""}">${ok?(d?"✅":i==7?"⚔️":"▶️"):"🔒"} ${i==7?"":`Step ${i+1}<br>`}<b>${name}</b><small>${sub}</small>${d?`<span class="st">${starStr(st)}</span>`:""}</div>`;
+}
+
+/* ============ GAME ============ */
+let G=null,timerId=null;
+function clearTimer(){if(timerId){clearInterval(timerId);timerId=null}}
+function startTimer(){
+  clearTimer();
+  timerId=setInterval(()=>{
+    if(!G||G.locked||G.frozen||document.hidden)return;
+    G.time--;tick();
+    if(G.time<=0)answer(-1);else if(G.time<=5)sfx.low();
+  },1000);
+}
+function startStep(w,s){
+  if(S.hearts<=0)S.hearts=5;
+  G={w,s,qs:questionsFor(w,s),i:0,correct:0,boss:s===7,hints:0,locked:false,frozen:false,removed:[]};
+  save();showQ();
+}
+function showQ(){
+  clearTimer();
+  const q=G.qs[G.i],W=WORLDS[G.w];
+  G.hints=0;G.locked=false;G.frozen=false;G.removed=[];G.time=30;
+  app.innerHTML=`${hud()}
+  <div class="card"><div class="center"><b>${W.name} · ${G.boss?`${W.bossIcon} BOSS ${W.boss}`:`Step ${G.s+1}: ${W.steps[G.s].n}`}</b> · Question ${G.i+1}/${G.qs.length}</div>
+  <div class="timer"><i id="tbar"></i></div><div class="center">⏱️ <b id="tnum">30</b>s · 🔥 streak ${S.streak%3}/3</div>
+  <div class="qbox">${q.q}</div>${q.vis?`<div class="vis" aria-hidden="true">${q.vis}</div>`:""}<div class="hintbox" id="hint" style="display:none"></div>
+  <div class="opts" id="opts">${q.opts.map((o,k)=>`<button class="opt" id="o${k}" data-k="${k+1}" onclick="answer(${k})">${o}</button>`).join("")}</div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <div class="center" id="tools">
+    <button class="btn alt" id="hbtn" onclick="hint()">💡 Hint (${S.freeHints?"free":"−25"})</button>
+    <button class="btn alt" id="fbtn" onclick="freeze()" ${S.freezes?"":"disabled"}>🧊 Freeze (${S.freezes})</button>
+    <button class="btn red" onclick="quit()">Quit</button></div>
+  <div class="center" id="nextwrap"></div></div>`;
+  tick();startTimer();
+}
+function tick(){
+  const b=$("tbar");if(!b)return;
+  b.style.width=Math.max(0,G.time/30*100)+"%";
+  b.style.background=G.time<=10?"var(--red)":G.time<=20?"var(--gold)":"var(--green)";
+  $("tnum").textContent=Math.max(0,G.time);
+}
+function freeze(){
+  if(G.locked||G.frozen||!S.freezes)return;
+  S.freezes--;G.frozen=true;save();$("fbtn").disabled=true;$("fbtn").textContent="🧊 Frozen!";
+}
+function hint(){
+  if(!G||G.locked||G.hints>=2||!$("hint"))return;
+  const q=G.qs[G.i];
+  if(S.freeHints>0)S.freeHints--;else S.points=Math.max(0,S.points-25);
+  G.hints++;
+  const box=$("hint");box.style.display="block";
+  if(G.hints===1){box.textContent="💡 "+(G.boss?BOSS_TIP:WORLDS[G.w].steps[G.s].tip)}
+  else{
+    const wrong=q.opts.map((o,k)=>k).filter(k=>q.opts[k]!==q.ans);
+    wrong.sort(()=>Math.random()-.5);G.removed=wrong.slice(0,2);
+    G.removed.forEach(k=>{const e=$("o"+k);e.disabled=true;e.classList.add("gone")});
+    box.textContent="💡💡 Two wrong answers removed!";
+  }
+  save();updateHud();
+  $("hbtn").disabled=G.hints>=2;$("hbtn").textContent=`💡 Hint (${S.freeHints?"free":"−25"}) ${G.hints}/2`;
+}
+function updateHud(){const h=document.querySelector(".hud");if(h)h.outerHTML=hud()}
+function answer(k){
+  if(!G||G.locked)return;G.locked=true;clearTimer();
+  const q=G.qs[G.i],ok=k>=0&&q.opts[k]===q.ans;
+  const right=q.opts.indexOf(q.ans);
+  document.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+  $("o"+right).classList.add("right");
+  let m;
+  if(ok){
+    S.points+=100;S.gems+=1;G.correct++;S.streak++;m="✅ Correct! +100 points, +1 💎";
+    if(S.streak%3===0){S.points+=50;m+=` · 🔥 3 in a row! +50 bonus`}
+    if(S.streak>=9)award("streak");
+    sfx.ok();
+  }else{
+    S.points+=10;S.hearts--;S.streak=0;
+    if(k>=0)$("o"+k).classList.add("wrong");
+    m=(k<0?"⏰ Time's up! ":"❌ Not quite. ")+`The answer is ${q.ans}. +10 points, −1 ❤️`;
+    // show the trick so every mistake teaches something
+    const box=$("hint");box.style.display="block";
+    box.textContent="📘 Remember: "+(G.boss?BOSS_TIP:WORLDS[G.w].steps[G.s].tip);
+    sfx.bad();
+  }
+  $("msg").textContent=m;save();updateHud();
+  const last=G.i===G.qs.length-1,dead=S.hearts<=0;
+  $("tools").style.display="none";
+  $("nextwrap").innerHTML=`<button class="btn green" onclick="${dead?"fail()":last?"finish()":"nextQ()"}">${dead?"Continue":last?"Finish ➜":"Next ➜"}</button>`;
+}
+function nextQ(){G.i++;showQ()}
+function quit(){
+  clearTimer();
+  const d=document.createElement("div");d.id="qd";d.className="toast";d.style.top="120px";
+  d.innerHTML='Quit this step? Points and gems stay.<br><button class="btn red" onclick="document.getElementById(\'qd\').remove();worldMap(G.w)">Quit</button><button class="btn green" onclick="resume()">Keep playing</button>';
+  document.body.appendChild(d);
+}
+function resume(){const d=$("qd");if(d)d.remove();if(G&&!G.locked)startTimer()}
+function resetAll(){
+  const d=document.createElement("div");d.id="qd";d.className="toast";d.style.top="120px";
+  d.innerHTML='Erase ALL progress?<br><button class="btn red" onclick="S=fresh();save();document.getElementById(\'qd\').remove();home()">Erase</button><button class="btn green" onclick="document.getElementById(\'qd\').remove()">Cancel</button>';
+  document.body.appendChild(d);
+}
+function fail(){
+  clearTimer();S.hearts=5;S.streak=0;save();
+  app.innerHTML=`${hud()}<div class="card center"><h1>💔 Out of hearts!</h1><p>You answered ${G.correct} correctly. Your hearts are restored. Practise and try again!</p>
+  <button class="btn green" onclick="startStep(${G.w},${G.s})">Try again</button><button class="btn" onclick="worldMap(${G.w})">World map</button></div>`;
+}
+function finish(){
+  clearTimer();
+  const {w,s,boss,correct,qs}=G,W=WORLDS[w],first=!S.done[`${w}_${s}`];
+  S.done[`${w}_${s}`]=1;
+  const gain=first?(boss?15:5):0;S.gems+=gain;
+  const ratio=correct/qs.length,stars=ratio>=1?3:ratio>=.75?2:1;
+  S.stars[`${w}_${s}`]=Math.max(S.stars[`${w}_${s}`]||0,stars);
+  if(boss){S.points+=500;award(`b${w}`);if(correct===qs.length)award("newton")}
+  else award(`s${w}_${s}`);
+  save();
+  if(boss){sfx.win();confetti()}else sfx.clear();
+  const next=boss&&w<2,gemTxt=gain?` · +${gain} 💎`:"";
+  app.innerHTML=`${hud()}<div class="card center">
+    ${boss?`<div class="victory">🏆 VICTORY MATH!</div><h2>You defeated ${W.boss}!</h2><p><b>+500 bonus points</b>${gemTxt}</p>
+      ${correct===10?`<h2 style="color:var(--gold)">🍎 YOU ARE ISAAC NEWTON! 🍎</h2><p>Perfect 10/10!</p>`:""}
+      ${next?`<p>🔓 <b>${WORLDS[w+1].name}</b> is now unlocked!</p>`:w===2?`<p>🎉 You have finished every world in MATH WORLD!</p>`:""}`
+    :`<h1>🎉 Step cleared!</h1><p>${W.steps[s].n}</p>${gain?`<p>+${gain} 💎</p>`:""}`}
+    <div class="bigstars" aria-label="${stars} out of 3 stars">${starStr(stars)}</div>
+    <p>Score this round: ${correct}/${qs.length} correct · Total ⭐ ${S.points}</p>
+    ${!boss?`<button class="btn green" onclick="startStep(${w},${s+1})">${s===6?"Boss fight ⚔️":"Next step ➜"}</button>`:""}
+    <button class="btn alt" onclick="startStep(${w},${s})">Play again</button>
+    <button class="btn" onclick="worldMap(${w})">World map</button><button class="btn alt" onclick="home()">Home</button></div>`;
+}
+
+/* ============ KEYBOARD ============ */
+document.addEventListener("keydown",e=>{
+  if(!G||!$("opts")||$("qd")||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key;
+  if(/^[1-4]$/.test(k)){const b=$("o"+(k-1));if(b&&!b.disabled)answer(k-1)}
+  else if(k==="h"||k==="H")hint();
+  else if((k==="Enter"||k===" ")&&!(e.target&&e.target.tagName==="BUTTON")){
+    const n=document.querySelector("#nextwrap button");if(n){e.preventDefault();n.click()}
+  }
+});
+home();
+</script>
+</body>
+</html>
