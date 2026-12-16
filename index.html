@@ -920,10 +920,27 @@ function accMenu(){
   <p class="center">${ACC?T("Your progress is saved in this account on this device.","تقدمك محفوظ في هذا الحساب على هذا الجهاز."):T("You are playing as a guest. Create an account to keep your progress safe.","أنت تلعب كضيف. أنشئ حساباً لتحفظ تقدمك.")}</p>
   <div class="center">
     ${ACC?"":`<button class="btn green" onclick="accCreateForm()">➕ ${T("Create account","أنشئ حساباً")}</button>`}
-    <button class="btn alt" onclick="accShowCode()">💾 ${T("Save code","رمز الحفظ")}</button>
+${ACC?`<button class="btn alt" onclick="accRenameForm()">✏️ ${T("Change name","غيّر الاسم")}</button>`:""}
+<button class="btn alt" onclick="accShowCode()">💾 ${T("Save code","رمز الحفظ")}</button>
     <button class="btn alt" onclick="accImportForm()">📥 ${T("Use a save code","استخدم رمز الحفظ")}</button>
     <button class="btn" onclick="accSwitch()">🔁 ${T("Switch account","تبديل الحساب")}</button>
     <button class="btn" onclick="home()">${back()}</button></div>`;
+}
+function accRenameForm(msg=""){
+app.innerHTML=`${hud()}<h1 class="center">✏️ ${T("Change name","غيّر الاسم")}</h1>
+<div class="center"><p>${T("New name (up to 20 letters)","الاسم الجديد (حتى 20 حرفاً)")}</p><input id="aname" class="codeinp" style="letter-spacing:1px;font-size:1.5rem;text-transform:none" maxlength="20" autocomplete="off">
+<p>${T("Your 4-digit PIN","رمزك السري المكوّن من 4 أرقام")}</p><input id="apin" class="codeinp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>
+<div class="msg" id="amsg">${msg}</div>
+<div class="center"><button class="btn green" id="abtn">${T("Save","حفظ")}</button><button class="btn" onclick="accMenu()">${T("Back","رجوع")}</button></div>`;
+$("abtn").onclick=()=>accRename($("aname").value,$("apin").value);
+}
+function accRename(nn,pin){
+nn=(nn||"").trim().slice(0,20);const a=accLoad(),u=a.users[ACC];
+if(!nn)return accRenameForm(T("Type a name","اكتب اسماً"));
+if(!u||u.pin!==pinHash(pin,ACC))return accRenameForm(T("Wrong PIN","الرمز السري غير صحيح"));
+if(nn.toLowerCase()!==ACC.toLowerCase()&&Object.keys(a.users).some(n=>n.toLowerCase()===nn.toLowerCase()))return accRenameForm(T("That name is taken","هذا الاسم مستخدم"));
+delete a.users[ACC];a.users[nn]={pin:pinHash(pin,nn),data:u.data};a.cur=nn;accStore(a);ACC=nn;save();
+toast("✅ "+T("Name changed","تم تغيير الاسم"));accMenu();
 }
 function accSwitch(){const a=accLoad();a.cur=null;a.guest=false;accStore(a);ACC=null;S=load();if(S.lang==="en"||S.lang==="ar")LANG=S.lang;applyLang();accScreen()}
 function accCode(){return"MW1."+btoa(unescape(encodeURIComponent(JSON.stringify({n:ACC||"",d:S}))))}
