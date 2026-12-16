@@ -2,7 +2,9 @@
 (function(){
 "use strict";
 const VERSION="MATH WORLD 1.2 — THE SECRET WORLD & DAILY CHALLENGES UPDATE";
-const SECRET=15, REW=[100,200,300,400,500,600,1000];
+const SECRET=15, REW=[100,200,300,400,500,600,1000], RCAP=1e300;
+const rewardFor=n=>n<=7?REW[n-1]:Math.min(RCAP,1000*Math.pow(2,n-7));
+const nf=n=>{n=Number(n);return n<1e15?n.toLocaleString("en-US"):n.toExponential(2).replace("e+","e")};
 const z2=n=>String(n).padStart(2,"0");
 const ymd=d=>d.getFullYear()+"-"+z2(d.getMonth()+1)+"-"+z2(d.getDate());
 const today=()=>ymd(new Date());
@@ -89,27 +91,27 @@ const nextBadgeHint=()=>{const s=effStreak(),n=SB.find(b=>b[0]>s);return n?T(`Ne
 
 /* ---------- screens ---------- */
 function calendar(){
-  const got=claimedToday()?((D().streak-1)%7)+1:(effStreak()%7),nowIdx=claimedToday()?-1:got;
-  return`<div class="cal">${REW.map((p,i)=>`<div class="cald ${i<got?"got":""} ${i===nowIdx?"now":""} ${i===6?"big":""}">${T("Day","يوم")} ${i+1}<b>${i===6?"🧰":i<got?"✅":"⭐"}</b>${p}</div>`).join("")}</div>`;
+const k=claimedToday()?D().streak-1:effStreak(),base=Math.floor(k/7)*7,got=claimedToday()?k-base+1:k-base,nowIdx=claimedToday()?-1:got;
+return`<div class="cal">${[0,1,2,3,4,5,6].map(i=>{const day=base+i+1,p=rewardFor(day),big=day%7===0;return`<div class="cald ${i<got?"got":""} ${i===nowIdx?"now":""} ${big?"big":""}">${T("Day","يوم")} ${day}<b>${big?"🧰":i<got?"✅":"⭐"}</b>${nf(p)}</div>`}).join("")}</div>`;
 }
 function dailyHome(){
   clearTimer();G=null;gold(false);
   const d=D(),t=today(),s=effStreak(),dn=doneToday(),cl=claimedToday();
   const missed=d.streak>0&&d.last&&d.last!==t&&d.last!==yest();
   const w=chosenWorld(),l=levelWorlds(),running=d.run&&d.run.date===t&&!dn;
-  const ns=nextStreak(),rew=REW[(ns-1)%7];
+const ns=nextStreak(),rew=rewardFor(ns);
   let action;
   if(cl)action=`<p>✅ <b>${T("Reward claimed today! Great job!","تم استلام مكافأة اليوم! أحسنت!")}</b></p><p>${T("Next challenge in","التحدي القادم بعد")} <b class="cd">${fmt(msLeft())}</b></p>`;
-  else if(dn)action=`<p>🎉 ${T(`You finished today's challenge: ${d.run?d.run.correct:5}/5 correct!`,`أنهيت تحدي اليوم: ${d.run?d.run.correct:5}/5 صحيحة!`)}</p><button class="btn green claim" onclick="dailyClaim()">🎁 ${T("CLAIM REWARD","استلم المكافأة")} (+${rew} ⭐)</button>`;
+else if(dn)action=`<p>🎉 ${T(`You finished today's challenge: ${d.run?d.run.correct:5}/5 correct!`,`أنهيت تحدي اليوم: ${d.run?d.run.correct:5}/5 صحيحة!`)}</p><button class="btn green claim" onclick="dailyClaim()">🎁 ${T("CLAIM REWARD","استلم المكافأة")} (+${nf(rew)} ⭐)</button>`;
   else action=`<p>${running?T("Pick up where you stopped!","أكمل من حيث توقفت!"):T("Today's challenge: 5 questions matched to your grade.","تحدي اليوم: 5 أسئلة مناسبة لصفك.")}</p>
     ${running?"":`<div><button class="btn alt" onclick="dailyGrade(-1)" ${l.indexOf(w)<=0?"disabled":""}>◀</button> <b>${tr(WORLDS[w].grade)}</b> <button class="btn alt" onclick="dailyGrade(1)" ${l.indexOf(w)>=l.length-1?"disabled":""}>▶</button></div>`}
     <button class="btn green" onclick="dailyStart()">▶ ${running?T("Continue","متابعة"):T("Start today's challenge","ابدأ تحدي اليوم")}</button>
-    <p>${T("Finish it to claim","أنهِه لتستلم")} <b>${rew} ⭐</b> · ${T("resets in","يتجدد بعد")} <b class="cd">${fmt(msLeft())}</b></p>`;
+<p>${T("Finish it to claim","أنهِه لتستلم")} <b>${nf(rew)} ⭐</b> · ${T("resets in","يتجدد بعد")} <b class="cd">${fmt(msLeft())}</b></p>`;
   app.innerHTML=`${hud()}<div id="dailyRoot" data-daily-root="1"></div><h1 class="center">📅 ${T("Daily Math Challenge","تحدي الرياضيات اليومي")}</h1>
   <div class="card center"><span class="fire">🔥</span><h2>${T(`${s}-day streak`,`سلسلة ${s} يوم`)}</h2>
     <small>${T("Best streak","أفضل سلسلة")}: ${Math.max(d.best,s)} · ${T("Challenges claimed","التحديات المستلمة")}: ${d.total}</small>
     <p>${missed?T("A fresh streak starts today. Your points and badges are safe! 💪","تبدأ سلسلة جديدة اليوم. نقاطك وأوسمتك بأمان! 💪"):nextBadgeHint()}</p></div>
-  <div class="card center"><h3>🗓️ ${T("7-day reward calendar","تقويم مكافآت 7 أيام")}</h3>${calendar()}<small>${T("Total each week: 3,100 points. After Day 7 the calendar starts again and your streak keeps counting!","المجموع الأسبوعي: 3,100 نقطة. بعد اليوم 7 يبدأ التقويم من جديد وتستمر سلسلتك بالعدّ!")}</small></div>
+<div class="card center"><h3>🗓️ ${T("Reward calendar","تقويم المكافآت")}</h3>${calendar()}<small>${T("Days 1 to 7 give 100, 200, 300, 400, 500, 600 and 1,000. After that the reward doubles every single day, forever!","الأيام 1 إلى 7 تعطي 100 و200 و300 و400 و500 و600 و1,000. بعد ذلك تتضاعف المكافأة كل يوم، إلى ما لا نهاية!")}</small></div>
   <div class="card center">${action}</div>
   <div class="center"><button class="btn" onclick="home()">${back()}</button></div>`;
 }
@@ -152,14 +154,14 @@ function overlay(html,ms){
 function chestOverlay(rew,day,streak){
   const coins=Array.from({length:9},(_,i)=>`<span class="coin" style="--dx:${(i-4)*22}px;animation-delay:${.6+i*.08}s">🪙</span>`).join("");
   overlay(`<div class="rays"></div><div class="chest"><div class="gl"></div><div class="bd"></div><div class="lid"></div>${coins}</div>
-  <h1 style="color:#ffd23f;margin-top:50px">+${rew} ⭐</h1><h3>${T(`Day ${day} reward!`,`مكافأة اليوم ${day}!`)} 🔥 ${T(`${streak}-day streak`,`سلسلة ${streak} يوم`)}</h3><small>${T("Tap to continue","المس للمتابعة")}</small>`,5200);
+<h1 style="color:#ffd23f;margin-top:50px">+${nf(rew)} ⭐</h1><h3>${T(`Day ${day} reward!`,`مكافأة اليوم ${day}!`)} 🔥 ${T(`${streak}-day streak`,`سلسلة ${streak} يوم`)}</h3><small>${T("Tap to continue","المس للمتابعة")}</small>`,5200);
 }
 function badgeOverlay(b){
   overlay(`<div class="rays"></div><div class="bigbadge">${b.ic}</div><h1 style="color:#ffd23f">${T("STREAK BADGE UNLOCKED!","وسام التتابع!")}</h1><h2>${tr(b.n)}</h2><small>${T("Tap to continue","المس للمتابعة")}</small>`,7000);
 }
 window.dailyClaim=function(){
   const d=D(),t=today();if(d.claimDate===t||d.doneDate!==t)return;
-  const ns=nextStreak(),day=((ns-1)%7)+1,rew=REW[day-1];
+const ns=nextStreak(),day=ns,rew=rewardFor(ns);
   d.streak=ns;d.last=t;d.claimDate=t;d.best=Math.max(d.best,ns);d.total++;
   S.points+=rew;save();
   const got=[];SB.forEach(([n,id])=>{if(ns>=n&&!S.badges[id]){S.badges[id]=1;got.push(BADGES.find(b=>b.id===id))}});
