@@ -935,7 +935,7 @@ function accShowCode(){
   <div class="center"><button class="btn green" onclick="accCopy()">📋 ${T("Copy","نسخ")}</button><button class="btn" onclick="accMenu()">${back()}</button></div>`;
 }
 function accCopy(){const t=$("acode");t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast("📋 "+T("Copied","تم النسخ")),()=>{document.execCommand("copy");toast("📋 "+T("Copied","تم النسخ"))})}catch(e){try{document.execCommand("copy");toast("📋 "+T("Copied","تم النسخ"))}catch(_){}}}
-function boot(){const a=accLoad();if(!S.lang)langPick();else if(ACC||a.guest)home();else accScreen()}
+function boot(){const a=accLoad();if(ACC||a.guest)home();else langPick()}
 boot();
 </script>
 </body>
