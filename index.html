@@ -859,7 +859,7 @@ function accScreen(msg=""){
   <div class="msg" id="amsg">${msg}</div>
   <div class="center">
     <button class="btn green" onclick="accCreateForm()">➕ ${D("Create account","أنشئ حساباً")}</button>
-    <button class="btn alt" onclick="accImportForm()">📥 ${D("Use a save code","استخدم رمز الحفظ")}</button>
+<button class="btn alt" onclick="accImportForm()">📥 ${D("Log in from another device","ادخل من جهاز آخر")}</button>
     <button class="btn" onclick="accGuest()">🧍 ${D("Play as guest","العب كضيف")}</button></div>`;
 }
 function accGuest(){const a=accLoad();a.guest=true;a.cur=null;accStore(a);ACC=null;S=load();if(S.lang==="en"||S.lang==="ar")LANG=S.lang;applyLang();home()}
@@ -902,8 +902,8 @@ name=(name||"").trim().slice(0,20);
 }
 function accImportForm(msg=""){
   document.documentElement.dir="ltr";
-  app.innerHTML=`<div class="logo">MATH WORLD</div><div class="sub">📥 ${D("Use a save code","استخدم رمز الحفظ")}</div>
-  <div class="center"><p>${D("Paste the save code","الصق رمز الحفظ")}</p><textarea id="acode" rows="4" style="width:min(520px,92vw);font:inherit;border-radius:12px;padding:8px;direction:ltr"></textarea>
+app.innerHTML=`<div class="logo">MATH WORLD</div><div class="sub">📥 ${D("Log in from another device","ادخل من جهاز آخر")}</div>
+<div class="center"><p>${D("On your other device: press 👤, then Save code, then Copy. Paste it here:","على جهازك الآخر: اضغط 👤 ثم رمز الحفظ ثم نسخ. الصقه هنا:")}</p><textarea id="acode" rows="4" style="width:min(520px,92vw);font:inherit;border-radius:12px;padding:8px;direction:ltr"></textarea>
   <p>${D("Make a 4-digit PIN","اختر رمزاً سرياً من 4 أرقام")}</p><input id="apin" class="codeinp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>
   <div class="msg" id="amsg">${msg}</div>
   <div class="center"><button class="btn green" id="abtn">${D("Load","تحميل")}</button><button class="btn" onclick="${ACC?"accMenu()":"accScreen()"}">${D("Back","رجوع")}</button></div>`;
@@ -922,7 +922,7 @@ function accMenu(){
     ${ACC?"":`<button class="btn green" onclick="accCreateForm()">➕ ${T("Create account","أنشئ حساباً")}</button>`}
 ${ACC?`<button class="btn alt" onclick="accRenameForm()">✏️ ${T("Change name","غيّر الاسم")}</button>`:""}
 <button class="btn alt" onclick="accShowCode()">💾 ${T("Save code","رمز الحفظ")}</button>
-    <button class="btn alt" onclick="accImportForm()">📥 ${T("Use a save code","استخدم رمز الحفظ")}</button>
+<button class="btn alt" onclick="accImportForm()">📥 ${T("Log in from another device","ادخل من جهاز آخر")}</button>
     <button class="btn" onclick="accSwitch()">🔁 ${T("Switch account","تبديل الحساب")}</button>
     <button class="btn" onclick="home()">${back()}</button></div>`;
 }
