@@ -849,7 +849,7 @@ document.addEventListener("keydown",e=>{
 });
 /* ============ ACCOUNTS (profiles on this device + save code) ============ */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const D=(en,ar)=>`${en} · ${ar}`;   // both languages, for screens shown before a language is chosen
+const D=(en,ar)=>(S&&(S.lang==="en"||S.lang==="ar"))?T(en,ar):`${en} · ${ar}`;
 const pinHash=(pin,name)=>{let h=5381;const t=name.toLowerCase()+"|"+pin;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return String(h)};
 function accScreen(msg=""){
   clearTimer();G=null;const a=accLoad(),names=Object.keys(a.users);
