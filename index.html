@@ -581,8 +581,28 @@ function mpAv(kind,av){
   if(MP&&MP.starting)return;
   mpQuiet();
   MP={host:kind==="create",w:MPW,myAv:av,id:0,players:[],code:"",live:false,inRound:false,playing:false,screen:"",conns:[],applied:false,myDone:false,myScore:0,chat:[],unread:0,chatOpen:false};
-  if(MP.host){MP.players=[{id:0,av,done:false,score:0}];mpStartHost()}else mpJoinScreen();
+  if(MP.host){MP.players=[{id:0,av,done:false,score:0}];mpCreateChoice()}else mpJoinChoice();
   chatBtn();
+}
+function mpCreateChoice(){
+  MP.screen="choice";
+  app.innerHTML=`${hud()}<h1 class="center">🎉 ${T("Create new party","أنشئ مجموعة جديدة")}</h1>
+  <div class="langs">
+    <button class="lang m1" onclick="mpCreate(false)">🔒 ${T("Private party","مجموعة خاصة")}<small>${T("Only friends with your code can join","فقط أصدقاؤك الذين لديهم الرمز يمكنهم الانضمام")}</small></button>
+    <button class="lang m2" onclick="mpCreate(true)">🌍 ${T("Public party","مجموعة عامة")}<small>${T("Anyone in the world can find and join you","يمكن لأي شخص في العالم أن يجدك وينضم إليك")}</small></button>
+  </div>
+  <div class="center"><button class="btn" onclick="mpLeave()">${back()}</button></div>`;
+}
+function mpCreate(pub){if(!MP||MP.starting)return;MP.pub=pub;chatBtn();mpStartHost()}
+function mpJoinChoice(msg=""){
+  MP.screen="choice";MP.joining=false;MP.finding=false;
+  app.innerHTML=`${hud()}<h1 class="center">🔑 ${T("Join party","انضم إلى مجموعة")}</h1>
+  <div class="langs">
+    <button class="lang m1" onclick="mpJoinScreen()">🔢 ${T("Enter a code","اكتب رمزاً")}<small>${T("Join your friend's party","انضم إلى مجموعة صديقك")}</small></button>
+    <button class="lang m2" onclick="mpFind()">🌍 ${T("Find a game","ابحث عن لعبة")}<small>${T("Join a public party from anywhere in the world","انضم إلى مجموعة عامة من أي مكان في العالم")}</small></button>
+  </div>
+  <div class="msg" id="pmsg">${msg}</div>
+  <div class="center"><button class="btn" onclick="mpLeave()">${back()}</button></div>`;
 }
 const mpMe=()=>MP.players.find(p=>p.id===MP.id);
 function mpMsg(txt){MP.screen="msg";app.innerHTML=`${hud()}<div class="card center"><h2>${txt}</h2><button class="btn" onclick="mpLeave()">${back()}</button></div>`}
@@ -601,16 +621,18 @@ if(!MP.host&&MP.live&&(MP.screen==="join"||MP.screen==="msg"||MP.screen===""))mp
   else if(MP.screen==="wait")mpWait();
   mpCheck();
 }
+const PUBN=16;
 function mpStartHost(){
   mpLoad(()=>{
     if(MP.starting)return;MP.starting=true;
     const tryId=n=>{
-      MP.code=newCode();
+      MP.code=MP.pub?"PB"+String(n+1).padStart(2,"0"):newCode();
       const p=new Peer("mw1-"+MP.code);MP.peer=p;
       p.on("open",()=>mpLobby());
       p.on("connection",c=>{c.on("data",m=>mpHostMsg(c,m));c.on("close",()=>mpDrop(c))});
       p.on("error",e=>{
-        if(e.type==="unavailable-id"&&n<5){try{p.destroy()}catch(_){}tryId(n+1)}
+        if(e.type==="unavailable-id"&&n<(MP&&MP.pub?PUBN-1:5)){try{p.destroy()}catch(_){}tryId(n+1)}
+        else if(e.type==="unavailable-id"&&MP&&MP.pub&&!MP.live)mpMsg(T("All public rooms are full right now. Try again soon.","كل الغرف العامة ممتلئة الآن. حاول بعد قليل."))
         else if(MP&&!MP.live)mpMsg(T("Could not create a party. Try again.","تعذّر إنشاء المجموعة. حاول مجدداً."));
       });
     };
@@ -644,7 +666,33 @@ function mpJoinScreen(msg=""){
   <p class="center">${T("Type the code from your friend's screen:","اكتب الرمز الظاهر في شاشة صديقك:")}</p>
   <div class="center"><input id="pcode" class="codeinp" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD"></div>
   <div class="msg" id="pmsg">${msg}</div>
-  <div class="center"><button class="btn green" onclick="mpJoin()">${T("Join","انضم")}</button><button class="btn" onclick="mpLeave()">${back()}</button></div>`;
+  <div class="center"><button class="btn green" onclick="mpJoin()">${T("Join","انضم")}</button><button class="btn" onclick="mpJoinChoice()">${back()}</button></div>`;
+}
+function mpLeaveFind(){if(MP){MP.joining=false;MP.finding=false}mpLeave()}
+function mpFind(){
+  if(!MP||MP.joining)return;MP.joining=true;MP.finding=true;MP.screen="join";
+  app.innerHTML=`${hud()}<div class="card center"><h2>🌍 ${T("Searching for a game…","جارٍ البحث عن لعبة…")}</h2><div class="msg" id="pmsg">${T("Looking for public parties around the world","نبحث عن مجموعات عامة حول العالم")}</div><button class="btn" onclick="mpLeaveFind()">${back()}</button></div>`;
+  if(!MP.tok)MP.tok=Math.random().toString(36).slice(2)+Date.now().toString(36);
+  const me=MP;
+  mpLoad(()=>{
+    if(MP!==me)return;
+    const p=new Peer();me.peer=p;let n=0,curId="";
+    const none=msg=>{if(MP!==me||me.live)return;clearTimeout(me.t);try{p.destroy()}catch(_){}me.peer=null;me.conn=null;mpJoinChoice(msg||T("No public games right now. Create a public party and wait for others!","لا توجد ألعاب عامة الآن. أنشئ مجموعة عامة وانتظر الآخرين!"))};
+    const miss=id=>{if(MP!==me||me.live||id!==curId)return;clearTimeout(me.t);try{me.conn&&me.conn.close()}catch(_){}me.conn=null;next()};
+    const next=()=>{
+      if(MP!==me||me.live)return;
+      if(n>=PUBN)return none();
+      n++;const id="PB"+String(n).padStart(2,"0");curId=id;me.code=id;
+      const c=p.connect("mw1-"+id,{reliable:true});me.conn=c;
+      me.t=setTimeout(()=>miss(id),5000);
+      c.on("data",mpGuestMsg);
+      c.on("open",()=>{try{c.send({t:"hello",av:me.myAv,tok:me.tok})}catch(_){}});
+      c.on("close",()=>{if(MP===me&&me.conn===c&&me.live){toast(T("The party ended","انتهت المجموعة"));mpLeave()}});
+    };
+    me.fail=()=>miss(curId);
+    p.on("open",next);
+    p.on("error",e=>{if(e.type==="peer-unavailable"){const m=String(e.message||"");if(!m||m.indexOf("mw1-"+curId)>=0)miss(curId)}else none(T("Online play is not available right now. Check your internet.","اللعب عبر الإنترنت غير متاح الآن. تأكد من اتصالك بالإنترنت."))});
+  });
 }
 function mpJoin(){
   if(MP.joining)return;
@@ -686,7 +734,7 @@ function mpPlayersRow(){return `<div class="center prow">${MP.players.map(p=>`<s
 function mpLobby(){
   clearTimer();G=null;MP.screen="lobby";MP.inRound=false;
   const W=WORLDS[MP.w],n=MP.players.length;
-  app.innerHTML=`<div style="direction:ltr"><div class="pcode">🎟️ ${T("Party code","رمز المجموعة")}: <b>${MP.code}</b></div></div>
+  app.innerHTML=`<div style="direction:ltr"><div class="pcode">🎟️ ${T("Party code","رمز المجموعة")}: <b>${MP.code}</b>${MP.pub||/^PB\d\d$/.test(MP.code)?" 🌍":""}</div></div>
   ${hud()}<h1 class="center">${W.icon} ${tr(W.name)} · 👥 ${n}/4</h1>
   ${mpPlayersRow()}
   <p class="center">${n>1?T("Your party is ready!","مجموعتك جاهزة!"):T("Waiting for friends to join… (2 to 4 players)","بانتظار انضمام الأصدقاء… (من 2 إلى 4 لاعبين)")}</p>
