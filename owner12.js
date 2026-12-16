@@ -19,6 +19,11 @@ window.badges=function(){ownerAll();return _badges.apply(this,arguments)};
 const _home=window.home;
 window.home=function(){ownerAll();return _home.apply(this,arguments)};
 if(typeof window.dailyHome==="function"){const _dh=window.dailyHome;window.dailyHome=function(){ownerAll();return _dh.apply(this,arguments)}}
+if(typeof window.dailyClaim==="function"){const _dc=window.dailyClaim;window.dailyClaim=function(){
+  const r=_dc.apply(this,arguments);
+  try{if(isOwner()&&S.daily){const p=x=>String(x).padStart(2,"0"),f=d=>d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()),n=new Date(),t=f(n);
+    if(S.daily.claimDate===t){const y=new Date();y.setDate(y.getDate()-1);S.daily.last=f(y);S.daily.claimDate="";S.daily.doneDate=t;save();window.dailyHome()}}}catch(e){}
+  return r}}
 ownerAll();
 if(document.querySelector(".worlds"))home();
 })();
