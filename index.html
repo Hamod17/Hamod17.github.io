@@ -306,8 +306,8 @@ const app=$("app");
 function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 function award(id){if(S.badges[id])return;S.badges[id]=1;const b=BADGES.find(x=>x.id===id);toast(`🏅 ${T("Badge unlocked","وسام جديد")}: ${tr(b.n)}`);save()}
 const worldDone=w=>!!S.done[`${w}_7`];
-const worldUnlocked=w=>w===ORDER[0]||worldDone(ORDER[ORDER.indexOf(w)-1])||(w===0&&[0,1,2,3,4,5,6,7].some(i=>S.done["0_"+i]));
-const stepUnlocked=(w,s)=>worldUnlocked(w)&&(s===0||!!S.done[`${w}_${s-1}`]);
+const worldUnlocked=w=>isOwner()||w===ORDER[0]||worldDone(ORDER[ORDER.indexOf(w)-1])||(w===0&&[0,1,2,3,4,5,6,7].some(i=>S.done["0_"+i]));
+const stepUnlocked=(w,s)=>isOwner()||worldUnlocked(w)&&(s===0||!!S.done[`${w}_${s-1}`]);
 const hearts=n=>"❤️".repeat(Math.max(0,n))+"🖤".repeat(Math.max(0,5-n));
 const starStr=n=>"★".repeat(n)+"☆".repeat(3-n);
 const gameName=()=>T("MATH WORLD 1.1","عالم الرياضيات");
@@ -1029,6 +1029,16 @@ function accShowCode(){
 }
 function accCopy(){const t=$("acode");t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast("📋 "+T("Copied","تم النسخ")),()=>{document.execCommand("copy");toast("📋 "+T("Copied","تم النسخ"))})}catch(e){try{document.execCommand("copy");toast("📋 "+T("Copied","تم النسخ"))}catch(_){}}}
 function boot(){const a=accLoad();if(ACC||a.guest)home();else langPick()}
+/* ============ OWNER ============ */
+const c53=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
+const isOwner=()=>{try{if(!ACC)return false;const u=accLoad().users[ACC];return !!u&&c53("own|"+ACC.toLowerCase()+"|"+u.pin)===1509654717244626}catch(e){return false}};
+function buy(i){
+  const it=window._items[i],own=!!it.skin&&S.skins.includes(it.ic);
+  if(!own&&!isOwner()&&S.gems<it.c){toast(T("Not enough gems 💎","جواهرك لا تكفي 💎"));return}
+  const err=it.f();if(err){toast(err);return}
+  if(!own){if(!isOwner())S.gems-=it.c;award("shop")}
+  save();shop();
+}
 boot();
 </script>
 </body>
