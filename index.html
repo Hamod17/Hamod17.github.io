@@ -859,7 +859,7 @@ function accScreen(msg=""){
   <div class="msg" id="amsg">${msg}</div>
   <div class="center">
     <button class="btn green" onclick="accCreateForm()">➕ ${D("Create account","أنشئ حساباً")}</button>
-<button class="btn alt" onclick="accImportForm()">📥 ${D("Log in from another device","ادخل من جهاز آخر")}</button>
+<button class="btn alt" onclick="accImportForm()">🔑 ${D("Log in","تسجيل الدخول")}</button>
     <button class="btn" onclick="accGuest()">🧍 ${D("Play as guest","العب كضيف")}</button></div>`;
 }
 function accGuest(){const a=accLoad();a.guest=true;a.cur=null;accStore(a);ACC=null;S=load();if(S.lang==="en"||S.lang==="ar")LANG=S.lang;applyLang();home()}
@@ -922,7 +922,7 @@ function accMenu(){
     ${ACC?"":`<button class="btn green" onclick="accCreateForm()">➕ ${T("Create account","أنشئ حساباً")}</button>`}
 ${ACC?`<button class="btn alt" onclick="accRenameForm()">✏️ ${T("Change name","غيّر الاسم")}</button>`:""}
 <button class="btn alt" onclick="accShowCode()">💾 ${T("Save code","رمز الحفظ")}</button>
-<button class="btn alt" onclick="accImportForm()">📥 ${T("Log in from another device","ادخل من جهاز آخر")}</button>
+<button class="btn alt" onclick="accImportForm()">🔑 ${T("Log in","تسجيل الدخول")}</button>
     <button class="btn" onclick="accSwitch()">🔁 ${T("Switch account","تبديل الحساب")}</button>
     <button class="btn" onclick="home()">${back()}</button></div>`;
 }
@@ -943,11 +943,27 @@ delete a.users[ACC];a.users[nn]={pin:pinHash(pin,nn),data:u.data};a.cur=nn;accSt
 toast("✅ "+T("Name changed","تم تغيير الاسم"));accMenu();
 }
 function accSwitch(){const a=accLoad();a.cur=null;a.guest=false;accStore(a);ACC=null;S=load();if(S.lang==="en"||S.lang==="ar")LANG=S.lang;applyLang();accScreen()}
-function accCode(){return"MW1."+btoa(unescape(encodeURIComponent(JSON.stringify({n:ACC||"",d:S}))))}
+function accCode(){const u=ACC?(accLoad().users[ACC]||{}):{};return"MW1."+btoa(unescape(encodeURIComponent(JSON.stringify({n:ACC||"",p:u.pin||"",d:S}))))}
+function accImportForm(msg=""){
+document.documentElement.dir="ltr";
+app.innerHTML=`<div class="logo">MATH WORLD</div><div class="sub">🔑 ${D("Log in","تسجيل الدخول")}</div>
+<div class="center"><p>${D("Type your account code","اكتب رمز حسابك")}</p><textarea id="acode" rows="4" style="width:min(520px,92vw);font:inherit;border-radius:12px;padding:8px;direction:ltr"></textarea></div>
+<div class="msg" id="amsg">${msg}</div>
+<div class="center"><button class="btn green" id="abtn">${D("Log in","دخول")}</button><button class="btn" onclick="${ACC?"accMenu()":"accScreen()"}">${D("Back","رجوع")}</button></div>`;
+$("abtn").onclick=accLoginCode;
+}
+function accLoginCode(){
+let o;try{const c=$("acode").value.trim().replace(/\s+/g,"");if(!c.startsWith("MW1."))throw 0;o=JSON.parse(decodeURIComponent(escape(atob(c.slice(4)))));if(!o||!o.d||typeof o.d.points!=="number"||!o.n||!o.p)throw 0}catch(e){return accImportForm(D("That code does not work","هذا الرمز لا يعمل"))}
+const a=accLoad(),n=String(o.n).trim().slice(0,20),ex=Object.keys(a.users).find(x=>x.toLowerCase()===n.toLowerCase());
+if(ex&&a.users[ex].pin!==String(o.p))return accImportForm(D("This name is already on this device with another PIN","هذا الاسم موجود على هذا الجهاز برمز سري آخر"));
+const k=ex||n;a.users[k]={pin:String(o.p),data:Object.assign(fresh(),o.d)};a.cur=k;a.guest=false;accStore(a);
+ACC=k;S=Object.assign(fresh(),o.d);if(S.lang==="en"||S.lang==="ar")LANG=S.lang;applyLang();
+toast("✅ "+T("Welcome back","أهلاً بعودتك"));home();
+}
 function accShowCode(){
   const c=accCode();
   app.innerHTML=`${hud()}<h1 class="center">💾 ${T("Save code","رمز الحفظ")}</h1>
-  <p class="center">${T("Copy this code. On another device, press 'Use a save code' and paste it to get your progress there.","انسخ هذا الرمز. على جهاز آخر اضغط «استخدم رمز الحفظ» والصقه لتحصل على تقدمك هناك.")}</p>
+<p class="center">${T("Copy this code. On your other device, press 'Log in' and type this code to get into your account.","انسخ هذا الرمز. على جهازك الآخر اضغط «تسجيل الدخول» واكتب هذا الرمز لتدخل حسابك.")}</p>
   <div class="center"><textarea id="acode" rows="5" readonly style="width:min(520px,92vw);font:inherit;border-radius:12px;padding:8px;direction:ltr" onclick="this.select()">${c}</textarea></div>
   <div class="center"><button class="btn green" onclick="accCopy()">📋 ${T("Copy","نسخ")}</button><button class="btn" onclick="accMenu()">${back()}</button></div>`;
 }
