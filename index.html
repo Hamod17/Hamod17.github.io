@@ -181,6 +181,66 @@ const GEN=[
   r=>{const l=ri(r,3,15),w=ri(r,2,l);return[T(`A rectangle is ${l} long and ${w} wide. What is its perimeter?`,`مستطيل طوله ${E(l)} وعرضه ${E(w)}.<br>ما محيطه؟`),2*(l+w),{dis:[l*w,l+w,2*l,2*w+l]}]},
   r=>{const l=ri(r,3,12),w=ri(r,2,12);return[T(`A rectangle is ${l} long and ${w} wide. What is its area?`,`مستطيل طوله ${E(l)} وعرضه ${E(w)}.<br>ما مساحته؟`),l*w,{dis:[2*(l+w),l+w,l*w+l,l*w-w]}]}
  ]];
+/* ============ KG WORLDS (Pre-KG1, KG1, KG2) - ids 3,4,5, shown BEFORE Grade 1 ============ */
+const ORDER=[3,4,5,0,1,2];
+WORLDS.push(
+ {id:3,name:{en:"Pre-KG1 World",ar:"عالم ما قبل الروضة"},grade:{en:"Pre-KG1",ar:"تمهيدي"},icon:"🐣",cls:"w1",boss:{en:"Sleepy Bear",ar:"الدب النعسان"},bossIcon:"🐻",
+  steps:[
+   {n:{en:"Count to 3",ar:"العدّ حتى 3"},tip:{en:"Point at each picture and say the numbers: 1, 2, 3.",ar:"أشِر إلى كل صورة وقل الأرقام: 1، 2، 3."}},
+   {n:{en:"Count to 5",ar:"العدّ حتى 5"},tip:{en:"Touch each picture once while you count.",ar:"المس كل صورة مرة واحدة وأنت تعدّ."}},
+   {n:{en:"Count to 10",ar:"العدّ حتى 10"},tip:{en:"Count slowly. Touch each one only once.",ar:"عُدّ ببطء. المس كل واحدة مرة واحدة فقط."}},
+   {n:{en:"What comes next?",ar:"ما الرقم التالي؟"},tip:{en:"The next number is one more.",ar:"الرقم التالي هو واحد أكثر."}},
+   {n:{en:"Bigger number",ar:"العدد الأكبر"},tip:{en:"The bigger number is the one you say later when you count.",ar:"العدد الأكبر هو الذي تقوله متأخراً عند العدّ."}},
+   {n:{en:"One more",ar:"واحد أكثر"},tip:{en:"One more means add 1.",ar:"واحد أكثر يعني أن تزيد 1."}},
+   {n:{en:"Shapes",ar:"الأشكال"},tip:{en:"A triangle has 3 sides. A square has 4 sides.",ar:"المثلث له 3 أضلاع. المربع له 4 أضلاع."}}]},
+ {id:4,name:{en:"KG1 World",ar:"عالم الروضة الأولى"},grade:{en:"KG1",ar:"الروضة الأولى"},icon:"🌈",cls:"w2",boss:{en:"Silly Octopus",ar:"الأخطبوط المرح"},bossIcon:"🐙",
+  steps:[
+   {n:{en:"Count to 10",ar:"العدّ حتى 10"},tip:{en:"Count slowly and touch each one.",ar:"عُدّ ببطء والمس كل واحدة."}},
+   {n:{en:"What comes next?",ar:"ما العدد التالي؟"},tip:{en:"Count up in order: the next number is one more.",ar:"عُدّ بالترتيب: العدد التالي هو واحد أكثر."}},
+   {n:{en:"Add within 5",ar:"الجمع حتى 5"},tip:{en:"Count all the pictures together.",ar:"عُدّ كل الصور معاً."}},
+   {n:{en:"Take away within 5",ar:"الطرح حتى 5"},tip:{en:"Take away means some go away. Count what is left.",ar:"الطرح يعني أن بعضها يذهب. عُدّ ما بقي."}},
+   {n:{en:"Add within 10",ar:"الجمع حتى 10"},tip:{en:"Start at the bigger number and count up.",ar:"ابدأ من العدد الأكبر ثم عُدّ إلى الأمام."}},
+   {n:{en:"Smaller number",ar:"العدد الأصغر"},tip:{en:"The smaller number comes first when you count.",ar:"العدد الأصغر يأتي أولاً عند العدّ."}},
+   {n:{en:"Count by 10s",ar:"العدّ بالعشرات"},tip:{en:"Count by tens: 10, 20, 30, 40.",ar:"عُدّ بالعشرات: 10، 20، 30، 40."}}]},
+ {id:5,name:{en:"KG2 World",ar:"عالم الروضة الثانية"},grade:{en:"KG2",ar:"الروضة الثانية"},icon:"🚀",cls:"w3",boss:{en:"Dino Count",ar:"ديناصور العدّ"},bossIcon:"🦖",
+  steps:[
+   {n:{en:"Count to 50",ar:"العدّ حتى 50"},tip:{en:"The next number is one more than the last one.",ar:"العدد التالي هو واحد أكثر من العدد السابق."}},
+   {n:{en:"Add within 10",ar:"الجمع حتى 10"},tip:{en:"Start at the bigger number and count up.",ar:"ابدأ من العدد الأكبر ثم عُدّ إلى الأمام."}},
+   {n:{en:"Subtract within 10",ar:"الطرح حتى 10"},tip:{en:"Start at the big number and count back.",ar:"ابدأ من العدد الأكبر ثم عُدّ إلى الخلف."}},
+   {n:{en:"Teen numbers",ar:"الأعداد من 11 إلى 19"},tip:{en:"A teen number is 10 and some more.",ar:"العدد من 11 إلى 19 هو 10 ومعها بعض الآحاد."}},
+   {n:{en:"Make 10",ar:"كوّن العدد 10"},tip:{en:"Count up from the number to 10.",ar:"عُدّ إلى الأمام من العدد حتى تصل إلى 10."}},
+   {n:{en:"Count by 2s and 5s",ar:"العدّ بالاثنين والخمسات"},tip:{en:"Skip-count: add the same number each time.",ar:"عُدّ بالقفز: أضف العدد نفسه في كل مرة."}},
+   {n:{en:"Doubles",ar:"الضعف"},tip:{en:"A double is the same number added twice, like 4 + 4.",ar:`الضعف هو جمع العدد نفسه مرتين، مثل ${E("4 + 4")}.`}}]}
+);
+const KE=["🍎","⭐","🐥","🚗","🎈","🐟","🌸","🍪"],kp=r=>KE[ri(r,0,KE.length-1)],pos=a=>a.filter(x=>x>0);
+const kcount=(lo,hi)=>r=>{const n=ri(r,lo,hi);return[T("How many?","كم العدد؟"),n,{vis:kp(r).repeat(n),dis:pos([n+1,n-1,n+2,n-2])}]};
+const knext=(lo,hi)=>r=>{const n=ri(r,lo,hi);return[`${T("What comes next?","ما العدد التالي؟")}<br>${E(`${n}, ${n+1}, ?`)}`,n+2]};
+GEN.push(
+ [ // Pre-KG1
+  kcount(1,3),kcount(1,5),kcount(5,10),
+  r=>{const n=ri(r,1,9);return[`${T("What comes next?","ما الرقم التالي؟")}<br>${E(`${n}, ?`)}`,n+1]},
+  r=>{const a=ri(r,1,9);let b=ri(r,1,9);if(b===a)b=a%9+1;return[`${T("Which number is bigger?","أي عدد أكبر؟")}<br>${E(`${a}  or  ${b}`)}`,Math.max(a,b),{dis:[Math.min(a,b)]}]},
+  r=>{const n=ri(r,1,8),e=kp(r);return[T(`${n} and 1 more. How many now?`,`${E(n)} ومعها واحدة أخرى. كم أصبح العدد؟`),n+1,{vis:e.repeat(n)+" ➕ "+e}]},
+  r=>{const k=ri(r,0,1),n=k?4:3;return[T(`How many sides does a ${k?"square":"triangle"} have?`,`كم ضلعاً في ${k?"المربع":"المثلث"}؟`),n,{vis:k?"🟦":"🔺",dis:[2,3,4,5]}]}
+ ],
+ [ // KG1
+  kcount(6,10),knext(1,18),
+  r=>{const a=ri(r,1,4),b=ri(r,1,5-a);return[E(`${a} + ${b} = ?`),a+b,{vis:"🍎".repeat(a)+" ➕ "+"🍏".repeat(b)}]},
+  r=>{const a=ri(r,2,5),b=ri(r,1,a-1);return[E(`${a} − ${b} = ?`),a-b,{vis:"🍎".repeat(a-b)+"❌".repeat(b)}]},
+  r=>{const a=ri(r,1,8),b=ri(r,1,10-a);return[E(`${a} + ${b} = ?`),a+b,{vis:"🍎".repeat(a)+" ➕ "+"🍏".repeat(b)}]},
+  r=>{const a=ri(r,1,20);let b=ri(r,1,20);if(b===a)b=a%20+1;return[`${T("Which number is smaller?","أي عدد أصغر؟")}<br>${E(`${a}  or  ${b}`)}`,Math.min(a,b),{dis:[Math.max(a,b)]}]},
+  r=>{const n=ri(r,1,6)*10;return[`${T("Count by 10s:","عُدّ بالعشرات:")}<br>${E(`${n}, ${n+10}, ${n+20}, ?`)}`,n+30]}
+ ],
+ [ // KG2
+  r=>{const n=ri(r,1,46);return[`${T("What comes next?","ما العدد التالي؟")}<br>${E(`${n}, ${n+1}, ${n+2}, ?`)}`,n+3]},
+  r=>{const a=ri(r,1,9),b=ri(r,1,10-a);return[E(`${a} + ${b} = ?`),a+b]},
+  r=>{const a=ri(r,3,10),b=ri(r,1,a-1);return[E(`${a} − ${b} = ?`),a-b]},
+  r=>{const n=ri(r,1,9);return[T(`10 and ${n} more = ?`,`${E(10)} ومعها ${E(n)} أخرى = ؟`),10+n,{vis:"🔟 ➕ "+"⚪".repeat(n)}]},
+  r=>{const a=ri(r,1,9);return[E(`${a} + ? = 10`),10-a]},
+  r=>{const k=r()<.5?2:5,s=ri(r,0,4)*k;return[`${T(`Count by ${k}s:`,`عُدّ بالـ ${E(k)}:`)}<br>${E(`${s}, ${s+k}, ${s+2*k}, ?`)}`,s+3*k]},
+  r=>{const n=ri(r,1,9);return[E(`${n} + ${n} = ?`),2*n,{vis:"🍎".repeat(n)+" ➕ "+"🍎".repeat(n)}]}
+ ]
+);
 function mk(r,gen){
   const [q,ans,extra]=gen(r),ex=extra||{};
   const ok=c=>c>=0&&c!==ans&&Number.isFinite(c);
@@ -246,14 +306,14 @@ const app=$("app");
 function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 function award(id){if(S.badges[id])return;S.badges[id]=1;const b=BADGES.find(x=>x.id===id);toast(`🏅 ${T("Badge unlocked","وسام جديد")}: ${tr(b.n)}`);save()}
 const worldDone=w=>!!S.done[`${w}_7`];
-const worldUnlocked=w=>w===0||worldDone(w-1);
+const worldUnlocked=w=>w===ORDER[0]||worldDone(ORDER[ORDER.indexOf(w)-1])||(w===0&&[0,1,2,3,4,5,6,7].some(i=>S.done["0_"+i]));
 const stepUnlocked=(w,s)=>worldUnlocked(w)&&(s===0||!!S.done[`${w}_${s-1}`]);
 const hearts=n=>"❤️".repeat(Math.max(0,n))+"🖤".repeat(Math.max(0,5-n));
 const starStr=n=>"★".repeat(n)+"☆".repeat(3-n);
 const gameName=()=>T("MATH WORLD 1.1","عالم الرياضيات");
 const back=()=>T("⬅ Back","رجوع ➡");
 function hud(extra=""){return`<div class="hud"><span>${S.skin} ${gameName()}</span><span>⭐ ${S.points}</span><span>💎 ${S.gems}</span><span>${hearts(S.hearts)}</span><button class="mute" onclick="toggleMute()" aria-label="${T("Sound on or off","تشغيل أو إيقاف الصوت")}">${S.mute?"🔇":"🔊"}</button>${extra}</div>`}
-function nextTodo(){for(const W of WORLDS)for(let s=0;s<8;s++)if(stepUnlocked(W.id,s)&&!S.done[`${W.id}_${s}`])return[W.id,s];return null}
+function nextTodo(){for(const W of ORDER.map(i=>WORLDS[i]))for(let s=0;s<8;s++)if(stepUnlocked(W.id,s)&&!S.done[`${W.id}_${s}`])return[W.id,s];return null}
 
 /* ============ SOUND + CONFETTI ============ */
 let AC=null;
@@ -301,17 +361,17 @@ function home(){
   if(!S.lang){langPick();return}
   const nb=Object.keys(S.badges).length,nt=nextTodo();
   app.innerHTML=`${hud()}
-  <div class="logo">${gameName()}</div><div class="sub">${T("Three worlds. 114 questions. Become a maths hero!","ثلاثة عوالم. 114 سؤالاً. كن بطل الرياضيات!")}</div>
+<div class="logo">${gameName()}</div><div class="sub">${T("Six worlds. Lots of questions. Become a maths hero!","ستة عوالم. أسئلة كثيرة. كن بطل الرياضيات!")}</div>
   ${nt?`<div class="center"><button class="btn green" onclick="startStep(${nt[0]},${nt[1]})">▶ ${T("Continue","متابعة")}: ${tr(WORLDS[nt[0]].grade)} · ${nt[1]<7?tr(WORLDS[nt[0]].steps[nt[1]].n):tr(WORLDS[nt[0]].boss)}</button></div>`:""}
-  <div class="worlds">${WORLDS.map(w=>{
+  <div class="worlds">${ORDER.map(i=>WORLDS[i]).map(w=>{
     const dn=[...Array(8).keys()].filter(i=>S.done[`${w.id}_${i}`]).length,lk=!worldUnlocked(w.id);
     return`<div class="world ${w.cls} ${lk?"locked":""}" onclick="${lk?"":`worldEntry(${w.id})`}">
       <div class="big">${lk?"🔒":w.icon}</div><h2>${tr(w.name)}</h2><div>${tr(w.grade)} · ${T("boss","الزعيم")}: ${tr(w.boss)}</div>
-      <div class="bar"><i style="width:${dn/8*100}%"></i></div><small>${dn}/8 ${T("steps","خطوات")}${lk?T(` · beat the ${tr(WORLDS[w.id-1].boss)} to unlock`,` · اهزم ${tr(WORLDS[w.id-1].boss)} لتفتحه`):""}</small></div>`}).join("")}</div>
+      <div class="bar"><i style="width:${dn/8*100}%"></i></div><small>${dn}/8 ${T("steps","خطوات")}${lk?T(` · beat the ${tr(WORLDS[ORDER[ORDER.indexOf(w.id)-1]].boss)} to unlock`,` · اهزم ${tr(WORLDS[ORDER[ORDER.indexOf(w.id)-1]].boss)} لتفتحه`):""}</small></div>`}).join("")}</div>
   <div class="center" style="margin-top:14px">
     <button class="btn alt" onclick="rules()">📜 ${T("Rules","القواعد")}</button>
     <button class="btn green" onclick="shop()">🛒 ${T("Shop","المتجر")}</button>
-    <button class="btn" onclick="badges()">🏅 ${T("Badges","الأوسمة")} ${nb}/27</button>
+    <button class="btn" onclick="badges()">🏅 ${T("Badges","الأوسمة")} ${nb}/${BADGES.length}</button>
     <button class="btn alt" onclick="modePick()">🎮 ${S.mode==="conf"?T("Confidence","الثقة"):S.mode==="normal"?T("Normal","عادي"):T("Mode","الوضع")}</button>
     <button class="btn alt" onclick="langPick()">🌐 ${T("العربية","English")}</button>
     <button class="btn" onclick="accMenu()">👤 ${ACC?esc(ACC):T("Guest","ضيف")}</button>
@@ -320,7 +380,7 @@ function home(){
 }
 function rules(){
   clearTimer();
-  const en=`<li><b>3 worlds</b> (G1, G2, G3), each with <b>8 steps</b>. Steps 1–7 have <b>4 questions</b>. Step 8 is the <b>Boss</b> with <b>10 questions</b>. That is <b>114 questions</b> in total.</li>
+      const en=`<li><b>6 worlds</b> (Pre-KG1, KG1, KG2, G1, G2, G3), each with <b>8 steps</b>. Steps 1–7 have <b>4 questions</b>. Step 8 is the <b>Boss</b> with <b>10 questions</b>. That is <b>228 questions</b> in total.</li>
   <li>Beat the boss to <b>unlock the next world</b>. Steps unlock one after another.</li>
   <li>✅ Correct answer: <b>+100 points</b> and +1 💎. ❌ Wrong answer: <b>+10 points</b> but you lose a ❤️.</li>
   <li>🔥 Every <b>3 correct answers in a row</b> gives <b>+50 bonus points</b>.</li>
@@ -335,7 +395,7 @@ function rules(){
 <li>👤 Make an <b>account</b> (name + 4-digit PIN) so your progress is saved on this device. Use <b>Save code</b> to move it to another device.</li>
   <li>⌨️ On a keyboard: press <b>1–4</b> to answer, <b>H</b> for a hint and <b>Enter</b> for Next. 🔊 Tap the speaker to turn sound off.</li>
   <li>🏅 Collect all <b>27 badges</b>. Your progress is saved automatically in this browser.</li>`;
-  const ar=`<li><b>3 عوالم</b> (الصف الأول والثاني والثالث)، في كل عالم <b>8 خطوات</b>. الخطوات 1–7 فيها <b>4 أسئلة</b>. الخطوة 8 هي <b>معركة الزعيم</b> وفيها <b>10 أسئلة</b>. المجموع <b>114 سؤالاً</b>.</li>
+      const ar=`<li><b>6 عوالم</b> (ما قبل الروضة، الروضة الأولى، الروضة الثانية، الصف الأول والثاني والثالث)، في كل عالم <b>8 خطوات</b>. الخطوات 1–7 فيها <b>4 أسئلة</b>. الخطوة 8 هي <b>معركة الزعيم</b> وفيها <b>10 أسئلة</b>. المجموع <b>228 سؤالاً</b>.</li>
   <li>اهزم الزعيم <b>لتفتح العالم التالي</b>. الخطوات تُفتح واحدة بعد الأخرى.</li>
   <li>✅ الإجابة الصحيحة: <b>+100 نقطة</b> و+1 💎. ❌ الإجابة الخاطئة: <b>+10 نقاط</b> لكنك تخسر ❤️.</li>
   <li>🔥 كل <b>3 إجابات صحيحة متتالية</b> تعطيك <b>+50 نقطة مكافأة</b>.</li>
@@ -355,7 +415,7 @@ function rules(){
 }
 function badges(){
   clearTimer();
-  app.innerHTML=`${hud()}<h1 class="center">🏅 ${T("Badges","الأوسمة")} ${Object.keys(S.badges).length}/27</h1>
+  app.innerHTML=`${hud()}<h1 class="center">🏅 ${T("Badges","الأوسمة")} ${Object.keys(S.badges).length}/${BADGES.length}</h1>
   <div class="badges">${BADGES.map(b=>`<div class="badge ${S.badges[b.id]?"":"off"}"><span class="ic">${b.ic}</span><b>${tr(b.n)}</b><br><small>${tr(b.d)}</small></div>`).join("")}</div>
   <div class="center"><button class="btn" onclick="home()">${back()}</button></div>`;
 }
@@ -547,11 +607,11 @@ function finish(){
   else award(`s${w}_${s}`);
   save();
   if(boss){sfx.win();confetti()}else sfx.clear();
-  const next=boss&&w<2,gemTxt=gain?` · +${gain} 💎`:"";
+  const nx=ORDER[ORDER.indexOf(w)+1],next=boss&&nx!==undefined,gemTxt=gain?` · +${gain} 💎`:"";
   app.innerHTML=`${hud()}<div class="card center">
     ${boss?`<div class="victory">🏆 ${T("VICTORY MATH!","نصر الرياضيات!")}</div><h2>${T(`You defeated ${tr(W.boss)}!`,`لقد هزمت ${tr(W.boss)}!`)}</h2><p><b>${T("+500 bonus points","+500 نقطة مكافأة")}</b>${gemTxt}</p>
       ${correct===10?`<h2 style="color:var(--gold)">${T("🍎 YOU ARE ISAAC NEWTON! 🍎","🍎 أنت إسحاق نيوتن! 🍎")}</h2><p>${T("Perfect 10/10!","درجة كاملة 10/10!")}</p>`:""}
-      ${next?`<p>🔓 ${T(`<b>${tr(WORLDS[w+1].name)}</b> is now unlocked!`,`تم فتح <b>${tr(WORLDS[w+1].name)}</b>!`)}</p>`:w===2?`<p>${T("🎉 You have finished every world in MATH WORLD!","🎉 لقد أنهيت كل العوالم في عالم الرياضيات!")}</p>`:""}`
+      ${next?`<p>🔓 ${T(`<b>${tr(WORLDS[nx].name)}</b> is now unlocked!`,`تم فتح <b>${tr(WORLDS[nx].name)}</b>!`)}</p>`:boss&&nx===undefined?`<p>${T("🎉 You have finished every world in MATH WORLD!","🎉 لقد أنهيت كل العوالم في عالم الرياضيات!")}</p>`:""}`
     :`<h1>${T("🎉 Step cleared!","🎉 أحسنت! اجتزت الخطوة!")}</h1><p>${tr(W.steps[s].n)}</p>${gain?`<p>+${gain} 💎</p>`:""}`}
     <div class="bigstars" aria-label="${stars}/3">${starStr(stars)}</div>
     <p>${T("Score this round","درجتك في هذه الجولة")}: ${correct}/${qs.length} ${T("correct","صحيحة")} · ${T("Total","المجموع")} ⭐ ${S.points}</p>
