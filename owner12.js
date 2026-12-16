@@ -25,5 +25,30 @@ if(typeof window.dailyClaim==="function"){const _dc=window.dailyClaim;window.dai
     if(S.daily.claimDate===t){const y=new Date();y.setDate(y.getDate()-1);S.daily.last=f(y);S.daily.claimDate="";S.daily.doneDate=t;save();window.dailyHome()}}}catch(e){}
   return r}}
 ownerAll();
+/* Owner infinity: unlimited points, gems, hearts and streak (owner only). */
+const INF=1e15;
+function ownerInf(){
+  try{
+    if(!isOwner())return;
+    let ch=false;
+    if(S.points!==INF){S.points=INF;ch=true}
+    if(S.gems!==INF){S.gems=INF;ch=true}
+    if(S.hearts!==5){S.hearts=5;ch=true}
+    if((S.streak||0)<999999){S.streak=999999;ch=true}
+    if(S.daily&&typeof S.daily==="object"){
+      if((S.daily.streak||0)<999999){S.daily.streak=999999;ch=true}
+      if((S.daily.best||0)<999999){S.daily.best=999999;ch=true}
+      const p=x=>String(x).padStart(2,"0"),f=d=>d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()),y=new Date();y.setDate(y.getDate()-1);
+      if(S.daily.last!==f(y)&&S.daily.claimDate!==f(new Date())){S.daily.last=f(y);ch=true}
+    }
+    if(ch)save();
+  }catch(e){}
+}
+if(typeof window.hud==="function"){const _hud=window.hud;window.hud=function(){
+  ownerInf();let h=_hud.apply(this,arguments);
+  try{if(isOwner())h=h.split("⭐ "+INF).join("⭐ ∞").split("💎 "+INF).join("💎 ∞")}catch(e){}
+  return h}}
+setInterval(ownerInf,300);
+ownerInf();
 if(document.querySelector(".worlds"))home();
 })();
