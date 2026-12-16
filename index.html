@@ -34,6 +34,8 @@ html[lang=ar] .logo{letter-spacing:0;font-weight:900;font-size:clamp(2.2rem,9vw,
 .lang small{display:block;font-size:1rem;font-weight:normal;opacity:.9;margin-top:6px}
 .lang.en{background:linear-gradient(135deg,#2bb673,#0f7a4a);font-family:"Trebuchet MS",system-ui,sans-serif}
 .lang.ar{background:linear-gradient(135deg,#a855f7,#5b21b6);font-family:"Cairo","Segoe UI",Tahoma,sans-serif;direction:rtl}
+.lang.m1{background:linear-gradient(135deg,#4cc9f0,#1f8fb0);max-width:300px}
+.lang.m2{background:linear-gradient(135deg,#f7971e,#c2570c);max-width:300px}
 .worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .world{border-radius:18px;padding:16px;text-align:center;cursor:pointer;border:2px solid var(--line);transition:.15s}
 .world:hover:not(.locked){transform:translateY(-4px)}
@@ -210,7 +212,7 @@ BADGES.push({id:"shop",ic:"🛍️",n:{en:"First Purchase",ar:"أول مشتري
 
 /* ============ STATE ============ */
 const KEY="mathworld11_save";   // same key as before, so existing progress is kept; language is stored inside it
-const fresh=()=>({points:0,gems:0,hearts:5,streak:0,done:{},badges:{},stars:{},freeHints:0,freezes:0,skin:"🧑‍🎓",skins:["🧑‍🎓"],seenRules:false,mute:false,lang:null});
+const fresh=()=>({points:0,gems:0,hearts:5,streak:0,done:{},badges:{},stars:{},freeHints:0,freezes:0,skin:"🧑‍🎓",skins:["🧑‍🎓"],seenRules:false,mute:false,lang:null,mode:null});
 let S=load();
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return x?Object.assign(fresh(),x):fresh()}catch(e){return fresh()}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -286,6 +288,7 @@ function home(){
     <button class="btn alt" onclick="rules()">📜 ${T("Rules","القواعد")}</button>
     <button class="btn green" onclick="shop()">🛒 ${T("Shop","المتجر")}</button>
     <button class="btn" onclick="badges()">🏅 ${T("Badges","الأوسمة")} ${nb}/27</button>
+    <button class="btn alt" onclick="modePick()">🎮 ${S.mode==="conf"?T("Confidence","الثقة"):S.mode==="normal"?T("Normal","عادي"):T("Mode","الوضع")}</button>
     <button class="btn alt" onclick="langPick()">🌐 ${T("العربية","English")}</button>
     <button class="btn red" onclick="resetAll()">${T("Reset","إعادة تعيين")}</button></div>`;
   if(!S.seenRules){S.seenRules=true;save();rules()}
@@ -302,7 +305,7 @@ function rules(){
   <li>💎 Gems buy things in the 🛒 shop: hearts, free hints, time freezes and avatars. The first time you clear a step you also win bonus gems.</li>
   <li>★ Every step gives <b>1 to 3 stars</b>. Get every question right for 3 stars. Replay a step any time to win more stars. New questions every time!</li>
   <li>👾 Defeat a boss: <b>VICTORY MATH!</b> and <b>+500 bonus points</b>. Get <b>10/10</b> to earn <b>YOU ARE ISAAC NEWTON</b> 🍎.</li>
-  <li>🎁 After every correct answer, pick one of <b>3 mystery boxes</b>. It can give you points, take a few away, or hold nothing.</li>
+  <li>🎮 Choose a mode: <b>Normal</b> (just the questions) or <b>Confidence</b>. In Confidence mode, after every correct answer you pick one of <b>3 mystery boxes</b> 🎁. It can give you points, take a few away, or hold nothing. Change mode any time with the 🎮 button on the home screen.</li>
   <li>⌨️ On a keyboard: press <b>1–4</b> to answer, <b>H</b> for a hint and <b>Enter</b> for Next. 🔊 Tap the speaker to turn sound off.</li>
   <li>🏅 Collect all <b>27 badges</b>. Your progress is saved automatically in this browser.</li>`;
   const ar=`<li><b>3 عوالم</b> (الصف الأول والثاني والثالث)، في كل عالم <b>8 خطوات</b>. الخطوات 1–7 فيها <b>4 أسئلة</b>. الخطوة 8 هي <b>معركة الزعيم</b> وفيها <b>10 أسئلة</b>. المجموع <b>114 سؤالاً</b>.</li>
@@ -315,7 +318,7 @@ function rules(){
   <li>💎 الجواهر تشتري من 🛒 المتجر: قلوباً وتلميحات مجانية وتجميد الوقت وشخصيات. عند اجتياز كل خطوة لأول مرة تربح جواهر إضافية.</li>
   <li>★ كل خطوة تعطيك <b>من نجمة إلى 3 نجوم</b>. أجب عن كل الأسئلة بشكل صحيح لتنال 3 نجوم. أعد اللعب لتحسين نجومك. الأسئلة جديدة في كل مرة!</li>
   <li>👾 اهزم الزعيم: <b>نصر الرياضيات!</b> و<b>+500 نقطة مكافأة</b>. احصل على <b>10/10</b> لتنال وسام <b>أنت إسحاق نيوتن</b> 🍎.</li>
-  <li>🎁 بعد كل إجابة صحيحة اختر واحداً من <b>3 صناديق غامضة</b>. قد يعطيك نقاطاً، أو يأخذ منك بعضها، أو يكون فارغاً.</li>
+  <li>🎮 اختر وضع اللعب: <b>الوضع العادي</b> (الأسئلة فقط) أو <b>وضع الثقة</b>. في وضع الثقة، بعد كل إجابة صحيحة تختار واحداً من <b>3 صناديق غامضة</b> 🎁. قد يعطيك نقاطاً، أو يأخذ منك بعضها، أو يكون فارغاً. يمكنك تغيير الوضع في أي وقت بزر 🎮 في الشاشة الرئيسية.</li>
   <li>⌨️ على لوحة المفاتيح: اضغط <b>1–4</b> للإجابة، و<b>H</b> للتلميح، و<b>Enter</b> للتالي. 🔊 اضغط على السماعة لإيقاف الصوت.</li>
   <li>🏅 اجمع كل الأوسمة الـ <b>27</b>. يُحفظ تقدمك تلقائياً في هذا المتصفح.</li>`;
   app.innerHTML=`${hud()}<h1 class="center">📜 ${T("Rules","القواعد")}</h1><div class="card"><ul class="rules">${T(en,ar)}</ul></div>
@@ -373,7 +376,22 @@ function startTimer(){
     if(G.time<=0)answer(-1);else if(G.time<=5)sfx.low();
   },1000);
 }
+function modePick(w,s){
+  clearTimer();G=null;
+  const go=w===undefined?"home()":`worldMap(${w})`;
+  app.innerHTML=`${hud()}<h1 class="center">🎮 ${T("Choose your mode","اختر وضع اللعب")}</h1>
+  <div class="langs">
+    <button class="lang m1" onclick="setMode('normal',${w===undefined?"":w+","+s})">${T("Normal mode","الوضع العادي")}<small>${T("Just the questions, no surprises","الأسئلة فقط، بدون مفاجآت")}</small></button>
+    <button class="lang m2" onclick="setMode('conf',${w===undefined?"":w+","+s})">🎁 ${T("Confidence mode","وضع الثقة")}<small>${T("Pick a mystery box after each right answer: win or lose points!","اختر صندوقاً غامضاً بعد كل إجابة صحيحة: اربح نقاطاً أو اخسرها!")}</small></button>
+  </div>
+  <div class="center"><button class="btn" onclick="${go}">${back()}</button></div>`;
+}
+function setMode(m,w,s){
+  S.mode=m;save();
+  if(w===undefined)home();else startStep(w,s);
+}
 function startStep(w,s){
+  if(!S.mode){modePick(w,s);return}
   if(S.hearts<=0)S.hearts=5;
   G={w,s,qs:questionsFor(w,s),i:0,correct:0,boss:s===7,hints:0,locked:false,frozen:false,removed:[]};
   save();showQ();
@@ -448,7 +466,7 @@ function answer(k){
   const last=G.i===G.qs.length-1,dead=S.hearts<=0;
   $("tools").style.display="none";
   const nb=`<button class="btn green go" onclick="${dead?"fail()":last?"finish()":"nextQ()"}">${dead?T("Continue","متابعة"):last?T("Finish ➜","إنهاء ⬅"):T("Next ➜","التالي ⬅")}</button>`;
-  if(ok){G.nxt=nb;showBoxes()}else $("nextwrap").innerHTML=nb;
+  if(ok&&S.mode==="conf"){G.nxt=nb;showBoxes()}else $("nextwrap").innerHTML=nb;
 }
 /* 3 mystery boxes after every correct answer: each one is plus, minus or nothing */
 function boxVal(){const r=Math.random();return r<.6?(Math.random()<.5?50:100):r<.8?0:(Math.random()<.5?-25:-50)}
@@ -479,7 +497,7 @@ function resetAll(){
   document.body.appendChild(d);
 }
 function eraseAll(){
-  const l=S.lang;S=fresh();S.lang=l;S.seenRules=true;save();
+  const l=S.lang,md=S.mode;S=fresh();S.lang=l;S.mode=md;S.seenRules=true;save();
   const d=$("qd");if(d)d.remove();home();
 }
 function fail(){
