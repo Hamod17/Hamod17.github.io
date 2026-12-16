@@ -576,7 +576,10 @@ function mpAvPick(kind){
   <div class="boxes" style="flex-wrap:wrap">${AVS.map(a=>`<button class="bx" onclick="mpAv('${kind}','${a}')">${a}</button>`).join("")}</div>
   <div class="center"><button class="btn" onclick="mpMenu()">${back()}</button></div>`;
 }
+function mpQuiet(){if(MP){clearTimeout(MP.t);const cs=MP.host?MP.conns:[MP.conn],p=MP.peer;MP=null;cs.forEach(c=>{try{c&&c.close()}catch(e){}});try{p&&p.destroy()}catch(e){}}}
 function mpAv(kind,av){
+  if(MP&&MP.starting)return;
+  mpQuiet();
   MP={host:kind==="create",w:MPW,myAv:av,id:0,players:[],code:"",live:false,inRound:false,playing:false,screen:"",conns:[],applied:false,myDone:false,myScore:0,chat:[],unread:0,chatOpen:false};
   if(MP.host){MP.players=[{id:0,av,done:false,score:0}];mpStartHost()}else mpJoinScreen();
   chatBtn();
@@ -600,6 +603,7 @@ function mpRefresh(){
 }
 function mpStartHost(){
   mpLoad(()=>{
+    if(MP.starting)return;MP.starting=true;
     const tryId=n=>{
       MP.code=newCode();
       const p=new Peer("mw1-"+MP.code);MP.peer=p;
@@ -618,8 +622,10 @@ function mpHostMsg(c,m){
   if(m.t==="hello"){
     if(MP.playing){try{c.send({t:"busy"})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},300);return}
     if(MP.players.length>=4){try{c.send({t:"full"})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},300);return}
+    if(c.pid!==undefined)return;
+    if(m.tok&&MP.players.some(p=>p.tok===m.tok)){try{c.close()}catch(e){}return}
     let id=1;while(MP.players.some(p=>p.id===id))id++;
-    c.pid=id;MP.conns.push(c);MP.players.push({id,av:m.av,done:false,score:0});MP.live=true;
+    c.pid=id;MP.conns.push(c);MP.players.push({id,av:m.av,done:false,score:0,tok:m.tok||""});MP.live=true;
     c.send({t:"welcome",id,w:MP.w});mpRoster();
   }else if(m.t==="chat"&&c.pid!==undefined){mpChatIn(c.pid,String(m.txt||"").slice(0,120))}
   else if(m.t==="done"&&c.pid!==undefined){const p=MP.players.find(x=>x.id===c.pid);if(p){p.done=true;p.score=Math.max(0,+m.score||0)}mpRoster()}
@@ -641,20 +647,23 @@ function mpJoinScreen(msg=""){
   <div class="center"><button class="btn green" onclick="mpJoin()">${T("Join","انضم")}</button><button class="btn" onclick="mpLeave()">${back()}</button></div>`;
 }
 function mpJoin(){
+  if(MP.joining)return;
   const code=($("pcode").value||"").trim().toUpperCase();
   if(code.length!==4){$("pmsg").textContent=T("The code has 4 letters or numbers.","الرمز مكوّن من 4 أحرف أو أرقام.");return}
-  $("pmsg").textContent=T("Connecting…","جارٍ الاتصال…");
+  $("pmsg").textContent=T("Connecting…","جارٍ الاتصال…");MP.joining=true;
+  const jb=document.querySelector(".btn.green");if(jb)jb.disabled=true;
+  if(!MP.tok)MP.tok=Math.random().toString(36).slice(2)+Date.now().toString(36);
   mpLoad(()=>{
     MP.code=code;
     const p=new Peer();MP.peer=p;
-    const fail=msg=>{if(!MP||MP.live)return;clearTimeout(MP.t);try{p.destroy()}catch(_){}MP.peer=null;MP.conn=null;mpJoinScreen(msg)};
+    const fail=msg=>{if(!MP||MP.live)return;clearTimeout(MP.t);try{p.destroy()}catch(_){}MP.peer=null;MP.conn=null;MP.joining=false;mpJoinScreen(msg)};
     MP.fail=fail;
     const bad=()=>fail(T("Could not find that party. Check the code.","لم نجد هذه المجموعة. تأكد من الرمز."));
     p.on("open",()=>{
       const c=p.connect("mw1-"+code,{reliable:true});
       MP.t=setTimeout(bad,12000);MP.conn=c;
       c.on("data",mpGuestMsg);
-      c.on("open",()=>c.send({t:"hello",av:MP.myAv}));
+      c.on("open",()=>c.send({t:"hello",av:MP.myAv,tok:MP.tok}));
       c.on("close",()=>{if(MP&&MP.conn===c&&MP.live){toast(T("The party ended","انتهت المجموعة"));mpLeave()}});
     });
     p.on("error",bad);
