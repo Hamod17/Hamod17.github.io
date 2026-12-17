@@ -105,7 +105,7 @@ async function sur(q){
   ${list.map(m=>`<button class="is-card" onclick="islRead(${m[0]},0)"><span class="is-ic" style="font-size:1.2rem;min-width:2.2em;text-align:center">${LANG==="ar"?AI(m[0]):m[0]}</span><span class="is-nm">${eh(m[1])}${LANG==="ar"?"":" · "+eh(m[2])}<br><span class="is-s">${LANG==="ar"?AI(m[5])+" آية · "+(m[4]==="M"?"مكية":"مدنية"):eh(m[3])+" · "+m[5]+" verses · "+(m[4]==="M"?"Meccan":"Medinan")}</span></span><span class="btn green" style="margin:0;white-space:nowrap">${rd(m[0])?"✔ ":""}📖 ${T_("Read","اقرأ")}</span></button>`).join("")||`<div class="is-box center">${T_("Nothing found.","لا توجد نتيجة.")}</div>`}
   ${CREDIT()}<div class="center"><button class="btn" onclick="islHome()">${T_("⬅ Back","رجوع ➡")}</button></div>`);
 }
-const TS={on:false,auto:false,id:0,au:null};
+const TS={on:false,auto:false,id:0,au:null,mode:"ar"};
 const RB="https://cdn.islamic.network/quran/audio/128/ar.alafasy/";
 const canTTS=()=>"speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
 function stopL(){TS.on=false;TS.auto=false;TS.id++;try{speechSynthesis.cancel()}catch(e){}try{if(TS.au){TS.au.onended=TS.au.onerror=null;TS.au.pause();TS.au=null}}catch(e){}const b=document.getElementById("islmsg");if(b)b.textContent=""}
@@ -119,11 +119,12 @@ function speak(){
   if(!V||V.mode!=="read"||!canTTS())return;
   const n=V.n,p=V.p,d=window.QD[n],AR=arOf(n),a=p*5,b=Math.min(AR.length,a+5),last=b>=AR.length,items=[];
   let base=0;for(const m of window.QMETA){if(m[0]>=n)break;base+=m[5]}
-  if(n!==1&&n!==9&&p===0&&window.QBAS)items.push({t:window.QBAS[0],l:"ar",g:1});
-  for(let i=a;i<b;i++){items.push({t:AR[i],l:"ar",g:base+i+1});if(LANG!=="ar")items.push({t:d[1][i],l:"en"})}
+  const wAr=TS.mode!=="en",wEn=TS.mode==="en";
+  if(wAr&&n!==1&&n!==9&&p===0&&window.QBAS)items.push({t:window.QBAS[0],l:"ar",g:1});
+  for(let i=a;i<b;i++){if(wAr)items.push({t:AR[i],l:"ar",g:base+i+1});if(wEn)items.push({t:d[1][i],l:"en"})}
   const my=++TS.id;TS.on=true;let k=0;
   const msg=document.getElementById("islmsg");
-  if(msg)msg.textContent=!noAr()?"":T_("This device has no Arabic voice, so the Arabic is played as a recitation by Sheikh Mishary Alafasy.","لا يوجد صوت عربي في هذا الجهاز، لذلك تُسمع التلاوة بصوت الشيخ مشاري العفاسي.");
+  if(msg)msg.textContent=(!wAr||!noAr())?"":T_("This device has no Arabic voice, so the Arabic is played as a recitation by Sheikh Mishary Alafasy.","لا يوجد صوت عربي في هذا الجهاز، لذلك تُسمع التلاوة بصوت الشيخ مشاري العفاسي.");
   try{speechSynthesis.cancel()}catch(e){}
   function next(){
     if(!TS.on||my!==TS.id)return;
@@ -141,7 +142,7 @@ function speak(){
   }
   setTimeout(next,500);
 }
-window.islListen=function(auto){TS.auto=!!auto;speak()};
+window.islListen=function(mode){TS.mode=mode==="en"?"en":"ar";TS.auto=true;speak()};
 window.islStopL=stopL;
 const PG=5;
 async function read(n,p){
@@ -154,7 +155,7 @@ async function read(n,p){
   const bas=(n!==1&&n!==9&&p===0&&window.QBAS)?`<div class="is-ar2" style="text-align:center">${eh(window.QBAS[0])}</div>`:"";
   const verses=[];for(let i=a;i<b;i++)verses.push(`<div class="is-ar2">${eh(AR[i])} ﴿${AI(i+1)}﴾</div>${LANG==="ar"?"":`<p class="is-en">${i+1}. ${eh(d[1][i])}</p>`}`);
   wrap(`<h2>📜 ${LANG==="ar"?"سورة "+eh(m[1]):n+". "+eh(m[2])+" — "+eh(m[3])}</h2><div class="is-bar"><i style="width:${Math.round(100*(p+1)/pages)}%"></i></div><p class="center is-s">${T_("Page","صفحة")} ${LANG==="ar"?AI(p+1)+" / "+AI(pages):(p+1)+" / "+pages} · ${T_("verses","الآيات")} ${LANG==="ar"?AI(a+1)+"–"+AI(b):(a+1)+"–"+b}</p>
-  ${canTTS()?`<div class="center"><button class="btn green" onclick="islListen(1)">🔊 ${T_("Listen to the surah","استمع للسورة")}</button><button class="btn red" onclick="islStopL()">⏹ ${T_("Stop","إيقاف")}</button></div><p id="islmsg" class="center is-s"></p>`:""}
+  ${canTTS()?`<div class="center"><button class="btn green" onclick="islListen('ar')">🔊 ${T_("Arabic voice","صوت عربي")}</button>${LANG!=="ar"?`<button class="btn green" onclick="islListen('en')">🔊 English voice</button>`:""}<button class="btn red" onclick="islStopL()">⏹ ${T_("Stop","إيقاف")}</button></div><p id="islmsg" class="center is-s"></p>`:""}
   ${bas}${verses.join("")}${CREDIT()}
   <div class="center">${p>0?`<button class="btn" onclick="islRead(${n},${p-1})">${T_("⬅ Previous","السابق ➡")}</button>`:""}${!last?`<button class="btn green" onclick="islRead(${n},${p+1})">${T_("Next ➡","التالي ⬅")}</button>`:`<button class="btn green" onclick="islDone(${n})">✔ ${T_("I finished this surah","أنهيت هذه السورة")}</button>`}</div>
   <div class="center"><button class="btn red" onclick="islSur()">✖ ${T_("Close","إغلاق")}</button></div>`);
