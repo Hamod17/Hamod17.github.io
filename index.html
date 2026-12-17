@@ -2,15 +2,15 @@
 <html lang="en" dir="ltr">
 <head>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1b1464">
+<meta name="theme-color" content="#2b1a9e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Math World">
+<meta name="apple-mobile-web-app-title" content="World of Education">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MATH WORLD 1.1</title>
-<meta name="claude:search" content="MATH WORLD 1.1 (عالم الرياضيات) is a bilingual English and Arabic kids' maths adventure game with three worlds (Grade 1, 2 and 3), eight steps each and a boss at the end. Pick a language, then answer multiple-choice questions against a 30-second clock, earn points, gems, hearts, stars and 27 badges, and spend gems in a reward shop. Colourful purple game look, like a quiz platformer. Progress is saved in the browser.">
+<title>WORLD OF EDUCATION 1.0</title>
+<meta name="description" content="WORLD OF EDUCATION is a bilingual English and Arabic kids learning game with three subjects: Math, Science and English, from Pre-KG1 to Grade 12 in every subject, with daily challenges, animated lessons and multiplayer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
@@ -114,40 +114,40 @@ const T=(en,ar)=>LANG==="ar"?ar:en;                 // pick the text for the cur
 const tr=o=>o[LANG];                                  // pick from an {en,ar} object
 const E=s=>`<bdi dir="ltr">${s}</bdi>`;               // keeps equations and number lists reading left to right
 function applyLang(){
-  document.documentElement.lang=LANG;
-  document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
-  document.title=T("MATH WORLD 1.1","عالم الرياضيات");
+document.documentElement.lang=LANG;
+document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
+document.title=T("WORLD OF EDUCATION 1.0","عالم التعليم 1.0");
 }
 
 /* ============ DATA ============ */
 const WORLDS=[
- {id:0,name:{en:"G1 World",ar:"عالم الصف الأول"},grade:{en:"Grade 1",ar:"الصف الأول"},icon:"🌱",cls:"w1",boss:{en:"Count Crunch",ar:"العدّاد المشاغب"},bossIcon:"👾",
-  steps:[
-   {n:{en:"Counting",ar:"العدّ"},tip:{en:"Count up in order. Skip-counting by 2 means add 2 each time.",ar:"عُدّ بالترتيب. العدّ بالاثنين يعني أن تزيد 2 في كل مرة."}},
-   {n:{en:"Add within 10",ar:"الجمع حتى 10"},tip:{en:"Start at the bigger number and count up.",ar:"ابدأ من العدد الأكبر ثم عُدّ إلى الأمام."}},
-   {n:{en:"Subtract within 10",ar:"الطرح حتى 10"},tip:{en:"Start at the big number and count back.",ar:"ابدأ من العدد الأكبر ثم عُدّ إلى الخلف."}},
-   {n:{en:"Add within 20",ar:"الجمع حتى 20"},tip:{en:"Make a 10 first, then add the rest.",ar:"كوّن العدد 10 أولاً ثم أضف الباقي."}},
-   {n:{en:"Subtract within 20",ar:"الطرح حتى 20"},tip:{en:"Count back, or think: what plus the small number makes the big one?",ar:"عُدّ إلى الخلف، أو فكّر: ما العدد الذي مع العدد الصغير يعطي العدد الكبير؟"}},
-   {n:{en:"Tens & Ones",ar:"العشرات والآحاد"},tip:{en:"Each ten is worth 10. Add the ones at the end.",ar:"كل عشرة تساوي 10. أضف الآحاد في النهاية."}},
-   {n:{en:"Add & Subtract to 100",ar:"الجمع والطرح حتى 100"},tip:{en:"Work with tens first, then the ones.",ar:"اعمل مع العشرات أولاً ثم الآحاد."}}]},
- {id:1,name:{en:"G2 World",ar:"عالم الصف الثاني"},grade:{en:"Grade 2",ar:"الصف الثاني"},icon:"🌋",cls:"w2",boss:{en:"Dragon Digits",ar:"تنّين الأرقام"},bossIcon:"🐉",
-  steps:[
-   {n:{en:"Add within 100",ar:"الجمع حتى 100"},tip:{en:"Add the tens, then add the ones, then put them together.",ar:"اجمع العشرات، ثم اجمع الآحاد، ثم اجمع الناتجين معاً."}},
-   {n:{en:"Subtract within 100",ar:"الطرح حتى 100"},tip:{en:"Take away the tens first, then the ones.",ar:"اطرح العشرات أولاً ثم اطرح الآحاد."}},
-   {n:{en:"Place Value",ar:"القيمة المكانية"},tip:{en:"Hundreds, tens, ones: a digit's value depends on its place.",ar:"المئات والعشرات والآحاد: قيمة الرقم تعتمد على مكانه."}},
-   {n:{en:"Add within 1000",ar:"الجمع حتى 1000"},tip:{en:"Add hundreds, then tens, then ones.",ar:"اجمع المئات، ثم العشرات، ثم الآحاد."}},
-   {n:{en:"Subtract within 1000",ar:"الطرح حتى 1000"},tip:{en:"Subtract hundreds, then tens, then ones.",ar:"اطرح المئات، ثم العشرات، ثم الآحاد."}},
-   {n:{en:"Times 2, 5 & 10",ar:"الضرب في 2 و5 و10"},tip:{en:"Times means equal groups. 5s end in 0 or 5; 10s end in 0.",ar:"الضرب يعني مجموعات متساوية. نواتج الضرب في 5 تنتهي بـ 0 أو 5، وفي 10 تنتهي بـ 0."}},
-   {n:{en:"Coins",ar:"النقود (الدرهم)"},tip:{en:"Penny 1, nickel 5, dime 10, quarter 25 cents. Add them up.",ar:"الدرهم = 100 فلس. اجمع قيمة كل القطع."}}]},
- {id:2,name:{en:"G3 World",ar:"عالم الصف الثالث"},grade:{en:"Grade 3",ar:"الصف الثالث"},icon:"🔮",cls:"w3",boss:{en:"Professor Product",ar:"البروفيسور الضرب"},bossIcon:"🧙",
-  steps:[
-   {n:{en:"Multiplication",ar:"الضرب"},tip:{en:"Use skip-counting or a fact you already know, like 5 × 6 = 30.",ar:`استخدم العدّ بالقفز أو حقيقة تعرفها مثل ${E("5 × 6 = 30")}.`}},
-   {n:{en:"Division",ar:"القسمة"},tip:{en:"Division is the opposite of times: 12 ÷ 3 asks 3 × ? = 12.",ar:`القسمة عكس الضرب: ${E("12 ÷ 3")} تسأل: ${E("3 × ? = 12")}.`}},
-   {n:{en:"Add big numbers",ar:"جمع الأعداد الكبيرة"},tip:{en:"Line up the digits and carry when you pass 9.",ar:"رتّب الأرقام تحت بعضها واحمل عندما يزيد الناتج على 9."}},
-   {n:{en:"Subtract big numbers",ar:"طرح الأعداد الكبيرة"},tip:{en:"Line up the digits and borrow when you need to.",ar:"رتّب الأرقام تحت بعضها واستلف عندما تحتاج."}},
-   {n:{en:"Fractions of a number",ar:"كسور العدد"},tip:{en:"For 1/4 of a number, split it into 4 equal groups.",ar:"لإيجاد الربع، قسّم العدد إلى 4 مجموعات متساوية."}},
-   {n:{en:"Perimeter",ar:"المحيط"},tip:{en:"Perimeter is the distance around: 2 × (length + width).",ar:`المحيط هو المسافة حول الشكل: ${E("2 × (الطول + العرض)")}.`}},
-   {n:{en:"Area",ar:"المساحة"},tip:{en:"Area of a rectangle = length × width.",ar:"مساحة المستطيل = الطول × العرض."}}]}
+{id:0,name:{en:"G1 World",ar:"عالم الصف الأول"},grade:{en:"Grade 1",ar:"الصف الأول"},icon:"🌱",cls:"w1",boss:{en:"Count Crunch",ar:"العدّاد المشاغب"},bossIcon:"👾",
+steps:[
+{n:{en:"Counting",ar:"العدّ"},tip:{en:"Count up in order. Skip-counting by 2 means add 2 each time.",ar:"عُدّ بالترتيب. العدّ بالاثنين يعني أن تزيد 2 في كل مرة."}},
+{n:{en:"Add within 10",ar:"الجمع حتى 10"},tip:{en:"Start at the bigger number and count up.",ar:"ابدأ من العدد الأكبر ثم عُدّ إلى الأمام."}},
+{n:{en:"Subtract within 10",ar:"الطرح حتى 10"},tip:{en:"Start at the big number and count back.",ar:"ابدأ من العدد الأكبر ثم عُدّ إلى الخلف."}},
+{n:{en:"Add within 20",ar:"الجمع حتى 20"},tip:{en:"Make a 10 first, then add the rest.",ar:"كوّن العدد 10 أولاً ثم أضف الباقي."}},
+{n:{en:"Subtract within 20",ar:"الطرح حتى 20"},tip:{en:"Count back, or think: what plus the small number makes the big one?",ar:"عُدّ إلى الخلف، أو فكّر: ما العدد الذي مع العدد الصغير يعطي العدد الكبير؟"}},
+{n:{en:"Tens & Ones",ar:"العشرات والآحاد"},tip:{en:"Each ten is worth 10. Add the ones at the end.",ar:"كل عشرة تساوي 10. أضف الآحاد في النهاية."}},
+{n:{en:"Add & Subtract to 100",ar:"الجمع والطرح حتى 100"},tip:{en:"Work with tens first, then the ones.",ar:"اعمل مع العشرات أولاً ثم الآحاد."}}]},
+{id:1,name:{en:"G2 World",ar:"عالم الصف الثاني"},grade:{en:"Grade 2",ar:"الصف الثاني"},icon:"🌋",cls:"w2",boss:{en:"Dragon Digits",ar:"تنّين الأرقام"},bossIcon:"🐉",
+steps:[
+{n:{en:"Add within 100",ar:"الجمع حتى 100"},tip:{en:"Add the tens, then add the ones, then put them together.",ar:"اجمع العشرات، ثم اجمع الآحاد، ثم اجمع الناتجين معاً."}},
+{n:{en:"Subtract within 100",ar:"الطرح حتى 100"},tip:{en:"Take away the tens first, then the ones.",ar:"اطرح العشرات أولاً ثم اطرح الآحاد."}},
+{n:{en:"Place Value",ar:"القيمة المكانية"},tip:{en:"Hundreds, tens, ones: a digit's value depends on its place.",ar:"المئات والعشرات والآحاد: قيمة الرقم تعتمد على مكانه."}},
+{n:{en:"Add within 1000",ar:"الجمع حتى 1000"},tip:{en:"Add hundreds, then tens, then ones.",ar:"اجمع المئات، ثم العشرات، ثم الآحاد."}},
+{n:{en:"Subtract within 1000",ar:"الطرح حتى 1000"},tip:{en:"Subtract hundreds, then tens, then ones.",ar:"اطرح المئات، ثم العشرات، ثم الآحاد."}},
+{n:{en:"Times 2, 5 & 10",ar:"الضرب في 2 و5 و10"},tip:{en:"Times means equal groups. 5s end in 0 or 5; 10s end in 0.",ar:"الضرب يعني مجموعات متساوية. نواتج الضرب في 5 تنتهي بـ 0 أو 5، وفي 10 تنتهي بـ 0."}},
+{n:{en:"Coins",ar:"النقود (الدرهم)"},tip:{en:"Penny 1, nickel 5, dime 10, quarter 25 cents. Add them up.",ar:"الدرهم = 100 فلس. اجمع قيمة كل القطع."}}]},
+{id:2,name:{en:"G3 World",ar:"عالم الصف الثالث"},grade:{en:"Grade 3",ar:"الصف الثالث"},icon:"🔮",cls:"w3",boss:{en:"Professor Product",ar:"البروفيسور الضرب"},bossIcon:"🧙",
+steps:[
+{n:{en:"Multiplication",ar:"الضرب"},tip:{en:"Use skip-counting or a fact you already know, like 5 × 6 = 30.",ar:`استخدم العدّ بالقفز أو حقيقة تعرفها مثل ${E("5 × 6 = 30")}.`}},
+{n:{en:"Division",ar:"القسمة"},tip:{en:"Division is the opposite of times: 12 ÷ 3 asks 3 × ? = 12.",ar:`القسمة عكس الضرب: ${E("12 ÷ 3")} تسأل: ${E("3 × ? = 12")}.`}},
+{n:{en:"Add big numbers",ar:"جمع الأعداد الكبيرة"},tip:{en:"Line up the digits and carry when you pass 9.",ar:"رتّب الأرقام تحت بعضها واحمل عندما يزيد الناتج على 9."}},
+{n:{en:"Subtract big numbers",ar:"طرح الأعداد الكبيرة"},tip:{en:"Line up the digits and borrow when you need to.",ar:"رتّب الأرقام تحت بعضها واستلف عندما تحتاج."}},
+{n:{en:"Fractions of a number",ar:"كسور العدد"},tip:{en:"For 1/4 of a number, split it into 4 equal groups.",ar:"لإيجاد الربع، قسّم العدد إلى 4 مجموعات متساوية."}},
+{n:{en:"Perimeter",ar:"المحيط"},tip:{en:"Perimeter is the distance around: 2 × (length + width).",ar:`المحيط هو المسافة حول الشكل: ${E("2 × (الطول + العرض)")}.`}},
+{n:{en:"Area",ar:"المساحة"},tip:{en:"Area of a rectangle = length × width.",ar:"مساحة المستطيل = الطول × العرض."}}]}
 ];
 const BOSS_TIP={en:"Remember the trick for each topic in this world. Take it one question at a time!",ar:"تذكّر الحيلة الخاصة بكل موضوع في هذا العالم. خذ الأمر سؤالاً بعد سؤال!"};
 const SKINS=[{id:"🧑‍🎓",n:{en:"Student",ar:"الطالب"},c:0},{id:"🦊",n:{en:"Fox",ar:"الثعلب"},c:8},{id:"🤖",n:{en:"Robot",ar:"الروبوت"},c:8},{id:"🦄",n:{en:"Unicorn",ar:"اليونيكورن"},c:8}];
@@ -158,134 +158,134 @@ function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.im
 const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
 const FRAC=["نصف","ثلث","ربع","خمس"];
 const GEN=[
- [ // G1
-  r=>{if(r()<.5){const n=ri(r,1,17);return[`${T("What comes next?","ما العدد التالي؟")}<br>${E(`${n}, ${n+1}, ${n+2}, ?`)}`,n+3]}const n=ri(r,0,6)*2;return[`${T("Count by 2s:","عُدّ بالاثنين:")}<br>${E(`${n}, ${n+2}, ${n+4}, ?`)}`,n+6]},
-  r=>{const a=ri(r,1,8),b=ri(r,1,10-a);return[E(`${a} + ${b} = ?`),a+b,{vis:"🍎".repeat(a)+" ➕ "+"🍏".repeat(b)}]},
-  r=>{const a=ri(r,3,10),b=ri(r,1,a);return[E(`${a} − ${b} = ?`),a-b,{vis:"🍎".repeat(a-b)+"❌".repeat(b)}]},
-  r=>{const a=ri(r,6,12),b=ri(r,3,20-a);return[E(`${a} + ${b} = ?`),a+b]},
-  r=>{const a=ri(r,11,20),b=ri(r,2,9);return[E(`${a} − ${b} = ?`),a-b]},
-  r=>{const t=ri(r,1,9),o=ri(r,0,9);return[T(`${t} tens and ${o} ones = ?`,`عدد العشرات: ${t}، وعدد الآحاد: ${o}.<br>ما العدد؟`),t*10+o]},
-  r=>{const k=ri(r,0,2);if(k==0){const a=ri(r,1,5)*10,b=ri(r,1,4)*10;return[E(`${a} + ${b} = ?`),a+b]}if(k==1){const a=ri(r,4,9)*10,b=ri(r,1,3)*10;return[E(`${a} − ${b} = ?`),a-b]}const a=ri(r,2,8)*10+ri(r,1,4),b=ri(r,1,5);return[E(`${a} + ${b} = ?`),a+b]}
- ],
- [ // G2
-  r=>{const a=ri(r,11,60),b=ri(r,11,99-a);return[E(`${a} + ${b} = ?`),a+b]},
-  r=>{const a=ri(r,30,99),b=ri(r,11,a-5);return[E(`${a} − ${b} = ?`),a-b]},
-  r=>{const h=ri(r,1,9),t=ri(r,1,9),o=ri(r,1,9),n=h*100+t*10+o,k=ri(r,0,2),dis=[h*100,t*10,o,h*10,t*100,o*10,h,t],dg=[h,t,o][k],val=[h*100,t*10,o][k];return[T(`In ${n}, what is the value of the digit ${dg}?`,`في العدد ${E(n)}، ما قيمة الرقم ${E(dg)}؟`),val,{dis}]},
-  r=>{const a=ri(r,12,70)*10,b=ri(r,5,90)*10+(r()<.5?0:ri(r,1,9));return[E(`${a} + ${b} = ?`),a+b]},
-  r=>{const a=ri(r,50,95)*10+ri(r,0,9),b=ri(r,10,Math.floor(a/10)-5)*10;return[E(`${a} − ${b} = ?`),a-b]},
-  r=>{const t=[2,5,10][ri(r,0,2)],b=ri(r,1,10);return[E(`${t} × ${b} = ?`),t*b]},
-  r=>{
-    if(LANG==="ar"){const d=ri(r,1,3),h=ri(r,1,3),q=ri(r,0,2);const dh=n=>n==1?"درهم واحد":n==2?"درهمان":"3 دراهم",pc=n=>n==1?"قطعة واحدة":n==2?"قطعتان":"3 قطع";return[`معك ${dh(d)} (كل درهم 100 فلس)، و${pc(h)} من فئة 50 فلساً${q?`، و${pc(q)} من فئة 25 فلساً`:""}.<br>كم فلساً معك في المجموع؟`,d*100+h*50+q*25]}
-    const d=ri(r,1,3),n=ri(r,1,3),q=ri(r,0,2);return[`${d} dime${d>1?"s":""} (10¢ each) and ${n} nickel${n>1?"s":""} (5¢ each)${q?` and ${q} quarter${q>1?"s":""} (25¢ each)`:""}. How many cents in all?`,d*10+n*5+q*25]}
- ],
- [ // G3
-  r=>{const a=ri(r,2,10),b=ri(r,2,10);return[E(`${a} × ${b} = ?`),a*b]},
-  r=>{const b=ri(r,2,10),q=ri(r,2,10);return[E(`${b*q} ÷ ${b} = ?`),q]},
-  r=>{const a=ri(r,1200,5600),b=ri(r,300,4000);return[E(`${a} + ${b} = ?`),a+b]},
-  r=>{const a=ri(r,4000,9800),b=ri(r,500,3900);return[E(`${a} − ${b} = ?`),a-b]},
-  r=>{const d=ri(r,2,5),k=ri(r,2,9);return[T(`1/${d} of ${d*k} = ?`,`ما هو ${FRAC[d-2]} العدد ${E(d*k)}؟`),k]},
-  r=>{const l=ri(r,3,15),w=ri(r,2,l);return[T(`A rectangle is ${l} long and ${w} wide. What is its perimeter?`,`مستطيل طوله ${E(l)} وعرضه ${E(w)}.<br>ما محيطه؟`),2*(l+w),{dis:[l*w,l+w,2*l,2*w+l]}]},
-  r=>{const l=ri(r,3,12),w=ri(r,2,12);return[T(`A rectangle is ${l} long and ${w} wide. What is its area?`,`مستطيل طوله ${E(l)} وعرضه ${E(w)}.<br>ما مساحته؟`),l*w,{dis:[2*(l+w),l+w,l*w+l,l*w-w]}]}
- ]];
+[ // G1
+r=>{if(r()<.5){const n=ri(r,1,17);return[`${T("What comes next?","ما العدد التالي؟")}<br>${E(`${n}, ${n+1}, ${n+2}, ?`)}`,n+3]}const n=ri(r,0,6)*2;return[`${T("Count by 2s:","عُدّ بالاثنين:")}<br>${E(`${n}, ${n+2}, ${n+4}, ?`)}`,n+6]},
+r=>{const a=ri(r,1,8),b=ri(r,1,10-a);return[E(`${a} + ${b} = ?`),a+b,{vis:"🍎".repeat(a)+" ➕ "+"🍏".repeat(b)}]},
+r=>{const a=ri(r,3,10),b=ri(r,1,a);return[E(`${a} − ${b} = ?`),a-b,{vis:"🍎".repeat(a-b)+"❌".repeat(b)}]},
+r=>{const a=ri(r,6,12),b=ri(r,3,20-a);return[E(`${a} + ${b} = ?`),a+b]},
+r=>{const a=ri(r,11,20),b=ri(r,2,9);return[E(`${a} − ${b} = ?`),a-b]},
+r=>{const t=ri(r,1,9),o=ri(r,0,9);return[T(`${t} tens and ${o} ones = ?`,`عدد العشرات: ${t}، وعدد الآحاد: ${o}.<br>ما العدد؟`),t*10+o]},
+r=>{const k=ri(r,0,2);if(k==0){const a=ri(r,1,5)*10,b=ri(r,1,4)*10;return[E(`${a} + ${b} = ?`),a+b]}if(k==1){const a=ri(r,4,9)*10,b=ri(r,1,3)*10;return[E(`${a} − ${b} = ?`),a-b]}const a=ri(r,2,8)*10+ri(r,1,4),b=ri(r,1,5);return[E(`${a} + ${b} = ?`),a+b]}
+],
+[ // G2
+r=>{const a=ri(r,11,60),b=ri(r,11,99-a);return[E(`${a} + ${b} = ?`),a+b]},
+r=>{const a=ri(r,30,99),b=ri(r,11,a-5);return[E(`${a} − ${b} = ?`),a-b]},
+r=>{const h=ri(r,1,9),t=ri(r,1,9),o=ri(r,1,9),n=h*100+t*10+o,k=ri(r,0,2),dis=[h*100,t*10,o,h*10,t*100,o*10,h,t],dg=[h,t,o][k],val=[h*100,t*10,o][k];return[T(`In ${n}, what is the value of the digit ${dg}?`,`في العدد ${E(n)}، ما قيمة الرقم ${E(dg)}؟`),val,{dis}]},
+r=>{const a=ri(r,12,70)*10,b=ri(r,5,90)*10+(r()<.5?0:ri(r,1,9));return[E(`${a} + ${b} = ?`),a+b]},
+r=>{const a=ri(r,50,95)*10+ri(r,0,9),b=ri(r,10,Math.floor(a/10)-5)*10;return[E(`${a} − ${b} = ?`),a-b]},
+r=>{const t=[2,5,10][ri(r,0,2)],b=ri(r,1,10);return[E(`${t} × ${b} = ?`),t*b]},
+r=>{
+if(LANG==="ar"){const d=ri(r,1,3),h=ri(r,1,3),q=ri(r,0,2);const dh=n=>n==1?"درهم واحد":n==2?"درهمان":"3 دراهم",pc=n=>n==1?"قطعة واحدة":n==2?"قطعتان":"3 قطع";return[`معك ${dh(d)} (كل درهم 100 فلس)، و${pc(h)} من فئة 50 فلساً${q?`، و${pc(q)} من فئة 25 فلساً`:""}.<br>كم فلساً معك في المجموع؟`,d*100+h*50+q*25]}
+const d=ri(r,1,3),n=ri(r,1,3),q=ri(r,0,2);return[`${d} dime${d>1?"s":""} (10¢ each) and ${n} nickel${n>1?"s":""} (5¢ each)${q?` and ${q} quarter${q>1?"s":""} (25¢ each)`:""}. How many cents in all?`,d*10+n*5+q*25]}
+],
+[ // G3
+r=>{const a=ri(r,2,10),b=ri(r,2,10);return[E(`${a} × ${b} = ?`),a*b]},
+r=>{const b=ri(r,2,10),q=ri(r,2,10);return[E(`${b*q} ÷ ${b} = ?`),q]},
+r=>{const a=ri(r,1200,5600),b=ri(r,300,4000);return[E(`${a} + ${b} = ?`),a+b]},
+r=>{const a=ri(r,4000,9800),b=ri(r,500,3900);return[E(`${a} − ${b} = ?`),a-b]},
+r=>{const d=ri(r,2,5),k=ri(r,2,9);return[T(`1/${d} of ${d*k} = ?`,`ما هو ${FRAC[d-2]} العدد ${E(d*k)}؟`),k]},
+r=>{const l=ri(r,3,15),w=ri(r,2,l);return[T(`A rectangle is ${l} long and ${w} wide. What is its perimeter?`,`مستطيل طوله ${E(l)} وعرضه ${E(w)}.<br>ما محيطه؟`),2*(l+w),{dis:[l*w,l+w,2*l,2*w+l]}]},
+r=>{const l=ri(r,3,12),w=ri(r,2,12);return[T(`A rectangle is ${l} long and ${w} wide. What is its area?`,`مستطيل طوله ${E(l)} وعرضه ${E(w)}.<br>ما مساحته؟`),l*w,{dis:[2*(l+w),l+w,l*w+l,l*w-w]}]}
+]];
 /* ============ KG WORLDS (Pre-KG1, KG1, KG2) - ids 3,4,5, shown BEFORE Grade 1 ============ */
 const ORDER=[3,4,5,0,1,2];
 WORLDS.push(
- {id:3,name:{en:"Pre-KG1 World",ar:"عالم ما قبل الروضة"},grade:{en:"Pre-KG1",ar:"تمهيدي"},icon:"🐣",cls:"w1",boss:{en:"Sleepy Bear",ar:"الدب النعسان"},bossIcon:"🐻",
-  steps:[
-   {n:{en:"Count to 3",ar:"العدّ حتى 3"},tip:{en:"Point at each picture and say the numbers: 1, 2, 3.",ar:"أشِر إلى كل صورة وقل الأرقام: 1، 2، 3."}},
-   {n:{en:"Count to 5",ar:"العدّ حتى 5"},tip:{en:"Touch each picture once while you count.",ar:"المس كل صورة مرة واحدة وأنت تعدّ."}},
-   {n:{en:"Count to 10",ar:"العدّ حتى 10"},tip:{en:"Count slowly. Touch each one only once.",ar:"عُدّ ببطء. المس كل واحدة مرة واحدة فقط."}},
-   {n:{en:"What comes next?",ar:"ما الرقم التالي؟"},tip:{en:"The next number is one more.",ar:"الرقم التالي هو واحد أكثر."}},
-   {n:{en:"Bigger number",ar:"العدد الأكبر"},tip:{en:"The bigger number is the one you say later when you count.",ar:"العدد الأكبر هو الذي تقوله متأخراً عند العدّ."}},
-   {n:{en:"One more",ar:"واحد أكثر"},tip:{en:"One more means add 1.",ar:"واحد أكثر يعني أن تزيد 1."}},
-   {n:{en:"Shapes",ar:"الأشكال"},tip:{en:"A triangle has 3 sides. A square has 4 sides.",ar:"المثلث له 3 أضلاع. المربع له 4 أضلاع."}}]},
- {id:4,name:{en:"KG1 World",ar:"عالم الروضة الأولى"},grade:{en:"KG1",ar:"الروضة الأولى"},icon:"🌈",cls:"w2",boss:{en:"Silly Octopus",ar:"الأخطبوط المرح"},bossIcon:"🐙",
-  steps:[
-   {n:{en:"Count to 10",ar:"العدّ حتى 10"},tip:{en:"Count slowly and touch each one.",ar:"عُدّ ببطء والمس كل واحدة."}},
-   {n:{en:"What comes next?",ar:"ما العدد التالي؟"},tip:{en:"Count up in order: the next number is one more.",ar:"عُدّ بالترتيب: العدد التالي هو واحد أكثر."}},
-   {n:{en:"Add within 5",ar:"الجمع حتى 5"},tip:{en:"Count all the pictures together.",ar:"عُدّ كل الصور معاً."}},
-   {n:{en:"Take away within 5",ar:"الطرح حتى 5"},tip:{en:"Take away means some go away. Count what is left.",ar:"الطرح يعني أن بعضها يذهب. عُدّ ما بقي."}},
-   {n:{en:"Add within 10",ar:"الجمع حتى 10"},tip:{en:"Start at the bigger number and count up.",ar:"ابدأ من العدد الأكبر ثم عُدّ إلى الأمام."}},
-   {n:{en:"Smaller number",ar:"العدد الأصغر"},tip:{en:"The smaller number comes first when you count.",ar:"العدد الأصغر يأتي أولاً عند العدّ."}},
-   {n:{en:"Count by 10s",ar:"العدّ بالعشرات"},tip:{en:"Count by tens: 10, 20, 30, 40.",ar:"عُدّ بالعشرات: 10، 20، 30، 40."}}]},
- {id:5,name:{en:"KG2 World",ar:"عالم الروضة الثانية"},grade:{en:"KG2",ar:"الروضة الثانية"},icon:"🚀",cls:"w3",boss:{en:"Dino Count",ar:"ديناصور العدّ"},bossIcon:"🦖",
-  steps:[
-   {n:{en:"Count to 50",ar:"العدّ حتى 50"},tip:{en:"The next number is one more than the last one.",ar:"العدد التالي هو واحد أكثر من العدد السابق."}},
-   {n:{en:"Add within 10",ar:"الجمع حتى 10"},tip:{en:"Start at the bigger number and count up.",ar:"ابدأ من العدد الأكبر ثم عُدّ إلى الأمام."}},
-   {n:{en:"Subtract within 10",ar:"الطرح حتى 10"},tip:{en:"Start at the big number and count back.",ar:"ابدأ من العدد الأكبر ثم عُدّ إلى الخلف."}},
-   {n:{en:"Teen numbers",ar:"الأعداد من 11 إلى 19"},tip:{en:"A teen number is 10 and some more.",ar:"العدد من 11 إلى 19 هو 10 ومعها بعض الآحاد."}},
-   {n:{en:"Make 10",ar:"كوّن العدد 10"},tip:{en:"Count up from the number to 10.",ar:"عُدّ إلى الأمام من العدد حتى تصل إلى 10."}},
-   {n:{en:"Count by 2s and 5s",ar:"العدّ بالاثنين والخمسات"},tip:{en:"Skip-count: add the same number each time.",ar:"عُدّ بالقفز: أضف العدد نفسه في كل مرة."}},
-   {n:{en:"Doubles",ar:"الضعف"},tip:{en:"A double is the same number added twice, like 4 + 4.",ar:`الضعف هو جمع العدد نفسه مرتين، مثل ${E("4 + 4")}.`}}]}
+{id:3,name:{en:"Pre-KG1 World",ar:"عالم ما قبل الروضة"},grade:{en:"Pre-KG1",ar:"تمهيدي"},icon:"🐣",cls:"w1",boss:{en:"Sleepy Bear",ar:"الدب النعسان"},bossIcon:"🐻",
+steps:[
+{n:{en:"Count to 3",ar:"العدّ حتى 3"},tip:{en:"Point at each picture and say the numbers: 1, 2, 3.",ar:"أشِر إلى كل صورة وقل الأرقام: 1، 2، 3."}},
+{n:{en:"Count to 5",ar:"العدّ حتى 5"},tip:{en:"Touch each picture once while you count.",ar:"المس كل صورة مرة واحدة وأنت تعدّ."}},
+{n:{en:"Count to 10",ar:"العدّ حتى 10"},tip:{en:"Count slowly. Touch each one only once.",ar:"عُدّ ببطء. المس كل واحدة مرة واحدة فقط."}},
+{n:{en:"What comes next?",ar:"ما الرقم التالي؟"},tip:{en:"The next number is one more.",ar:"الرقم التالي هو واحد أكثر."}},
+{n:{en:"Bigger number",ar:"العدد الأكبر"},tip:{en:"The bigger number is the one you say later when you count.",ar:"العدد الأكبر هو الذي تقوله متأخراً عند العدّ."}},
+{n:{en:"One more",ar:"واحد أكثر"},tip:{en:"One more means add 1.",ar:"واحد أكثر يعني أن تزيد 1."}},
+{n:{en:"Shapes",ar:"الأشكال"},tip:{en:"A triangle has 3 sides. A square has 4 sides.",ar:"المثلث له 3 أضلاع. المربع له 4 أضلاع."}}]},
+{id:4,name:{en:"KG1 World",ar:"عالم الروضة الأولى"},grade:{en:"KG1",ar:"الروضة الأولى"},icon:"🌈",cls:"w2",boss:{en:"Silly Octopus",ar:"الأخطبوط المرح"},bossIcon:"🐙",
+steps:[
+{n:{en:"Count to 10",ar:"العدّ حتى 10"},tip:{en:"Count slowly and touch each one.",ar:"عُدّ ببطء والمس كل واحدة."}},
+{n:{en:"What comes next?",ar:"ما العدد التالي؟"},tip:{en:"Count up in order: the next number is one more.",ar:"عُدّ بالترتيب: العدد التالي هو واحد أكثر."}},
+{n:{en:"Add within 5",ar:"الجمع حتى 5"},tip:{en:"Count all the pictures together.",ar:"عُدّ كل الصور معاً."}},
+{n:{en:"Take away within 5",ar:"الطرح حتى 5"},tip:{en:"Take away means some go away. Count what is left.",ar:"الطرح يعني أن بعضها يذهب. عُدّ ما بقي."}},
+{n:{en:"Add within 10",ar:"الجمع حتى 10"},tip:{en:"Start at the bigger number and count up.",ar:"ابدأ من العدد الأكبر ثم عُدّ إلى الأمام."}},
+{n:{en:"Smaller number",ar:"العدد الأصغر"},tip:{en:"The smaller number comes first when you count.",ar:"العدد الأصغر يأتي أولاً عند العدّ."}},
+{n:{en:"Count by 10s",ar:"العدّ بالعشرات"},tip:{en:"Count by tens: 10, 20, 30, 40.",ar:"عُدّ بالعشرات: 10، 20، 30، 40."}}]},
+{id:5,name:{en:"KG2 World",ar:"عالم الروضة الثانية"},grade:{en:"KG2",ar:"الروضة الثانية"},icon:"🚀",cls:"w3",boss:{en:"Dino Count",ar:"ديناصور العدّ"},bossIcon:"🦖",
+steps:[
+{n:{en:"Count to 50",ar:"العدّ حتى 50"},tip:{en:"The next number is one more than the last one.",ar:"العدد التالي هو واحد أكثر من العدد السابق."}},
+{n:{en:"Add within 10",ar:"الجمع حتى 10"},tip:{en:"Start at the bigger number and count up.",ar:"ابدأ من العدد الأكبر ثم عُدّ إلى الأمام."}},
+{n:{en:"Subtract within 10",ar:"الطرح حتى 10"},tip:{en:"Start at the big number and count back.",ar:"ابدأ من العدد الأكبر ثم عُدّ إلى الخلف."}},
+{n:{en:"Teen numbers",ar:"الأعداد من 11 إلى 19"},tip:{en:"A teen number is 10 and some more.",ar:"العدد من 11 إلى 19 هو 10 ومعها بعض الآحاد."}},
+{n:{en:"Make 10",ar:"كوّن العدد 10"},tip:{en:"Count up from the number to 10.",ar:"عُدّ إلى الأمام من العدد حتى تصل إلى 10."}},
+{n:{en:"Count by 2s and 5s",ar:"العدّ بالاثنين والخمسات"},tip:{en:"Skip-count: add the same number each time.",ar:"عُدّ بالقفز: أضف العدد نفسه في كل مرة."}},
+{n:{en:"Doubles",ar:"الضعف"},tip:{en:"A double is the same number added twice, like 4 + 4.",ar:`الضعف هو جمع العدد نفسه مرتين، مثل ${E("4 + 4")}.`}}]}
 );
 const KE=["🍎","⭐","🐥","🚗","🎈","🐟","🌸","🍪"],kp=r=>KE[ri(r,0,KE.length-1)],pos=a=>a.filter(x=>x>0);
 const kcount=(lo,hi)=>r=>{const n=ri(r,lo,hi);return[T("How many?","كم العدد؟"),n,{vis:kp(r).repeat(n),dis:pos([n+1,n-1,n+2,n-2])}]};
 const knext=(lo,hi)=>r=>{const n=ri(r,lo,hi);return[`${T("What comes next?","ما العدد التالي؟")}<br>${E(`${n}, ${n+1}, ?`)}`,n+2]};
 GEN.push(
- [ // Pre-KG1
-  kcount(1,3),kcount(1,5),kcount(5,10),
-  r=>{const n=ri(r,1,9);return[`${T("What comes next?","ما الرقم التالي؟")}<br>${E(`${n}, ?`)}`,n+1]},
-  r=>{const a=ri(r,1,9);let b=ri(r,1,9);if(b===a)b=a%9+1;return[`${T("Which number is bigger?","أي عدد أكبر؟")}<br>${E(`${a}  or  ${b}`)}`,Math.max(a,b),{dis:[Math.min(a,b)]}]},
-  r=>{const n=ri(r,1,8),e=kp(r);return[T(`${n} and 1 more. How many now?`,`${E(n)} ومعها واحدة أخرى. كم أصبح العدد؟`),n+1,{vis:e.repeat(n)+" ➕ "+e}]},
-  r=>{const k=ri(r,0,1),n=k?4:3;return[T(`How many sides does a ${k?"square":"triangle"} have?`,`كم ضلعاً في ${k?"المربع":"المثلث"}؟`),n,{vis:k?"🟦":"🔺",dis:[2,3,4,5]}]}
- ],
- [ // KG1
-  kcount(6,10),knext(1,18),
-  r=>{const a=ri(r,1,4),b=ri(r,1,5-a);return[E(`${a} + ${b} = ?`),a+b,{vis:"🍎".repeat(a)+" ➕ "+"🍏".repeat(b)}]},
-  r=>{const a=ri(r,2,5),b=ri(r,1,a-1);return[E(`${a} − ${b} = ?`),a-b,{vis:"🍎".repeat(a-b)+"❌".repeat(b)}]},
-  r=>{const a=ri(r,1,8),b=ri(r,1,10-a);return[E(`${a} + ${b} = ?`),a+b,{vis:"🍎".repeat(a)+" ➕ "+"🍏".repeat(b)}]},
-  r=>{const a=ri(r,1,20);let b=ri(r,1,20);if(b===a)b=a%20+1;return[`${T("Which number is smaller?","أي عدد أصغر؟")}<br>${E(`${a}  or  ${b}`)}`,Math.min(a,b),{dis:[Math.max(a,b)]}]},
-  r=>{const n=ri(r,1,6)*10;return[`${T("Count by 10s:","عُدّ بالعشرات:")}<br>${E(`${n}, ${n+10}, ${n+20}, ?`)}`,n+30]}
- ],
- [ // KG2
-  r=>{const n=ri(r,1,46);return[`${T("What comes next?","ما العدد التالي؟")}<br>${E(`${n}, ${n+1}, ${n+2}, ?`)}`,n+3]},
-  r=>{const a=ri(r,1,9),b=ri(r,1,10-a);return[E(`${a} + ${b} = ?`),a+b]},
-  r=>{const a=ri(r,3,10),b=ri(r,1,a-1);return[E(`${a} − ${b} = ?`),a-b]},
-  r=>{const n=ri(r,1,9);return[T(`10 and ${n} more = ?`,`${E(10)} ومعها ${E(n)} أخرى = ؟`),10+n,{vis:"🔟 ➕ "+"⚪".repeat(n)}]},
-  r=>{const a=ri(r,1,9);return[E(`${a} + ? = 10`),10-a]},
-  r=>{const k=r()<.5?2:5,s=ri(r,0,4)*k;return[`${T(`Count by ${k}s:`,`عُدّ بالـ ${E(k)}:`)}<br>${E(`${s}, ${s+k}, ${s+2*k}, ?`)}`,s+3*k]},
-  r=>{const n=ri(r,1,9);return[E(`${n} + ${n} = ?`),2*n,{vis:"🍎".repeat(n)+" ➕ "+"🍎".repeat(n)}]}
- ]
+[ // Pre-KG1
+kcount(1,3),kcount(1,5),kcount(5,10),
+r=>{const n=ri(r,1,9);return[`${T("What comes next?","ما الرقم التالي؟")}<br>${E(`${n}, ?`)}`,n+1]},
+r=>{const a=ri(r,1,9);let b=ri(r,1,9);if(b===a)b=a%9+1;return[`${T("Which number is bigger?","أي عدد أكبر؟")}<br>${E(`${a}  or  ${b}`)}`,Math.max(a,b),{dis:[Math.min(a,b)]}]},
+r=>{const n=ri(r,1,8),e=kp(r);return[T(`${n} and 1 more. How many now?`,`${E(n)} ومعها واحدة أخرى. كم أصبح العدد؟`),n+1,{vis:e.repeat(n)+" ➕ "+e}]},
+r=>{const k=ri(r,0,1),n=k?4:3;return[T(`How many sides does a ${k?"square":"triangle"} have?`,`كم ضلعاً في ${k?"المربع":"المثلث"}؟`),n,{vis:k?"🟦":"🔺",dis:[2,3,4,5]}]}
+],
+[ // KG1
+kcount(6,10),knext(1,18),
+r=>{const a=ri(r,1,4),b=ri(r,1,5-a);return[E(`${a} + ${b} = ?`),a+b,{vis:"🍎".repeat(a)+" ➕ "+"🍏".repeat(b)}]},
+r=>{const a=ri(r,2,5),b=ri(r,1,a-1);return[E(`${a} − ${b} = ?`),a-b,{vis:"🍎".repeat(a-b)+"❌".repeat(b)}]},
+r=>{const a=ri(r,1,8),b=ri(r,1,10-a);return[E(`${a} + ${b} = ?`),a+b,{vis:"🍎".repeat(a)+" ➕ "+"🍏".repeat(b)}]},
+r=>{const a=ri(r,1,20);let b=ri(r,1,20);if(b===a)b=a%20+1;return[`${T("Which number is smaller?","أي عدد أصغر؟")}<br>${E(`${a}  or  ${b}`)}`,Math.min(a,b),{dis:[Math.max(a,b)]}]},
+r=>{const n=ri(r,1,6)*10;return[`${T("Count by 10s:","عُدّ بالعشرات:")}<br>${E(`${n}, ${n+10}, ${n+20}, ?`)}`,n+30]}
+],
+[ // KG2
+r=>{const n=ri(r,1,46);return[`${T("What comes next?","ما العدد التالي؟")}<br>${E(`${n}, ${n+1}, ${n+2}, ?`)}`,n+3]},
+r=>{const a=ri(r,1,9),b=ri(r,1,10-a);return[E(`${a} + ${b} = ?`),a+b]},
+r=>{const a=ri(r,3,10),b=ri(r,1,a-1);return[E(`${a} − ${b} = ?`),a-b]},
+r=>{const n=ri(r,1,9);return[T(`10 and ${n} more = ?`,`${E(10)} ومعها ${E(n)} أخرى = ؟`),10+n,{vis:"🔟 ➕ "+"⚪".repeat(n)}]},
+r=>{const a=ri(r,1,9);return[E(`${a} + ? = 10`),10-a]},
+r=>{const k=r()<.5?2:5,s=ri(r,0,4)*k;return[`${T(`Count by ${k}s:`,`عُدّ بالـ ${E(k)}:`)}<br>${E(`${s}, ${s+k}, ${s+2*k}, ?`)}`,s+3*k]},
+r=>{const n=ri(r,1,9);return[E(`${n} + ${n} = ?`),2*n,{vis:"🍎".repeat(n)+" ➕ "+"🍎".repeat(n)}]}
+]
 );
 function mk(r,gen){
-  const [q,ans,extra]=gen(r),ex=extra||{};
-  const ok=c=>c>=0&&c!==ans&&Number.isFinite(c);
-  const d=[];
-  // 1) smart wrong answers from the generator (common mistakes), shuffled
-  if(ex.dis){
-    const pool=[...new Set(ex.dis)].filter(ok);
-    while(pool.length&&d.length<3){d.push(pool.splice(Math.floor(r()*pool.length),1)[0])}
-  }
-  // 2) near-misses, sized to the answer so they never look silly
-  const offs=[1,2,3,5];if(ans>=20)offs.push(10);if(ans>=300)offs.push(100);
-  const pool=[];offs.forEach(o=>{pool.push(ans+o,ans-o)});
-  while(d.length<3){
-    if(!pool.length)pool.push(ans+d.length+11+Math.floor(r()*40));
-    const c=pool.splice(Math.floor(r()*pool.length),1)[0];
-    if(ok(c)&&!d.includes(c))d.push(c);
-  }
-  const opts=[ans,...d];
-  for(let i=3;i>0;i--){const j=Math.floor(r()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
-  return{q,ans,opts,vis:ex.vis||""};
+const [q,ans,extra]=gen(r),ex=extra||{};
+const ok=c=>c>=0&&c!==ans&&Number.isFinite(c);
+const d=[];
+// 1) smart wrong answers from the generator (common mistakes), shuffled
+if(ex.dis){
+const pool=[...new Set(ex.dis)].filter(ok);
+while(pool.length&&d.length<3){d.push(pool.splice(Math.floor(r()*pool.length),1)[0])}
+}
+// 2) near-misses, sized to the answer so they never look silly
+const offs=[1,2,3,5];if(ans>=20)offs.push(10);if(ans>=300)offs.push(100);
+const pool=[];offs.forEach(o=>{pool.push(ans+o,ans-o)});
+while(d.length<3){
+if(!pool.length)pool.push(ans+d.length+11+Math.floor(r()*40));
+const c=pool.splice(Math.floor(r()*pool.length),1)[0];
+if(ok(c)&&!d.includes(c))d.push(c);
+}
+const opts=[ans,...d];
+for(let i=3;i>0;i--){const j=Math.floor(r()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
+return{q,ans,opts,vis:ex.vis||""};
 }
 /* New random questions every attempt, and no repeats inside one attempt */
 function questionsFor(w,s,seed){
-  const r=rng(seed!==undefined?seed:(Math.random()*4294967296)>>>0),out=[],seen=new Set(),n=s<7?4:10;
-  for(let i=0,tries=0;i<n;tries++){
-    const g=s<7?GEN[w][s]:GEN[w][(i*3+ri(r,0,2))%7],q=mk(r,g);
-    if(seen.has(q.q)&&tries<60)continue;
-    seen.add(q.q);out.push(q);i++;
-  }
-  return out;
+const r=rng(seed!==undefined?seed:(Math.random()*4294967296)>>>0),out=[],seen=new Set(),n=s<7?4:10;
+for(let i=0,tries=0;i<n;tries++){
+const g=s<7?GEN[w][s]:GEN[w][(i*3+ri(r,0,2))%7],q=mk(r,g);
+if(seen.has(q.q)&&tries<60)continue;
+seen.add(q.q);out.push(q);i++;
+}
+return out;
 }
 
 /* ============ BADGES (27) ============ */
 const BADGES=[];
 WORLDS.forEach(w=>{
-  w.steps.forEach((s,i)=>BADGES.push({id:`s${w.id}_${i}`,ic:["🔢","➕","➖","🎯","🧮","🔟","⭐"][i],
-    n:{en:`${w.grade.en}: ${s.n.en}`,ar:`${w.grade.ar}: ${s.n.ar}`},
-    d:{en:`Clear step ${i+1} in ${w.name.en}`,ar:`اجتز الخطوة ${i+1} في ${w.name.ar}`}}));
-  BADGES.push({id:`b${w.id}`,ic:w.bossIcon,n:{en:`${w.boss.en} Slayer`,ar:`قاهر ${w.boss.ar}`},d:{en:`Defeat the ${w.name.en} boss`,ar:`اهزم زعيم ${w.name.ar}`}});
+w.steps.forEach((s,i)=>BADGES.push({id:`s${w.id}_${i}`,ic:["🔢","➕","➖","🎯","🧮","🔟","⭐"][i],
+n:{en:`${w.grade.en}: ${s.n.en}`,ar:`${w.grade.ar}: ${s.n.ar}`},
+d:{en:`Clear step ${i+1} in ${w.name.en}`,ar:`اجتز الخطوة ${i+1} في ${w.name.ar}`}}));
+BADGES.push({id:`b${w.id}`,ic:w.bossIcon,n:{en:`${w.boss.en} Slayer`,ar:`قاهر ${w.boss.ar}`},d:{en:`Defeat the ${w.name.en} boss`,ar:`اهزم زعيم ${w.name.ar}`}});
 });
 BADGES.push({id:"newton",ic:"🍎",n:{en:"YOU ARE ISAAC NEWTON",ar:"أنت إسحاق نيوتن"},d:{en:"Score 10/10 on a boss",ar:"احصل على 10/10 في معركة زعيم"}});
 BADGES.push({id:"streak",ic:"🔥",n:{en:"Streak Master",ar:"بطل التتابع"},d:{en:"Get 9 correct answers in a row",ar:"أجب 9 إجابات صحيحة متتالية"}});
@@ -302,8 +302,8 @@ let S=load();
 (function(){const a=accLoad();if(a.cur&&a.users[a.cur]){ACC=a.cur;S=Object.assign(fresh(),a.users[a.cur].data)}})();
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return x?Object.assign(fresh(),x):fresh()}catch(e){return fresh()}}
 function save(){
-  if(ACC){const a=accLoad();if(a.users[ACC]){a.users[ACC].data=S;accStore(a)}return}
-  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+if(ACC){const a=accLoad();if(a.users[ACC]){a.users[ACC].data=S;accStore(a)}return}
+try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
 }
 if(S.lang==="en"||S.lang==="ar")LANG=S.lang;
 applyLang();
@@ -316,7 +316,7 @@ const worldUnlocked=w=>isOwner()||w===ORDER[0]||worldDone(ORDER[ORDER.indexOf(w)
 const stepUnlocked=(w,s)=>isOwner()||worldUnlocked(w)&&(s===0||!!S.done[`${w}_${s-1}`]);
 const hearts=n=>"❤️".repeat(Math.max(0,n))+"🖤".repeat(Math.max(0,5-n));
 const starStr=n=>"★".repeat(n)+"☆".repeat(3-n);
-const gameName=()=>T("MATH WORLD 1.1","عالم الرياضيات");
+const gameName=()=>T("WORLD OF EDUCATION 1.0","عالم التعليم 1.0");
 const back=()=>T("⬅ Back","رجوع ➡");
 function hud(extra=""){return`<div class="hud"><span>${S.skin} ${gameName()}</span><span>⭐ ${S.points}</span><span>💎 ${S.gems}</span><span>${hearts(S.hearts)}</span><button class="mute" onclick="toggleMute()" aria-label="${T("Sound on or off","تشغيل أو إيقاف الصوت")}">${S.mute?"🔇":"🔊"}</button>${extra}</div>`}
 function nextTodo(){for(const W of ORDER.map(i=>WORLDS[i]))for(let s=0;s<8;s++)if(stepUnlocked(W.id,s)&&!S.done[`${W.id}_${s}`])return[W.id,s];return null}
@@ -324,306 +324,306 @@ function nextTodo(){for(const W of ORDER.map(i=>WORLDS[i]))for(let s=0;s<8;s++)i
 /* ============ SOUND + CONFETTI ============ */
 let AC=null;
 function beep(freqs,dur=.12,type="sine"){
-  if(S.mute)return;
-  try{
-    AC=AC||new(window.AudioContext||window.webkitAudioContext)();
-    if(AC.resume)AC.resume();
-    const t=AC.currentTime;
-    freqs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),s=t+i*dur;
-      o.type=type;o.frequency.value=f;
-      g.gain.setValueAtTime(.001,s);g.gain.exponentialRampToValueAtTime(.12,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+dur);
-      o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+dur+.02)});
-  }catch(e){}
+if(S.mute)return;
+try{
+AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+if(AC.resume)AC.resume();
+const t=AC.currentTime;
+freqs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),s=t+i*dur;
+o.type=type;o.frequency.value=f;
+g.gain.setValueAtTime(.001,s);g.gain.exponentialRampToValueAtTime(.12,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+dur);
+o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+dur+.02)});
+}catch(e){}
 }
 const sfx={ok:()=>beep([523,659,784]),bad:()=>beep([260,196],.16,"sawtooth"),win:()=>beep([523,659,784,1047,784,1047],.14),clear:()=>beep([523,659,784,1047],.12),low:()=>beep([880],.06)};
 function toggleMute(){S.mute=!S.mute;save();updateHud()}
 function confetti(){
-  if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  const em=["🎉","⭐","✨","🎊","💎","🏆"];
-  for(let i=0;i<60;i++){const d=document.createElement("div");d.className="conf";d.textContent=em[i%em.length];
-    d.style.left=Math.random()*100+"vw";d.style.animationDuration=(2+Math.random()*2.5)+"s";d.style.animationDelay=(Math.random()*.8)+"s";
-    document.body.appendChild(d);setTimeout(()=>d.remove(),5500)}
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const em=["🎉","⭐","✨","🎊","💎","🏆"];
+for(let i=0;i<60;i++){const d=document.createElement("div");d.className="conf";d.textContent=em[i%em.length];
+d.style.left=Math.random()*100+"vw";d.style.animationDuration=(2+Math.random()*2.5)+"s";d.style.animationDelay=(Math.random()*.8)+"s";
+document.body.appendChild(d);setTimeout(()=>d.remove(),5500)}
 }
 
 /* ============ LANGUAGE PICKER ============ */
 function langPick(){
-  clearTimer();G=null;
-  document.documentElement.dir="ltr";
-  app.innerHTML=`<div class="logo">MATH WORLD</div><div class="sub">Choose your language · اختر لغتك</div>
-  <div class="langs">
-    <button class="lang en" onclick="setLang('en')">English<small>Play in English</small></button>
-    <button class="lang ar" onclick="setLang('ar')">العربية<small>العب باللغة العربية</small></button>
-  </div>`;
+clearTimer();G=null;
+document.documentElement.dir="ltr";
+app.innerHTML=`<div class="logo">WORLD OF EDUCATION</div><div class="sub">Choose your language · اختر لغتك</div>
+<div class="langs">
+<button class="lang en" onclick="setLang('en')">English<small>Play in English</small></button>
+<button class="lang ar" onclick="setLang('ar')">العربية<small>العب باللغة العربية</small></button>
+</div>`;
 }
 function setLang(l){const a=accLoad();LANG=l;S.lang=l;save();applyLang();if(!ACC&&!a.guest)accScreen();else home()}
 function setLangOld(l){
-  LANG=l;S.lang=l;save();applyLang();
-  home();
+LANG=l;S.lang=l;save();applyLang();
+home();
 }
 
 /* ============ SCREENS ============ */
 function home(){
-  clearTimer();G=null;
-  if(!S.lang){langPick();return}
-  const nb=Object.keys(S.badges).length,nt=nextTodo();
-  app.innerHTML=`${hud()}
+clearTimer();G=null;
+if(!S.lang){langPick();return}
+const nb=Object.keys(S.badges).length,nt=nextTodo();
+app.innerHTML=`${hud()}
 <div class="logo">${gameName()}</div><div class="sub">${T("Six worlds. Lots of questions. Become a maths hero!","ستة عوالم. أسئلة كثيرة. كن بطل الرياضيات!")}</div>
-  ${nt?`<div class="center"><button class="btn green" onclick="startStep(${nt[0]},${nt[1]})">▶ ${T("Continue","متابعة")}: ${tr(WORLDS[nt[0]].grade)} · ${nt[1]<7?tr(WORLDS[nt[0]].steps[nt[1]].n):tr(WORLDS[nt[0]].boss)}</button></div>`:""}
-  <div class="worlds">${ORDER.map(i=>WORLDS[i]).map(w=>{
-    const dn=[...Array(8).keys()].filter(i=>S.done[`${w.id}_${i}`]).length,lk=!worldUnlocked(w.id);
-    return`<div class="world ${w.cls} ${lk?"locked":""}" onclick="${lk?"":`worldEntry(${w.id})`}">
-      <div class="big">${lk?"🔒":w.icon}</div><h2>${tr(w.name)}</h2><div>${tr(w.grade)} · ${T("boss","الزعيم")}: ${tr(w.boss)}</div>
-      <div class="bar"><i style="width:${dn/8*100}%"></i></div><small>${dn}/8 ${T("steps","خطوات")}${lk?T(` · beat the ${tr(WORLDS[ORDER[ORDER.indexOf(w.id)-1]].boss)} to unlock`,` · اهزم ${tr(WORLDS[ORDER[ORDER.indexOf(w.id)-1]].boss)} لتفتحه`):""}</small></div>`}).join("")}</div>
-  <div class="center" style="margin-top:14px">
-    <button class="btn alt" onclick="rules()">📜 ${T("Rules","القواعد")}</button>
-    <button class="btn green" onclick="shop()">🛒 ${T("Shop","المتجر")}</button>
-    <button class="btn" onclick="badges()">🏅 ${T("Badges","الأوسمة")} ${nb}/${BADGES.length}</button>
-    <button class="btn alt" onclick="modePick()">🎮 ${S.mode==="conf"?T("Confidence","الثقة"):S.mode==="normal"?T("Normal","عادي"):T("Mode","الوضع")}</button>
-    <button class="btn alt" onclick="langPick()">🌐 ${T("العربية","English")}</button>
-    <button class="btn" onclick="accMenu()">👤 ${ACC?esc(ACC):T("Guest","ضيف")}</button>
-    <button class="btn red" onclick="resetAll()">${T("Reset","إعادة تعيين")}</button></div>`;
-  if(!S.seenRules){S.seenRules=true;save();rules()}
+${nt?`<div class="center"><button class="btn green" onclick="startStep(${nt[0]},${nt[1]})">▶ ${T("Continue","متابعة")}: ${tr(WORLDS[nt[0]].grade)} · ${nt[1]<7?tr(WORLDS[nt[0]].steps[nt[1]].n):tr(WORLDS[nt[0]].boss)}</button></div>`:""}
+<div class="worlds">${ORDER.map(i=>WORLDS[i]).map(w=>{
+const dn=[...Array(8).keys()].filter(i=>S.done[`${w.id}_${i}`]).length,lk=!worldUnlocked(w.id);
+return`<div class="world ${w.cls} ${lk?"locked":""}" onclick="${lk?"":`worldEntry(${w.id})`}">
+<div class="big">${lk?"🔒":w.icon}</div><h2>${tr(w.name)}</h2><div>${tr(w.grade)} · ${T("boss","الزعيم")}: ${tr(w.boss)}</div>
+<div class="bar"><i style="width:${dn/8*100}%"></i></div><small>${dn}/8 ${T("steps","خطوات")}${lk?T(` · beat the ${tr(WORLDS[ORDER[ORDER.indexOf(w.id)-1]].boss)} to unlock`,` · اهزم ${tr(WORLDS[ORDER[ORDER.indexOf(w.id)-1]].boss)} لتفتحه`):""}</small></div>`}).join("")}</div>
+<div class="center" style="margin-top:14px">
+<button class="btn alt" onclick="rules()">📜 ${T("Rules","القواعد")}</button>
+<button class="btn green" onclick="shop()">🛒 ${T("Shop","المتجر")}</button>
+<button class="btn" onclick="badges()">🏅 ${T("Badges","الأوسمة")} ${nb}/${BADGES.length}</button>
+<button class="btn alt" onclick="modePick()">🎮 ${S.mode==="conf"?T("Confidence","الثقة"):S.mode==="normal"?T("Normal","عادي"):T("Mode","الوضع")}</button>
+<button class="btn alt" onclick="langPick()">🌐 ${T("العربية","English")}</button>
+<button class="btn" onclick="accMenu()">👤 ${ACC?esc(ACC):T("Guest","ضيف")}</button>
+<button class="btn red" onclick="resetAll()">${T("Reset","إعادة تعيين")}</button></div>`;
+if(!S.seenRules){S.seenRules=true;save();rules()}
 }
 function rules(){
-  clearTimer();
-      const en=`<li><b>6 worlds</b> (Pre-KG1, KG1, KG2, G1, G2, G3), each with <b>8 steps</b>. Steps 1–7 have <b>4 questions</b>. Step 8 is the <b>Boss</b> with <b>10 questions</b>. That is <b>228 questions</b> in total.</li>
-  <li>Beat the boss to <b>unlock the next world</b>. Steps unlock one after another.</li>
-  <li>✅ Correct answer: <b>+100 points</b> and +1 💎. ❌ Wrong answer: <b>+10 points</b> but you lose a ❤️.</li>
-  <li>🔥 Every <b>3 correct answers in a row</b> gives <b>+50 bonus points</b>.</li>
-  <li>💡 Hints cost <b>25 points</b>. You can use at most <b>2 per question</b>. Hint 2 removes two wrong answers.</li>
-  <li>⏱️ You have <b>30 seconds</b> per question. If time runs out, it counts as wrong.</li>
-  <li>❤️ You have <b>5 hearts</b>. If you run out, the step ends. Try again with full hearts.</li>
-  <li>💎 Gems buy things in the 🛒 shop: hearts, free hints, time freezes and avatars. The first time you clear a step you also win bonus gems.</li>
-  <li>★ Every step gives <b>1 to 3 stars</b>. Get every question right for 3 stars. Replay a step any time to win more stars. New questions every time!</li>
-  <li>👾 Defeat a boss: <b>VICTORY MATH!</b> and <b>+500 bonus points</b>. Get <b>10/10</b> to earn <b>YOU ARE ISAAC NEWTON</b> 🍎.</li>
-  <li>🎮 Choose a mode: <b>Normal</b> (just the questions) or <b>Confidence</b>. In Confidence mode, after every correct answer you pick one of <b>3 mystery boxes</b> 🎁. It can give you points, take a few away, or hold nothing. Change mode any time with the 🎮 button on the home screen.</li>
-  <li>👥 Press a world to choose <b>Solo</b> or <b>Multiplayer</b>. In Multiplayer (2 to 4 players), one player creates a party and shares the 4-character code; the others join with it. You all play the same questions. When everyone finishes: 1st place gets <b>+200</b>, 2nd <b>+150</b>, 3rd <b>+100</b>, 4th <b>+50</b>. Tied players share the bonus equally. Use the 💬 button to chat.</li>
+clearTimer();
+const en=`<li><b>6 worlds</b> (Pre-KG1, KG1, KG2, G1, G2, G3), each with <b>8 steps</b>. Steps 1–7 have <b>4 questions</b>. Step 8 is the <b>Boss</b> with <b>10 questions</b>. That is <b>228 questions</b> in total.</li>
+<li>Beat the boss to <b>unlock the next world</b>. Steps unlock one after another.</li>
+<li>✅ Correct answer: <b>+100 points</b> and +1 💎. ❌ Wrong answer: <b>+10 points</b> but you lose a ❤️.</li>
+<li>🔥 Every <b>3 correct answers in a row</b> gives <b>+50 bonus points</b>.</li>
+<li>💡 Hints cost <b>25 points</b>. You can use at most <b>2 per question</b>. Hint 2 removes two wrong answers.</li>
+<li>⏱️ You have <b>30 seconds</b> per question. If time runs out, it counts as wrong.</li>
+<li>❤️ You have <b>5 hearts</b>. If you run out, the step ends. Try again with full hearts.</li>
+<li>💎 Gems buy things in the 🛒 shop: hearts, free hints, time freezes and avatars. The first time you clear a step you also win bonus gems.</li>
+<li>★ Every step gives <b>1 to 3 stars</b>. Get every question right for 3 stars. Replay a step any time to win more stars. New questions every time!</li>
+<li>👾 Defeat a boss: <b>VICTORY MATH!</b> and <b>+500 bonus points</b>. Get <b>10/10</b> to earn <b>YOU ARE ISAAC NEWTON</b> 🍎.</li>
+<li>🎮 Choose a mode: <b>Normal</b> (just the questions) or <b>Confidence</b>. In Confidence mode, after every correct answer you pick one of <b>3 mystery boxes</b> 🎁. It can give you points, take a few away, or hold nothing. Change mode any time with the 🎮 button on the home screen.</li>
+<li>👥 Press a world to choose <b>Solo</b> or <b>Multiplayer</b>. In Multiplayer (2 to 4 players), one player creates a party and shares the 4-character code; the others join with it. You all play the same questions. When everyone finishes: 1st place gets <b>+200</b>, 2nd <b>+150</b>, 3rd <b>+100</b>, 4th <b>+50</b>. Tied players share the bonus equally. Use the 💬 button to chat.</li>
 <li>👤 Make an <b>account</b> (name + 4-digit PIN) so your progress is saved on this device. Use <b>Save code</b> to move it to another device.</li>
-  <li>⌨️ On a keyboard: press <b>1–4</b> to answer, <b>H</b> for a hint and <b>Enter</b> for Next. 🔊 Tap the speaker to turn sound off.</li>
-  <li>🏅 Collect all <b>27 badges</b>. Your progress is saved automatically in this browser.</li>`;
-      const ar=`<li><b>6 عوالم</b> (ما قبل الروضة، الروضة الأولى، الروضة الثانية، الصف الأول والثاني والثالث)، في كل عالم <b>8 خطوات</b>. الخطوات 1–7 فيها <b>4 أسئلة</b>. الخطوة 8 هي <b>معركة الزعيم</b> وفيها <b>10 أسئلة</b>. المجموع <b>228 سؤالاً</b>.</li>
-  <li>اهزم الزعيم <b>لتفتح العالم التالي</b>. الخطوات تُفتح واحدة بعد الأخرى.</li>
-  <li>✅ الإجابة الصحيحة: <b>+100 نقطة</b> و+1 💎. ❌ الإجابة الخاطئة: <b>+10 نقاط</b> لكنك تخسر ❤️.</li>
-  <li>🔥 كل <b>3 إجابات صحيحة متتالية</b> تعطيك <b>+50 نقطة مكافأة</b>.</li>
-  <li>💡 التلميح يكلّف <b>25 نقطة</b>. يمكنك استخدام <b>تلميحين</b> كحد أقصى لكل سؤال. التلميح الثاني يحذف إجابتين خاطئتين.</li>
-  <li>⏱️ لديك <b>30 ثانية</b> لكل سؤال. إذا انتهى الوقت تُحسب الإجابة خاطئة.</li>
-  <li>❤️ لديك <b>5 قلوب</b>. إذا نفدت تنتهي الخطوة. حاول مجدداً بقلوب كاملة.</li>
-  <li>💎 الجواهر تشتري من 🛒 المتجر: قلوباً وتلميحات مجانية وتجميد الوقت وشخصيات. عند اجتياز كل خطوة لأول مرة تربح جواهر إضافية.</li>
-  <li>★ كل خطوة تعطيك <b>من نجمة إلى 3 نجوم</b>. أجب عن كل الأسئلة بشكل صحيح لتنال 3 نجوم. أعد اللعب لتحسين نجومك. الأسئلة جديدة في كل مرة!</li>
-  <li>👾 اهزم الزعيم: <b>نصر الرياضيات!</b> و<b>+500 نقطة مكافأة</b>. احصل على <b>10/10</b> لتنال وسام <b>أنت إسحاق نيوتن</b> 🍎.</li>
-  <li>🎮 اختر وضع اللعب: <b>الوضع العادي</b> (الأسئلة فقط) أو <b>وضع الثقة</b>. في وضع الثقة، بعد كل إجابة صحيحة تختار واحداً من <b>3 صناديق غامضة</b> 🎁. قد يعطيك نقاطاً، أو يأخذ منك بعضها، أو يكون فارغاً. يمكنك تغيير الوضع في أي وقت بزر 🎮 في الشاشة الرئيسية.</li>
-  <li>👥 اضغط على أي عالم لتختار <b>فردي</b> أو <b>جماعي</b>. في اللعب الجماعي (من 2 إلى 4 لاعبين) ينشئ لاعب مجموعة ويشارك الرمز المكوّن من 4 خانات، وينضم الآخرون به. تلعبون الأسئلة نفسها. عند انتهاء الجميع: المركز الأول <b>+200</b>، الثاني <b>+150</b>، الثالث <b>+100</b>، الرابع <b>+50</b>. المتعادلون يتقاسمون المكافأة بالتساوي. استخدم زر 💬 للدردشة.</li>
+<li>⌨️ On a keyboard: press <b>1–4</b> to answer, <b>H</b> for a hint and <b>Enter</b> for Next. 🔊 Tap the speaker to turn sound off.</li>
+<li>🏅 Collect all <b>27 badges</b>. Your progress is saved automatically in this browser.</li>`;
+const ar=`<li><b>6 عوالم</b> (ما قبل الروضة، الروضة الأولى، الروضة الثانية، الصف الأول والثاني والثالث)، في كل عالم <b>8 خطوات</b>. الخطوات 1–7 فيها <b>4 أسئلة</b>. الخطوة 8 هي <b>معركة الزعيم</b> وفيها <b>10 أسئلة</b>. المجموع <b>228 سؤالاً</b>.</li>
+<li>اهزم الزعيم <b>لتفتح العالم التالي</b>. الخطوات تُفتح واحدة بعد الأخرى.</li>
+<li>✅ الإجابة الصحيحة: <b>+100 نقطة</b> و+1 💎. ❌ الإجابة الخاطئة: <b>+10 نقاط</b> لكنك تخسر ❤️.</li>
+<li>🔥 كل <b>3 إجابات صحيحة متتالية</b> تعطيك <b>+50 نقطة مكافأة</b>.</li>
+<li>💡 التلميح يكلّف <b>25 نقطة</b>. يمكنك استخدام <b>تلميحين</b> كحد أقصى لكل سؤال. التلميح الثاني يحذف إجابتين خاطئتين.</li>
+<li>⏱️ لديك <b>30 ثانية</b> لكل سؤال. إذا انتهى الوقت تُحسب الإجابة خاطئة.</li>
+<li>❤️ لديك <b>5 قلوب</b>. إذا نفدت تنتهي الخطوة. حاول مجدداً بقلوب كاملة.</li>
+<li>💎 الجواهر تشتري من 🛒 المتجر: قلوباً وتلميحات مجانية وتجميد الوقت وشخصيات. عند اجتياز كل خطوة لأول مرة تربح جواهر إضافية.</li>
+<li>★ كل خطوة تعطيك <b>من نجمة إلى 3 نجوم</b>. أجب عن كل الأسئلة بشكل صحيح لتنال 3 نجوم. أعد اللعب لتحسين نجومك. الأسئلة جديدة في كل مرة!</li>
+<li>👾 اهزم الزعيم: <b>نصر الرياضيات!</b> و<b>+500 نقطة مكافأة</b>. احصل على <b>10/10</b> لتنال وسام <b>أنت إسحاق نيوتن</b> 🍎.</li>
+<li>🎮 اختر وضع اللعب: <b>الوضع العادي</b> (الأسئلة فقط) أو <b>وضع الثقة</b>. في وضع الثقة، بعد كل إجابة صحيحة تختار واحداً من <b>3 صناديق غامضة</b> 🎁. قد يعطيك نقاطاً، أو يأخذ منك بعضها، أو يكون فارغاً. يمكنك تغيير الوضع في أي وقت بزر 🎮 في الشاشة الرئيسية.</li>
+<li>👥 اضغط على أي عالم لتختار <b>فردي</b> أو <b>جماعي</b>. في اللعب الجماعي (من 2 إلى 4 لاعبين) ينشئ لاعب مجموعة ويشارك الرمز المكوّن من 4 خانات، وينضم الآخرون به. تلعبون الأسئلة نفسها. عند انتهاء الجميع: المركز الأول <b>+200</b>، الثاني <b>+150</b>، الثالث <b>+100</b>، الرابع <b>+50</b>. المتعادلون يتقاسمون المكافأة بالتساوي. استخدم زر 💬 للدردشة.</li>
 <li>👤 أنشئ <b>حساباً</b> (اسم + رمز سري من 4 أرقام) ليُحفظ تقدمك على هذا الجهاز. استخدم <b>رمز الحفظ</b> لنقله إلى جهاز آخر.</li>
-  <li>⌨️ على لوحة المفاتيح: اضغط <b>1–4</b> للإجابة، و<b>H</b> للتلميح، و<b>Enter</b> للتالي. 🔊 اضغط على السماعة لإيقاف الصوت.</li>
-  <li>🏅 اجمع كل الأوسمة الـ <b>27</b>. يُحفظ تقدمك تلقائياً في هذا المتصفح.</li>`;
-  app.innerHTML=`${hud()}<h1 class="center">📜 ${T("Rules","القواعد")}</h1><div class="card"><ul class="rules">${T(en,ar)}</ul></div>
-  <div class="center"><button class="btn" onclick="home()">${T("Got it!","فهمت!")}</button></div>`;
+<li>⌨️ على لوحة المفاتيح: اضغط <b>1–4</b> للإجابة، و<b>H</b> للتلميح، و<b>Enter</b> للتالي. 🔊 اضغط على السماعة لإيقاف الصوت.</li>
+<li>🏅 اجمع كل الأوسمة الـ <b>27</b>. يُحفظ تقدمك تلقائياً في هذا المتصفح.</li>`;
+app.innerHTML=`${hud()}<h1 class="center">📜 ${T("Rules","القواعد")}</h1><div class="card"><ul class="rules">${T(en,ar)}</ul></div>
+<div class="center"><button class="btn" onclick="home()">${T("Got it!","فهمت!")}</button></div>`;
 }
 function badges(){
-  clearTimer();
-  app.innerHTML=`${hud()}<h1 class="center">🏅 ${T("Badges","الأوسمة")} ${Object.keys(S.badges).length}/${BADGES.length}</h1>
-  <div class="badges">${BADGES.map(b=>`<div class="badge ${S.badges[b.id]?"":"off"}"><span class="ic">${b.ic}</span><b>${tr(b.n)}</b><br><small>${tr(b.d)}</small></div>`).join("")}</div>
-  <div class="center"><button class="btn" onclick="home()">${back()}</button></div>`;
+clearTimer();
+app.innerHTML=`${hud()}<h1 class="center">🏅 ${T("Badges","الأوسمة")} ${Object.keys(S.badges).length}/${BADGES.length}</h1>
+<div class="badges">${BADGES.map(b=>`<div class="badge ${S.badges[b.id]?"":"off"}"><span class="ic">${b.ic}</span><b>${tr(b.n)}</b><br><small>${tr(b.d)}</small></div>`).join("")}</div>
+<div class="center"><button class="btn" onclick="home()">${back()}</button></div>`;
 }
 function shop(){
-  clearTimer();
-  const items=[
-    {ic:"❤️",n:T("Heart +1","قلب +1"),c:4,d:T("Restore one heart","استعد قلباً واحداً"),f:()=>{if(S.hearts>=5)return T("Hearts already full","قلوبك ممتلئة");S.hearts++}},
-    {ic:"💖",n:T("Full Hearts","كل القلوب"),c:10,d:T("Restore all 5 hearts","استعد القلوب الخمسة"),f:()=>{if(S.hearts>=5)return T("Hearts already full","قلوبك ممتلئة");S.hearts=5}},
-    {ic:"💡",n:T("Free Hint","تلميح مجاني"),c:5,d:T("Your next hint costs 0 points","تلميحك القادم بلا نقاط"),f:()=>{S.freeHints++}},
-    {ic:"🧊",n:T("Time Freeze","تجميد الوقت"),c:4,d:T("Stop the clock on one question","أوقف الساعة في سؤال واحد"),f:()=>{S.freezes++}},
-    ...SKINS.map(k=>({ic:k.id,n:T(`${k.n.en} Avatar`,`شخصية ${k.n.ar}`),c:k.c,skin:1,d:S.skin===k.id?T("Wearing now","ترتديها الآن"):S.skins.includes(k.id)?T("Owned, tap to wear","تملكها، اضغط لترتديها"):T("Show off your style","أظهر أناقتك"),f:()=>{if(S.skins.includes(k.id)){S.skin=k.id;return null}S.skins.push(k.id);S.skin=k.id}}))
-  ];
-  window._items=items;
-  app.innerHTML=`${hud()}<h1 class="center">🛒 ${T("Reward Shop","متجر المكافآت")}</h1>
-  <p class="center">${T("You have","لديك")} 💎 ${S.gems} · 💡 ${T("free hints","تلميحات مجانية")}: ${S.freeHints} · 🧊 ${T("freezes","تجميد")}: ${S.freezes}</p>
-  <div class="shop">${items.map((it,i)=>{const own=!!it.skin&&S.skins.includes(it.ic);return`<div class="card item"><div class="ic">${it.ic}</div><h3>${it.n}</h3><p>${it.d}</p>
-  <button class="btn green" onclick="buy(${i})" ${own&&S.skin===it.ic?"disabled":""}>${own?T("Wear","ارتدِ"):`💎 ${it.c}`}</button></div>`}).join("")}</div>
-  <div class="center"><button class="btn" onclick="home()">${back()}</button></div>`;
+clearTimer();
+const items=[
+{ic:"❤️",n:T("Heart +1","قلب +1"),c:4,d:T("Restore one heart","استعد قلباً واحداً"),f:()=>{if(S.hearts>=5)return T("Hearts already full","قلوبك ممتلئة");S.hearts++}},
+{ic:"💖",n:T("Full Hearts","كل القلوب"),c:10,d:T("Restore all 5 hearts","استعد القلوب الخمسة"),f:()=>{if(S.hearts>=5)return T("Hearts already full","قلوبك ممتلئة");S.hearts=5}},
+{ic:"💡",n:T("Free Hint","تلميح مجاني"),c:5,d:T("Your next hint costs 0 points","تلميحك القادم بلا نقاط"),f:()=>{S.freeHints++}},
+{ic:"🧊",n:T("Time Freeze","تجميد الوقت"),c:4,d:T("Stop the clock on one question","أوقف الساعة في سؤال واحد"),f:()=>{S.freezes++}},
+...SKINS.map(k=>({ic:k.id,n:T(`${k.n.en} Avatar`,`شخصية ${k.n.ar}`),c:k.c,skin:1,d:S.skin===k.id?T("Wearing now","ترتديها الآن"):S.skins.includes(k.id)?T("Owned, tap to wear","تملكها، اضغط لترتديها"):T("Show off your style","أظهر أناقتك"),f:()=>{if(S.skins.includes(k.id)){S.skin=k.id;return null}S.skins.push(k.id);S.skin=k.id}}))
+];
+window._items=items;
+app.innerHTML=`${hud()}<h1 class="center">🛒 ${T("Reward Shop","متجر المكافآت")}</h1>
+<p class="center">${T("You have","لديك")} 💎 ${S.gems} · 💡 ${T("free hints","تلميحات مجانية")}: ${S.freeHints} · 🧊 ${T("freezes","تجميد")}: ${S.freezes}</p>
+<div class="shop">${items.map((it,i)=>{const own=!!it.skin&&S.skins.includes(it.ic);return`<div class="card item"><div class="ic">${it.ic}</div><h3>${it.n}</h3><p>${it.d}</p>
+<button class="btn green" onclick="buy(${i})" ${own&&S.skin===it.ic?"disabled":""}>${own?T("Wear","ارتدِ"):`💎 ${it.c}`}</button></div>`}).join("")}</div>
+<div class="center"><button class="btn" onclick="home()">${back()}</button></div>`;
 }
 function buy(i){
-  const it=window._items[i],own=!!it.skin&&S.skins.includes(it.ic);
-  if(!own&&S.gems<it.c){toast(T("Not enough gems 💎","جواهرك لا تكفي 💎"));return}
-  const err=it.f();if(err){toast(err);return}
-  if(!own){S.gems-=it.c;award("shop")}
-  save();shop();
+const it=window._items[i],own=!!it.skin&&S.skins.includes(it.ic);
+if(!own&&S.gems<it.c){toast(T("Not enough gems 💎","جواهرك لا تكفي 💎"));return}
+const err=it.f();if(err){toast(err);return}
+if(!own){S.gems-=it.c;award("shop")}
+save();shop();
 }
 function worldMap(w){
-  clearTimer();G=null;
-  const W=WORLDS[w];
-  app.innerHTML=`${hud()}<h1 class="center">${W.icon} ${tr(W.name)}</h1><p class="center">${tr(W.grade)} · ${T(`Beat <b>${tr(W.boss)}</b> to unlock the next world`,`اهزم <b>${tr(W.boss)}</b> لتفتح العالم التالي`)}</p>
-  <div class="steps">${W.steps.map((s,i)=>stepCard(w,i,tr(s.n),T("4 questions","4 أسئلة"))).join("")}${stepCard(w,7,`${W.bossIcon} ${tr(W.boss)}`,T("BOSS · 10 questions","الزعيم · 10 أسئلة"))}</div>
-  <div class="center" style="margin-top:14px"><button class="btn" onclick="home()">${T("⬅ Worlds","العوالم ➡")}</button></div>`;
+clearTimer();G=null;
+const W=WORLDS[w];
+app.innerHTML=`${hud()}<h1 class="center">${W.icon} ${tr(W.name)}</h1><p class="center">${tr(W.grade)} · ${T(`Beat <b>${tr(W.boss)}</b> to unlock the next world`,`اهزم <b>${tr(W.boss)}</b> لتفتح العالم التالي`)}</p>
+<div class="steps">${W.steps.map((s,i)=>stepCard(w,i,tr(s.n),T("4 questions","4 أسئلة"))).join("")}${stepCard(w,7,`${W.bossIcon} ${tr(W.boss)}`,T("BOSS · 10 questions","الزعيم · 10 أسئلة"))}</div>
+<div class="center" style="margin-top:14px"><button class="btn" onclick="home()">${T("⬅ Worlds","العوالم ➡")}</button></div>`;
 }
 function stepCard(w,i,name,sub){
-  const ok=stepUnlocked(w,i),d=S.done[`${w}_${i}`],st=S.stars[`${w}_${i}`]||(d?1:0);
-  return`<div class="step ${i==7?"boss":""} ${d?"done":""} ${ok?"":"locked"}" onclick="${ok?`startStep(${w},${i})`:""}">${ok?(d?"✅":i==7?"⚔️":"▶️"):"🔒"} ${i==7?"":`${T("Step","الخطوة")} ${i+1}<br>`}<b>${name}</b><small>${sub}</small>${d?`<span class="st">${starStr(st)}</span>`:""}</div>`;
+const ok=stepUnlocked(w,i),d=S.done[`${w}_${i}`],st=S.stars[`${w}_${i}`]||(d?1:0);
+return`<div class="step ${i==7?"boss":""} ${d?"done":""} ${ok?"":"locked"}" onclick="${ok?`startStep(${w},${i})`:""}">${ok?(d?"✅":i==7?"⚔️":"▶️"):"🔒"} ${i==7?"":`${T("Step","الخطوة")} ${i+1}<br>`}<b>${name}</b><small>${sub}</small>${d?`<span class="st">${starStr(st)}</span>`:""}</div>`;
 }
 
 /* ============ GAME ============ */
 let G=null,timerId=null;
 function clearTimer(){if(timerId){clearInterval(timerId);timerId=null}}
 function startTimer(){
-  clearTimer();
-  timerId=setInterval(()=>{
-    if(!G||G.locked||G.frozen||document.hidden)return;
-    G.time--;tick();
-    if(G.time<=0)answer(-1);else if(G.time<=5)sfx.low();
-  },1000);
+clearTimer();
+timerId=setInterval(()=>{
+if(!G||G.locked||G.frozen||document.hidden)return;
+G.time--;tick();
+if(G.time<=0)answer(-1);else if(G.time<=5)sfx.low();
+},1000);
 }
 function modePick(w,s){
-  clearTimer();G=null;
-  const go=w===undefined?"home()":`worldMap(${w})`;
-  app.innerHTML=`${hud()}<h1 class="center">🎮 ${T("Choose your mode","اختر وضع اللعب")}</h1>
-  <div class="langs">
-    <button class="lang m1" onclick="setMode('normal',${w===undefined?"":w+","+s})">${T("Normal mode","الوضع العادي")}<small>${T("Just the questions, no surprises","الأسئلة فقط، بدون مفاجآت")}</small></button>
-    <button class="lang m2" onclick="setMode('conf',${w===undefined?"":w+","+s})">🎁 ${T("Confidence mode","وضع الثقة")}<small>${T("Pick a mystery box after each right answer: win or lose points!","اختر صندوقاً غامضاً بعد كل إجابة صحيحة: اربح نقاطاً أو اخسرها!")}</small></button>
-  </div>
-  <div class="center"><button class="btn" onclick="${go}">${back()}</button></div>`;
+clearTimer();G=null;
+const go=w===undefined?"home()":`worldMap(${w})`;
+app.innerHTML=`${hud()}<h1 class="center">🎮 ${T("Choose your mode","اختر وضع اللعب")}</h1>
+<div class="langs">
+<button class="lang m1" onclick="setMode('normal',${w===undefined?"":w+","+s})">${T("Normal mode","الوضع العادي")}<small>${T("Just the questions, no surprises","الأسئلة فقط، بدون مفاجآت")}</small></button>
+<button class="lang m2" onclick="setMode('conf',${w===undefined?"":w+","+s})">🎁 ${T("Confidence mode","وضع الثقة")}<small>${T("Pick a mystery box after each right answer: win or lose points!","اختر صندوقاً غامضاً بعد كل إجابة صحيحة: اربح نقاطاً أو اخسرها!")}</small></button>
+</div>
+<div class="center"><button class="btn" onclick="${go}">${back()}</button></div>`;
 }
 function setMode(m,w,s){
-  S.mode=m;save();
-  if(w===undefined)home();else startStep(w,s);
+S.mode=m;save();
+if(w===undefined)home();else startStep(w,s);
 }
 function startStep(w,s){
-  if(!S.mode){modePick(w,s);return}
-  if(S.hearts<=0)S.hearts=5;
-  G={w,s,qs:questionsFor(w,s),i:0,correct:0,boss:s===7,hints:0,locked:false,frozen:false,removed:[]};
-  save();showQ();
+if(!S.mode){modePick(w,s);return}
+if(S.hearts<=0)S.hearts=5;
+G={w,s,qs:questionsFor(w,s),i:0,correct:0,boss:s===7,hints:0,locked:false,frozen:false,removed:[]};
+save();showQ();
 }
 function tipOf(){return tr(G.boss?BOSS_TIP:WORLDS[G.w].steps[G.s].tip)}
 function showQ(){
-  clearTimer();
-  const q=G.qs[G.i],W=WORLDS[G.w];
-  G.hints=0;G.locked=false;G.frozen=false;G.removed=[];G.time=30;
-  app.innerHTML=`${hud()}
-  <div class="card"><div class="center"><b>${tr(W.name)} · ${G.boss?`${W.bossIcon} ${T("BOSS","الزعيم")} ${tr(W.boss)}`:`${T("Step","الخطوة")} ${G.s+1}: ${tr(W.steps[G.s].n)}`}</b> · ${T("Question","السؤال")} ${G.i+1}/${G.qs.length}</div>
-  <div class="timer"><i id="tbar"></i></div><div class="center">⏱️ <b id="tnum">30</b>${T("s","ث")} · 🔥 ${T("streak","التتابع")} ${S.streak%3}/3</div>
-  <div class="qbox">${q.q}</div>${q.vis?`<div class="vis" aria-hidden="true">${q.vis}</div>`:""}<div class="hintbox" id="hint" style="display:none"></div>
-  <div class="opts" id="opts">${q.opts.map((o,k)=>`<button class="opt" id="o${k}" data-k="${k+1}" onclick="answer(${k})">${o}</button>`).join("")}</div>
-  <div class="msg" id="msg" aria-live="polite"></div>
-  <div class="center" id="tools">
-    <button class="btn alt" id="hbtn" onclick="hint()">💡 ${T("Hint","تلميح")} (${S.freeHints?T("free","مجاني"):"−25"})</button>
-    <button class="btn alt" id="fbtn" onclick="freeze()" ${S.freezes?"":"disabled"}>🧊 ${T("Freeze","تجميد")} (${S.freezes})</button>
-    <button class="btn red" onclick="quit()">${T("Quit","خروج")}</button></div>
-  <div class="center" id="nextwrap"></div></div>`;
-  tick();startTimer();
+clearTimer();
+const q=G.qs[G.i],W=WORLDS[G.w];
+G.hints=0;G.locked=false;G.frozen=false;G.removed=[];G.time=30;
+app.innerHTML=`${hud()}
+<div class="card"><div class="center"><b>${tr(W.name)} · ${G.boss?`${W.bossIcon} ${T("BOSS","الزعيم")} ${tr(W.boss)}`:`${T("Step","الخطوة")} ${G.s+1}: ${tr(W.steps[G.s].n)}`}</b> · ${T("Question","السؤال")} ${G.i+1}/${G.qs.length}</div>
+<div class="timer"><i id="tbar"></i></div><div class="center">⏱️ <b id="tnum">30</b>${T("s","ث")} · 🔥 ${T("streak","التتابع")} ${S.streak%3}/3</div>
+<div class="qbox">${q.q}</div>${q.vis?`<div class="vis" aria-hidden="true">${q.vis}</div>`:""}<div class="hintbox" id="hint" style="display:none"></div>
+<div class="opts" id="opts">${q.opts.map((o,k)=>`<button class="opt" id="o${k}" data-k="${k+1}" onclick="answer(${k})">${o}</button>`).join("")}</div>
+<div class="msg" id="msg" aria-live="polite"></div>
+<div class="center" id="tools">
+<button class="btn alt" id="hbtn" onclick="hint()">💡 ${T("Hint","تلميح")} (${S.freeHints?T("free","مجاني"):"−25"})</button>
+<button class="btn alt" id="fbtn" onclick="freeze()" ${S.freezes?"":"disabled"}>🧊 ${T("Freeze","تجميد")} (${S.freezes})</button>
+<button class="btn red" onclick="quit()">${T("Quit","خروج")}</button></div>
+<div class="center" id="nextwrap"></div></div>`;
+tick();startTimer();
 }
 function tick(){
-  const b=$("tbar");if(!b)return;
-  b.style.width=Math.max(0,G.time/30*100)+"%";
-  b.style.background=G.time<=10?"var(--red)":G.time<=20?"var(--gold)":"var(--green)";
-  $("tnum").textContent=Math.max(0,G.time);
+const b=$("tbar");if(!b)return;
+b.style.width=Math.max(0,G.time/30*100)+"%";
+b.style.background=G.time<=10?"var(--red)":G.time<=20?"var(--gold)":"var(--green)";
+$("tnum").textContent=Math.max(0,G.time);
 }
 function freeze(){
-  if(G.locked||G.frozen||!S.freezes)return;
-  S.freezes--;G.frozen=true;save();$("fbtn").disabled=true;$("fbtn").textContent=T("🧊 Frozen!","🧊 متجمّد!");
+if(G.locked||G.frozen||!S.freezes)return;
+S.freezes--;G.frozen=true;save();$("fbtn").disabled=true;$("fbtn").textContent=T("🧊 Frozen!","🧊 متجمّد!");
 }
 function hint(){
-  if(!G||G.locked||G.hints>=2||!$("hint"))return;
-  const q=G.qs[G.i];
-  if(S.freeHints>0)S.freeHints--;else S.points=Math.max(0,S.points-25);
-  G.hints++;
-  const box=$("hint");box.style.display="block";
-  if(G.hints===1){box.innerHTML="💡 "+tipOf()}
-  else{
-    const wrong=q.opts.map((o,k)=>k).filter(k=>q.opts[k]!==q.ans);
-    wrong.sort(()=>Math.random()-.5);G.removed=wrong.slice(0,2);
-    G.removed.forEach(k=>{const e=$("o"+k);e.disabled=true;e.classList.add("gone")});
-    box.textContent=T("💡💡 Two wrong answers removed!","💡💡 تم حذف إجابتين خاطئتين!");
-  }
-  save();updateHud();
-  $("hbtn").disabled=G.hints>=2;$("hbtn").textContent=`💡 ${T("Hint","تلميح")} (${S.freeHints?T("free","مجاني"):"−25"}) ${G.hints}/2`;
+if(!G||G.locked||G.hints>=2||!$("hint"))return;
+const q=G.qs[G.i];
+if(S.freeHints>0)S.freeHints--;else S.points=Math.max(0,S.points-25);
+G.hints++;
+const box=$("hint");box.style.display="block";
+if(G.hints===1){box.innerHTML="💡 "+tipOf()}
+else{
+const wrong=q.opts.map((o,k)=>k).filter(k=>q.opts[k]!==q.ans);
+wrong.sort(()=>Math.random()-.5);G.removed=wrong.slice(0,2);
+G.removed.forEach(k=>{const e=$("o"+k);e.disabled=true;e.classList.add("gone")});
+box.textContent=T("💡💡 Two wrong answers removed!","💡💡 تم حذف إجابتين خاطئتين!");
+}
+save();updateHud();
+$("hbtn").disabled=G.hints>=2;$("hbtn").textContent=`💡 ${T("Hint","تلميح")} (${S.freeHints?T("free","مجاني"):"−25"}) ${G.hints}/2`;
 }
 function updateHud(){const h=document.querySelector(".hud");if(h)h.outerHTML=hud()}
 function answer(k){
-  if(!G||G.locked)return;G.locked=true;clearTimer();
-  const q=G.qs[G.i],ok=k>=0&&q.opts[k]===q.ans;
-  const right=q.opts.indexOf(q.ans);
-  document.querySelectorAll(".opt").forEach(b=>b.disabled=true);
-  $("o"+right).classList.add("right");
-  let m;
-  if(ok){
-    S.points+=100;S.gems+=1;G.correct++;S.streak++;m=T("✅ Correct! +100 points, +1 💎","✅ إجابة صحيحة! +100 نقطة، +1 💎");
-    if(S.streak%3===0){S.points+=50;m+=T(` · 🔥 3 in a row! +50 bonus`,` · 🔥 3 متتالية! +50 مكافأة`)}
-    if(S.streak>=9)award("streak");
-    sfx.ok();
-  }else{
-    S.points+=10;S.hearts--;S.streak=0;
-    if(k>=0)$("o"+k).classList.add("wrong");
-    m=(k<0?T("⏰ Time's up! ","⏰ انتهى الوقت! "):T("❌ Not quite. ","❌ ليست صحيحة. "))+T(`The answer is ${q.ans}. +10 points, −1 ❤️`,`الإجابة هي ${q.ans}. +10 نقاط، −1 ❤️`);
-    // show the trick so every mistake teaches something
-    const box=$("hint");box.style.display="block";
-    box.innerHTML=T("📘 Remember: ","📘 تذكّر: ")+tipOf();
-    sfx.bad();
-  }
-  $("msg").textContent=m;save();updateHud();
-  const last=G.i===G.qs.length-1,dead=S.hearts<=0;
-  $("tools").style.display="none";
-  const act=G.mp?(dead||last?"mpFinish()":"nextQ()"):(dead?"fail()":last?"finish()":"nextQ()");
-  const nb=`<button class="btn green go" onclick="${act}">${dead?T("Continue","متابعة"):last?T("Finish ➜","إنهاء ⬅"):T("Next ➜","التالي ⬅")}</button>`;
-  if(ok&&S.mode==="conf"&&!G.mp){G.nxt=nb;showBoxes()}else $("nextwrap").innerHTML=nb;
+if(!G||G.locked)return;G.locked=true;clearTimer();
+const q=G.qs[G.i],ok=k>=0&&q.opts[k]===q.ans;
+const right=q.opts.indexOf(q.ans);
+document.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+$("o"+right).classList.add("right");
+let m;
+if(ok){
+S.points+=100;S.gems+=1;G.correct++;S.streak++;m=T("✅ Correct! +100 points, +1 💎","✅ إجابة صحيحة! +100 نقطة، +1 💎");
+if(S.streak%3===0){S.points+=50;m+=T(` · 🔥 3 in a row! +50 bonus`,` · 🔥 3 متتالية! +50 مكافأة`)}
+if(S.streak>=9)award("streak");
+sfx.ok();
+}else{
+S.points+=10;S.hearts--;S.streak=0;
+if(k>=0)$("o"+k).classList.add("wrong");
+m=(k<0?T("⏰ Time's up! ","⏰ انتهى الوقت! "):T("❌ Not quite. ","❌ ليست صحيحة. "))+T(`The answer is ${q.ans}. +10 points, −1 ❤️`,`الإجابة هي ${q.ans}. +10 نقاط، −1 ❤️`);
+// show the trick so every mistake teaches something
+const box=$("hint");box.style.display="block";
+box.innerHTML=T("📘 Remember: ","📘 تذكّر: ")+tipOf();
+sfx.bad();
+}
+$("msg").textContent=m;save();updateHud();
+const last=G.i===G.qs.length-1,dead=S.hearts<=0;
+$("tools").style.display="none";
+const act=G.mp?(dead||last?"mpFinish()":"nextQ()"):(dead?"fail()":last?"finish()":"nextQ()");
+const nb=`<button class="btn green go" onclick="${act}">${dead?T("Continue","متابعة"):last?T("Finish ➜","إنهاء ⬅"):T("Next ➜","التالي ⬅")}</button>`;
+if(ok&&S.mode==="conf"&&!G.mp){G.nxt=nb;showBoxes()}else $("nextwrap").innerHTML=nb;
 }
 /* 3 mystery boxes after every correct answer: each one is plus, minus or nothing */
 function boxVal(){const r=Math.random();return r<.6?(Math.random()<.5?50:100):r<.8?0:(Math.random()<.5?-25:-50)}
 const boxTxt=v=>v>0?`➕ ${v}`:v<0?`➖ ${-v}`:`🫥 ${T("Nothing","لا شيء")}`;
 function showBoxes(){
-  G.box=[boxVal(),boxVal(),boxVal()];G.picked=false;
-  $("nextwrap").innerHTML=`<p><b>🎁 ${T("Pick a mystery box!","اختر صندوقاً غامضاً!")}</b></p><div class="boxes">${[0,1,2].map(i=>`<button class="bx" id="bx${i}" onclick="pickBox(${i})" aria-label="${T("Box","صندوق")} ${i+1}">🎁</button>`).join("")}</div>`;
+G.box=[boxVal(),boxVal(),boxVal()];G.picked=false;
+$("nextwrap").innerHTML=`<p><b>🎁 ${T("Pick a mystery box!","اختر صندوقاً غامضاً!")}</b></p><div class="boxes">${[0,1,2].map(i=>`<button class="bx" id="bx${i}" onclick="pickBox(${i})" aria-label="${T("Box","صندوق")} ${i+1}">🎁</button>`).join("")}</div>`;
 }
 function pickBox(i){
-  if(!G||G.picked)return;G.picked=true;
-  const v=G.box[i];S.points=Math.max(0,S.points+v);save();updateHud();
-  G.box.forEach((x,k)=>{const b=$("bx"+k);b.disabled=true;b.textContent=boxTxt(x);b.classList.add(x>0?"plus":x<0?"minus":"zero");if(k===i)b.classList.add("pick")});
-  if(v>0)sfx.ok();else if(v<0)sfx.bad();
-  $("msg").textContent=v>0?T(`🎁 Lucky! +${v} points`,`🎁 محظوظ! +${v} نقطة`):v<0?T(`🎁 Oh no! −${-v} points`,`🎁 يا للأسف! −${-v} نقطة`):T("🎁 Nothing inside this time","🎁 الصندوق فارغ هذه المرة");
-  $("nextwrap").insertAdjacentHTML("beforeend",G.nxt);
+if(!G||G.picked)return;G.picked=true;
+const v=G.box[i];S.points=Math.max(0,S.points+v);save();updateHud();
+G.box.forEach((x,k)=>{const b=$("bx"+k);b.disabled=true;b.textContent=boxTxt(x);b.classList.add(x>0?"plus":x<0?"minus":"zero");if(k===i)b.classList.add("pick")});
+if(v>0)sfx.ok();else if(v<0)sfx.bad();
+$("msg").textContent=v>0?T(`🎁 Lucky! +${v} points`,`🎁 محظوظ! +${v} نقطة`):v<0?T(`🎁 Oh no! −${-v} points`,`🎁 يا للأسف! −${-v} نقطة`):T("🎁 Nothing inside this time","🎁 الصندوق فارغ هذه المرة");
+$("nextwrap").insertAdjacentHTML("beforeend",G.nxt);
 }
 function nextQ(){G.i++;showQ()}
 function quit(){
-  clearTimer();
-  const d=document.createElement("div");d.id="qd";d.className="toast";d.style.top="120px";
-  d.innerHTML=T("Quit this step? Points and gems stay.","الخروج من هذه الخطوة؟ تبقى نقاطك وجواهرك.")+`<br><button class="btn red" onclick="document.getElementById('qd').remove();${G.mp?'mpLeave()':'worldMap(G.w)'}">${T("Quit","خروج")}</button><button class="btn green" onclick="resume()">${T("Keep playing","أكمل اللعب")}</button>`;
-  document.body.appendChild(d);
+clearTimer();
+const d=document.createElement("div");d.id="qd";d.className="toast";d.style.top="120px";
+d.innerHTML=T("Quit this step? Points and gems stay.","الخروج من هذه الخطوة؟ تبقى نقاطك وجواهرك.")+`<br><button class="btn red" onclick="document.getElementById('qd').remove();${G.mp?'mpLeave()':'worldMap(G.w)'}">${T("Quit","خروج")}</button><button class="btn green" onclick="resume()">${T("Keep playing","أكمل اللعب")}</button>`;
+document.body.appendChild(d);
 }
 function resume(){const d=$("qd");if(d)d.remove();if(G&&!G.locked)startTimer()}
 function resetAll(){
-  const d=document.createElement("div");d.id="qd";d.className="toast";d.style.top="120px";
-  d.innerHTML=T("Erase ALL progress?","مسح كل التقدم؟")+`<br><button class="btn red" onclick="eraseAll()">${T("Erase","مسح")}</button><button class="btn green" onclick="document.getElementById('qd').remove()">${T("Cancel","إلغاء")}</button>`;
-  document.body.appendChild(d);
+const d=document.createElement("div");d.id="qd";d.className="toast";d.style.top="120px";
+d.innerHTML=T("Erase ALL progress?","مسح كل التقدم؟")+`<br><button class="btn red" onclick="eraseAll()">${T("Erase","مسح")}</button><button class="btn green" onclick="document.getElementById('qd').remove()">${T("Cancel","إلغاء")}</button>`;
+document.body.appendChild(d);
 }
 function eraseAll(){
-  const l=S.lang,md=S.mode;S=fresh();S.lang=l;S.mode=md;S.seenRules=true;save();
-  const d=$("qd");if(d)d.remove();home();
+const l=S.lang,md=S.mode;S=fresh();S.lang=l;S.mode=md;S.seenRules=true;save();
+const d=$("qd");if(d)d.remove();home();
 }
 function fail(){
-  clearTimer();S.hearts=5;S.streak=0;save();
-  app.innerHTML=`${hud()}<div class="card center"><h1>${T("💔 Out of hearts!","💔 نفدت قلوبك!")}</h1><p>${T(`You answered ${G.correct} correctly. Your hearts are restored. Practise and try again!`,`أجبت ${G.correct} إجابات صحيحة. تمت استعادة قلوبك. تدرّب وحاول مجدداً!`)}</p>
-  <button class="btn green" onclick="startStep(${G.w},${G.s})">${T("Try again","حاول مجدداً")}</button><button class="btn" onclick="worldMap(${G.w})">${T("World map","خريطة العالم")}</button></div>`;
+clearTimer();S.hearts=5;S.streak=0;save();
+app.innerHTML=`${hud()}<div class="card center"><h1>${T("💔 Out of hearts!","💔 نفدت قلوبك!")}</h1><p>${T(`You answered ${G.correct} correctly. Your hearts are restored. Practise and try again!`,`أجبت ${G.correct} إجابات صحيحة. تمت استعادة قلوبك. تدرّب وحاول مجدداً!`)}</p>
+<button class="btn green" onclick="startStep(${G.w},${G.s})">${T("Try again","حاول مجدداً")}</button><button class="btn" onclick="worldMap(${G.w})">${T("World map","خريطة العالم")}</button></div>`;
 }
 function finish(){
-  clearTimer();
-  if(G.mp){mpFinish();return}
-  const {w,s,boss,correct,qs}=G,W=WORLDS[w],first=!S.done[`${w}_${s}`];
-  S.done[`${w}_${s}`]=1;
-  const gain=first?(boss?15:5):0;S.gems+=gain;
-  const ratio=correct/qs.length,stars=ratio>=1?3:ratio>=.75?2:1;
-  S.stars[`${w}_${s}`]=Math.max(S.stars[`${w}_${s}`]||0,stars);
-  if(boss){S.points+=500;award(`b${w}`);if(correct===qs.length)award("newton")}
-  else award(`s${w}_${s}`);
-  save();
-  if(boss){sfx.win();confetti()}else sfx.clear();
-  const nx=ORDER[ORDER.indexOf(w)+1],next=boss&&nx!==undefined,gemTxt=gain?` · +${gain} 💎`:"";
-  app.innerHTML=`${hud()}<div class="card center">
-    ${boss?`<div class="victory">🏆 ${T("VICTORY MATH!","نصر الرياضيات!")}</div><h2>${T(`You defeated ${tr(W.boss)}!`,`لقد هزمت ${tr(W.boss)}!`)}</h2><p><b>${T("+500 bonus points","+500 نقطة مكافأة")}</b>${gemTxt}</p>
-      ${correct===10?`<h2 style="color:var(--gold)">${T("🍎 YOU ARE ISAAC NEWTON! 🍎","🍎 أنت إسحاق نيوتن! 🍎")}</h2><p>${T("Perfect 10/10!","درجة كاملة 10/10!")}</p>`:""}
-      ${next?`<p>🔓 ${T(`<b>${tr(WORLDS[nx].name)}</b> is now unlocked!`,`تم فتح <b>${tr(WORLDS[nx].name)}</b>!`)}</p>`:boss&&nx===undefined?`<p>${T("🎉 You have finished every world in MATH WORLD!","🎉 لقد أنهيت كل العوالم في عالم الرياضيات!")}</p>`:""}`
-    :`<h1>${T("🎉 Step cleared!","🎉 أحسنت! اجتزت الخطوة!")}</h1><p>${tr(W.steps[s].n)}</p>${gain?`<p>+${gain} 💎</p>`:""}`}
-    <div class="bigstars" aria-label="${stars}/3">${starStr(stars)}</div>
-    <p>${T("Score this round","درجتك في هذه الجولة")}: ${correct}/${qs.length} ${T("correct","صحيحة")} · ${T("Total","المجموع")} ⭐ ${S.points}</p>
-    ${!boss?`<button class="btn green" onclick="startStep(${w},${s+1})">${s===6?T("Boss fight ⚔️","معركة الزعيم ⚔️"):T("Next step ➜","الخطوة التالية ⬅")}</button>`:""}
-    <button class="btn alt" onclick="startStep(${w},${s})">${T("Play again","العب مجدداً")}</button>
-    <button class="btn" onclick="worldMap(${w})">${T("World map","خريطة العالم")}</button><button class="btn alt" onclick="home()">${T("Home","الرئيسية")}</button></div>`;
+clearTimer();
+if(G.mp){mpFinish();return}
+const {w,s,boss,correct,qs}=G,W=WORLDS[w],first=!S.done[`${w}_${s}`];
+S.done[`${w}_${s}`]=1;
+const gain=first?(boss?15:5):0;S.gems+=gain;
+const ratio=correct/qs.length,stars=ratio>=1?3:ratio>=.75?2:1;
+S.stars[`${w}_${s}`]=Math.max(S.stars[`${w}_${s}`]||0,stars);
+if(boss){S.points+=500;award(`b${w}`);if(correct===qs.length)award("newton")}
+else award(`s${w}_${s}`);
+save();
+if(boss){sfx.win();confetti()}else sfx.clear();
+const nx=ORDER[ORDER.indexOf(w)+1],next=boss&&nx!==undefined,gemTxt=gain?` · +${gain} 💎`:"";
+app.innerHTML=`${hud()}<div class="card center">
+${boss?`<div class="victory">🏆 ${T("VICTORY MATH!","نصر الرياضيات!")}</div><h2>${T(`You defeated ${tr(W.boss)}!`,`لقد هزمت ${tr(W.boss)}!`)}</h2><p><b>${T("+500 bonus points","+500 نقطة مكافأة")}</b>${gemTxt}</p>
+${correct===10?`<h2 style="color:var(--gold)">${T("🍎 YOU ARE ISAAC NEWTON! 🍎","🍎 أنت إسحاق نيوتن! 🍎")}</h2><p>${T("Perfect 10/10!","درجة كاملة 10/10!")}</p>`:""}
+${next?`<p>🔓 ${T(`<b>${tr(WORLDS[nx].name)}</b> is now unlocked!`,`تم فتح <b>${tr(WORLDS[nx].name)}</b>!`)}</p>`:boss&&nx===undefined?`<p>${T("🎉 You have finished every world in MATH WORLD!","🎉 لقد أنهيت كل العوالم في عالم الرياضيات!")}</p>`:""}`
+:`<h1>${T("🎉 Step cleared!","🎉 أحسنت! اجتزت الخطوة!")}</h1><p>${tr(W.steps[s].n)}</p>${gain?`<p>+${gain} 💎</p>`:""}`}
+<div class="bigstars" aria-label="${stars}/3">${starStr(stars)}</div>
+<p>${T("Score this round","درجتك في هذه الجولة")}: ${correct}/${qs.length} ${T("correct","صحيحة")} · ${T("Total","المجموع")} ⭐ ${S.points}</p>
+${!boss?`<button class="btn green" onclick="startStep(${w},${s+1})">${s===6?T("Boss fight ⚔️","معركة الزعيم ⚔️"):T("Next step ➜","الخطوة التالية ⬅")}</button>`:""}
+<button class="btn alt" onclick="startStep(${w},${s})">${T("Play again","العب مجدداً")}</button>
+<button class="btn" onclick="worldMap(${w})">${T("World map","خريطة العالم")}</button><button class="btn alt" onclick="home()">${T("Home","الرئيسية")}</button></div>`;
 }
 
 /* ============ MULTIPLAYER (2 to 4 players, peer to peer; the host is the hub and the 4-character code is the party) ============ */
@@ -633,364 +633,364 @@ const CODECH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const BONUS=[200,150,100,50],MEDAL=["🥇","🥈","🥉","4️⃣"];
 const newCode=()=>Array.from({length:4},()=>CODECH[Math.floor(Math.random()*CODECH.length)]).join("");
 function worldEntry(w){
-  clearTimer();G=null;MPW=w;const W=WORLDS[w];
-  app.innerHTML=`${hud()}<h1 class="center">${W.icon} ${tr(W.name)}</h1>
-  <div class="langs">
-    <button class="lang m1" onclick="worldMap(${w})">🧍 ${T("Solo mode","اللعب الفردي")}<small>${T("Play the steps on your own","العب الخطوات وحدك")}</small></button>
-    <button class="lang m2" onclick="mpMenu()">👥 ${T("Multiplayer","اللعب الجماعي")}<small>${T("Play together with friends (2 to 4 players)","العب مع أصدقائك (من 2 إلى 4 لاعبين)")}</small></button>
-  </div>
-  <div class="center"><button class="btn" onclick="home()">${back()}</button></div>`;
+clearTimer();G=null;MPW=w;const W=WORLDS[w];
+app.innerHTML=`${hud()}<h1 class="center">${W.icon} ${tr(W.name)}</h1>
+<div class="langs">
+<button class="lang m1" onclick="worldMap(${w})">🧍 ${T("Solo mode","اللعب الفردي")}<small>${T("Play the steps on your own","العب الخطوات وحدك")}</small></button>
+<button class="lang m2" onclick="mpMenu()">👥 ${T("Multiplayer","اللعب الجماعي")}<small>${T("Play together with friends (2 to 4 players)","العب مع أصدقائك (من 2 إلى 4 لاعبين)")}</small></button>
+</div>
+<div class="center"><button class="btn" onclick="home()">${back()}</button></div>`;
 }
 function mpMenu(){
-  app.innerHTML=`${hud()}<h1 class="center">👥 ${T("Multiplayer","اللعب الجماعي")}</h1>
-  <div class="langs">
-    <button class="lang m1" onclick="mpAvPick('create')">🎉 ${T("Create new party","أنشئ مجموعة جديدة")}</button>
-    <button class="lang m2" onclick="mpAvPick('join')">🔑 ${T("Join party","انضم إلى مجموعة")}</button>
-  </div>
-  <div class="center"><button class="btn" onclick="worldEntry(${MPW})">${back()}</button></div>`;
+app.innerHTML=`${hud()}<h1 class="center">👥 ${T("Multiplayer","اللعب الجماعي")}</h1>
+<div class="langs">
+<button class="lang m1" onclick="mpAvPick('create')">🎉 ${T("Create new party","أنشئ مجموعة جديدة")}</button>
+<button class="lang m2" onclick="mpAvPick('join')">🔑 ${T("Join party","انضم إلى مجموعة")}</button>
+</div>
+<div class="center"><button class="btn" onclick="worldEntry(${MPW})">${back()}</button></div>`;
 }
 function mpAvPick(kind){
-  app.innerHTML=`${hud()}<h1 class="center">${T("Choose your avatar","اختر شخصيتك")}</h1>
-  <div class="boxes" style="flex-wrap:wrap">${AVS.map(a=>`<button class="bx" onclick="mpAv('${kind}','${a}')">${a}</button>`).join("")}</div>
-  <div class="center"><button class="btn" onclick="mpMenu()">${back()}</button></div>`;
+app.innerHTML=`${hud()}<h1 class="center">${T("Choose your avatar","اختر شخصيتك")}</h1>
+<div class="boxes" style="flex-wrap:wrap">${AVS.map(a=>`<button class="bx" onclick="mpAv('${kind}','${a}')">${a}</button>`).join("")}</div>
+<div class="center"><button class="btn" onclick="mpMenu()">${back()}</button></div>`;
 }
 function mpQuiet(){if(MP){clearTimeout(MP.t);const cs=MP.host?MP.conns:[MP.conn],p=MP.peer;MP=null;cs.forEach(c=>{try{c&&c.close()}catch(e){}});try{p&&p.destroy()}catch(e){}}}
 function mpAv(kind,av){
-  if(MP&&MP.starting)return;
-  mpQuiet();
-  MP={host:kind==="create",w:MPW,myAv:av,id:0,players:[],code:"",live:false,inRound:false,playing:false,screen:"",conns:[],applied:false,myDone:false,myScore:0,chat:[],unread:0,chatOpen:false};
-  if(MP.host){MP.players=[{id:0,av,done:false,score:0}];mpCreateChoice()}else mpJoinChoice();
-  chatBtn();
+if(MP&&MP.starting)return;
+mpQuiet();
+MP={host:kind==="create",w:MPW,myAv:av,id:0,players:[],code:"",live:false,inRound:false,playing:false,screen:"",conns:[],applied:false,myDone:false,myScore:0,chat:[],unread:0,chatOpen:false};
+if(MP.host){MP.players=[{id:0,av,done:false,score:0}];mpCreateChoice()}else mpJoinChoice();
+chatBtn();
 }
 function mpCreateChoice(){
-  MP.screen="choice";
-  app.innerHTML=`${hud()}<h1 class="center">🎉 ${T("Create new party","أنشئ مجموعة جديدة")}</h1>
-  <div class="langs">
-    <button class="lang m1" onclick="mpCreate(false)">🔒 ${T("Private party","مجموعة خاصة")}<small>${T("Only friends with your code can join","فقط أصدقاؤك الذين لديهم الرمز يمكنهم الانضمام")}</small></button>
-    <button class="lang m2" onclick="mpCreate(true)">🌍 ${T("Public party","مجموعة عامة")}<small>${T("Anyone in the world can find and join you","يمكن لأي شخص في العالم أن يجدك وينضم إليك")}</small></button>
-  </div>
-  <div class="center"><button class="btn" onclick="mpLeave()">${back()}</button></div>`;
+MP.screen="choice";
+app.innerHTML=`${hud()}<h1 class="center">🎉 ${T("Create new party","أنشئ مجموعة جديدة")}</h1>
+<div class="langs">
+<button class="lang m1" onclick="mpCreate(false)">🔒 ${T("Private party","مجموعة خاصة")}<small>${T("Only friends with your code can join","فقط أصدقاؤك الذين لديهم الرمز يمكنهم الانضمام")}</small></button>
+<button class="lang m2" onclick="mpCreate(true)">🌍 ${T("Public party","مجموعة عامة")}<small>${T("Anyone in the world can find and join you","يمكن لأي شخص في العالم أن يجدك وينضم إليك")}</small></button>
+</div>
+<div class="center"><button class="btn" onclick="mpLeave()">${back()}</button></div>`;
 }
 function mpCreate(pub){if(!MP||MP.starting)return;MP.pub=pub;chatBtn();mpStartHost()}
 function mpJoinChoice(msg=""){
-  MP.screen="choice";MP.joining=false;MP.finding=false;
-  app.innerHTML=`${hud()}<h1 class="center">🔑 ${T("Join party","انضم إلى مجموعة")}</h1>
-  <div class="langs">
-    <button class="lang m1" onclick="mpJoinScreen()">🔢 ${T("Enter a code","اكتب رمزاً")}<small>${T("Join your friend's party","انضم إلى مجموعة صديقك")}</small></button>
-    <button class="lang m2" onclick="mpFind()">🌍 ${T("Find a game","ابحث عن لعبة")}<small>${T("Join a public party from anywhere in the world","انضم إلى مجموعة عامة من أي مكان في العالم")}</small></button>
-  </div>
-  <div class="msg" id="pmsg">${msg}</div>
-  <div class="center"><button class="btn" onclick="mpLeave()">${back()}</button></div>`;
+MP.screen="choice";MP.joining=false;MP.finding=false;
+app.innerHTML=`${hud()}<h1 class="center">🔑 ${T("Join party","انضم إلى مجموعة")}</h1>
+<div class="langs">
+<button class="lang m1" onclick="mpJoinScreen()">🔢 ${T("Enter a code","اكتب رمزاً")}<small>${T("Join your friend's party","انضم إلى مجموعة صديقك")}</small></button>
+<button class="lang m2" onclick="mpFind()">🌍 ${T("Find a game","ابحث عن لعبة")}<small>${T("Join a public party from anywhere in the world","انضم إلى مجموعة عامة من أي مكان في العالم")}</small></button>
+</div>
+<div class="msg" id="pmsg">${msg}</div>
+<div class="center"><button class="btn" onclick="mpLeave()">${back()}</button></div>`;
 }
 const mpMe=()=>MP.players.find(p=>p.id===MP.id);
 function mpMsg(txt){MP.screen="msg";app.innerHTML=`${hud()}<div class="card center"><h2>${txt}</h2><button class="btn" onclick="mpLeave()">${back()}</button></div>`}
 function mpLoad(ok){
-  if(window.Peer){ok();return}
-  mpMsg(T("Connecting…","جارٍ الاتصال…"));
-  const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js";
-  sc.onload=ok;sc.onerror=()=>mpMsg(T("Online play is not available right now. Check your internet.","اللعب عبر الإنترنت غير متاح الآن. تأكد من اتصالك بالإنترنت."));
-  document.head.appendChild(sc);
+if(window.Peer){ok();return}
+mpMsg(T("Connecting…","جارٍ الاتصال…"));
+const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js";
+sc.onload=ok;sc.onerror=()=>mpMsg(T("Online play is not available right now. Check your internet.","اللعب عبر الإنترنت غير متاح الآن. تأكد من اتصالك بالإنترنت."));
+document.head.appendChild(sc);
 }
 function mpBroadcast(m){if(MP)MP.conns.forEach(c=>{try{c.send(m)}catch(e){}})}
 function mpRoster(){mpBroadcast({t:"roster",players:MP.players});mpRefresh()}
 function mpRefresh(){
-  if(!MP)return;
+if(!MP)return;
 if(!MP.host&&MP.live&&(MP.screen==="join"||MP.screen==="msg"||MP.screen===""))mpLobby();else if(MP.screen==="lobby")mpLobby();
-  else if(MP.screen==="wait")mpWait();
-  mpCheck();
+else if(MP.screen==="wait")mpWait();
+mpCheck();
 }
 const PUBN=16;
 function mpStartHost(){
-  mpLoad(()=>{
-    if(MP.starting)return;MP.starting=true;
-    const tryId=n=>{
-      MP.code=MP.pub?"PB"+String(n+1).padStart(2,"0"):newCode();
-      const p=new Peer("mw1-"+MP.code);MP.peer=p;
-      p.on("open",()=>mpLobby());
-      p.on("connection",c=>{c.on("data",m=>mpHostMsg(c,m));c.on("close",()=>mpDrop(c))});
-      p.on("error",e=>{
-        if(e.type==="unavailable-id"&&n<(MP&&MP.pub?PUBN-1:5)){try{p.destroy()}catch(_){}tryId(n+1)}
-        else if(e.type==="unavailable-id"&&MP&&MP.pub&&!MP.live)mpMsg(T("All public rooms are full right now. Try again soon.","كل الغرف العامة ممتلئة الآن. حاول بعد قليل."))
-        else if(MP&&!MP.live)mpMsg(T("Could not create a party. Try again.","تعذّر إنشاء المجموعة. حاول مجدداً."));
-      });
-    };
-    tryId(0);
-  });
+mpLoad(()=>{
+if(MP.starting)return;MP.starting=true;
+const tryId=n=>{
+MP.code=MP.pub?"PB"+String(n+1).padStart(2,"0"):newCode();
+const p=new Peer("mw1-"+MP.code);MP.peer=p;
+p.on("open",()=>mpLobby());
+p.on("connection",c=>{c.on("data",m=>mpHostMsg(c,m));c.on("close",()=>mpDrop(c))});
+p.on("error",e=>{
+if(e.type==="unavailable-id"&&n<(MP&&MP.pub?PUBN-1:5)){try{p.destroy()}catch(_){}tryId(n+1)}
+else if(e.type==="unavailable-id"&&MP&&MP.pub&&!MP.live)mpMsg(T("All public rooms are full right now. Try again soon.","كل الغرف العامة ممتلئة الآن. حاول بعد قليل."))
+else if(MP&&!MP.live)mpMsg(T("Could not create a party. Try again.","تعذّر إنشاء المجموعة. حاول مجدداً."));
+});
+};
+tryId(0);
+});
 }
 function mpHostMsg(c,m){
-  if(!MP||!m)return;
-  if(m.t==="hello"){
-    if(MP.playing){try{c.send({t:"busy"})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},300);return}
-    if(MP.players.length>=4){try{c.send({t:"full"})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},300);return}
-    if(c.pid!==undefined)return;
-    if(m.tok&&MP.players.some(p=>p.tok===m.tok)){try{c.close()}catch(e){}return}
-    let id=1;while(MP.players.some(p=>p.id===id))id++;
-    c.pid=id;MP.conns.push(c);MP.players.push({id,av:m.av,done:false,score:0,tok:m.tok||""});MP.live=true;
-    c.send({t:"welcome",id,w:MP.w});mpRoster();
-  }else if(m.t==="chat"&&c.pid!==undefined){mpChatIn(c.pid,String(m.txt||"").slice(0,120))}
-  else if(m.t==="done"&&c.pid!==undefined){const p=MP.players.find(x=>x.id===c.pid);if(p){p.done=true;p.score=Math.max(0,+m.score||0)}mpRoster()}
+if(!MP||!m)return;
+if(m.t==="hello"){
+if(MP.playing){try{c.send({t:"busy"})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},300);return}
+if(MP.players.length>=4){try{c.send({t:"full"})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},300);return}
+if(c.pid!==undefined)return;
+if(m.tok&&MP.players.some(p=>p.tok===m.tok)){try{c.close()}catch(e){}return}
+let id=1;while(MP.players.some(p=>p.id===id))id++;
+c.pid=id;MP.conns.push(c);MP.players.push({id,av:m.av,done:false,score:0,tok:m.tok||""});MP.live=true;
+c.send({t:"welcome",id,w:MP.w});mpRoster();
+}else if(m.t==="chat"&&c.pid!==undefined){mpChatIn(c.pid,String(m.txt||"").slice(0,120))}
+else if(m.t==="done"&&c.pid!==undefined){const p=MP.players.find(x=>x.id===c.pid);if(p){p.done=true;p.score=Math.max(0,+m.score||0)}mpRoster()}
 }
 function mpDrop(c){
-  if(!MP||c.pid===undefined)return;
-  const p=MP.players.find(x=>x.id===c.pid);
-  MP.conns=MP.conns.filter(x=>x!==c);MP.players=MP.players.filter(x=>x.id!==c.pid);
-  if(p)toast(`${p.av} ${T("left the party","غادر المجموعة")}`);
-  if(MP.players.length<2){MP.inRound=false;MP.playing=false;G=null;clearTimer();mpLobby()}
-  mpRoster();
+if(!MP||c.pid===undefined)return;
+const p=MP.players.find(x=>x.id===c.pid);
+MP.conns=MP.conns.filter(x=>x!==c);MP.players=MP.players.filter(x=>x.id!==c.pid);
+if(p)toast(`${p.av} ${T("left the party","غادر المجموعة")}`);
+if(MP.players.length<2){MP.inRound=false;MP.playing=false;G=null;clearTimer();mpLobby()}
+mpRoster();
 }
 function mpJoinScreen(msg=""){
-  MP.screen="join";
-  app.innerHTML=`${hud()}<h1 class="center">🔑 ${T("Join party","انضم إلى مجموعة")}</h1>
-  <p class="center">${T("Type the code from your friend's screen:","اكتب الرمز الظاهر في شاشة صديقك:")}</p>
-  <div class="center"><input id="pcode" class="codeinp" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD"></div>
-  <div class="msg" id="pmsg">${msg}</div>
-  <div class="center"><button class="btn green" onclick="mpJoin()">${T("Join","انضم")}</button><button class="btn" onclick="mpJoinChoice()">${back()}</button></div>`;
+MP.screen="join";
+app.innerHTML=`${hud()}<h1 class="center">🔑 ${T("Join party","انضم إلى مجموعة")}</h1>
+<p class="center">${T("Type the code from your friend's screen:","اكتب الرمز الظاهر في شاشة صديقك:")}</p>
+<div class="center"><input id="pcode" class="codeinp" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD"></div>
+<div class="msg" id="pmsg">${msg}</div>
+<div class="center"><button class="btn green" onclick="mpJoin()">${T("Join","انضم")}</button><button class="btn" onclick="mpJoinChoice()">${back()}</button></div>`;
 }
 function mpLeaveFind(){if(MP){MP.joining=false;MP.finding=false}mpLeave()}
 function mpFind(){
-  if(!MP||MP.joining)return;MP.joining=true;MP.finding=true;MP.screen="join";
-  app.innerHTML=`${hud()}<div class="card center"><h2>🌍 ${T("Searching for a game…","جارٍ البحث عن لعبة…")}</h2><div class="msg" id="pmsg">${T("Looking for public parties around the world","نبحث عن مجموعات عامة حول العالم")}</div><button class="btn" onclick="mpLeaveFind()">${back()}</button></div>`;
-  if(!MP.tok)MP.tok=Math.random().toString(36).slice(2)+Date.now().toString(36);
-  const me=MP;
-  mpLoad(()=>{
-    if(MP!==me)return;
-    const p=new Peer();me.peer=p;let n=0,curId="";
-    const none=msg=>{if(MP!==me||me.live)return;clearTimeout(me.t);try{p.destroy()}catch(_){}me.peer=null;me.conn=null;mpJoinChoice(msg||T("No public games right now. Create a public party and wait for others!","لا توجد ألعاب عامة الآن. أنشئ مجموعة عامة وانتظر الآخرين!"))};
-    const miss=id=>{if(MP!==me||me.live||id!==curId)return;clearTimeout(me.t);try{me.conn&&me.conn.close()}catch(_){}me.conn=null;next()};
-    const next=()=>{
-      if(MP!==me||me.live)return;
-      if(n>=PUBN)return none();
-      n++;const id="PB"+String(n).padStart(2,"0");curId=id;me.code=id;
-      const c=p.connect("mw1-"+id,{reliable:true});me.conn=c;
-      me.t=setTimeout(()=>miss(id),5000);
-      c.on("data",mpGuestMsg);
-      c.on("open",()=>{try{c.send({t:"hello",av:me.myAv,tok:me.tok})}catch(_){}});
-      c.on("close",()=>{if(MP===me&&me.conn===c&&me.live){toast(T("The party ended","انتهت المجموعة"));mpLeave()}});
-    };
-    me.fail=()=>miss(curId);
-    p.on("open",next);
-    p.on("error",e=>{if(e.type==="peer-unavailable"){const m=String(e.message||"");if(!m||m.indexOf("mw1-"+curId)>=0)miss(curId)}else none(T("Online play is not available right now. Check your internet.","اللعب عبر الإنترنت غير متاح الآن. تأكد من اتصالك بالإنترنت."))});
-  });
+if(!MP||MP.joining)return;MP.joining=true;MP.finding=true;MP.screen="join";
+app.innerHTML=`${hud()}<div class="card center"><h2>🌍 ${T("Searching for a game…","جارٍ البحث عن لعبة…")}</h2><div class="msg" id="pmsg">${T("Looking for public parties around the world","نبحث عن مجموعات عامة حول العالم")}</div><button class="btn" onclick="mpLeaveFind()">${back()}</button></div>`;
+if(!MP.tok)MP.tok=Math.random().toString(36).slice(2)+Date.now().toString(36);
+const me=MP;
+mpLoad(()=>{
+if(MP!==me)return;
+const p=new Peer();me.peer=p;let n=0,curId="";
+const none=msg=>{if(MP!==me||me.live)return;clearTimeout(me.t);try{p.destroy()}catch(_){}me.peer=null;me.conn=null;mpJoinChoice(msg||T("No public games right now. Create a public party and wait for others!","لا توجد ألعاب عامة الآن. أنشئ مجموعة عامة وانتظر الآخرين!"))};
+const miss=id=>{if(MP!==me||me.live||id!==curId)return;clearTimeout(me.t);try{me.conn&&me.conn.close()}catch(_){}me.conn=null;next()};
+const next=()=>{
+if(MP!==me||me.live)return;
+if(n>=PUBN)return none();
+n++;const id="PB"+String(n).padStart(2,"0");curId=id;me.code=id;
+const c=p.connect("mw1-"+id,{reliable:true});me.conn=c;
+me.t=setTimeout(()=>miss(id),5000);
+c.on("data",mpGuestMsg);
+c.on("open",()=>{try{c.send({t:"hello",av:me.myAv,tok:me.tok})}catch(_){}});
+c.on("close",()=>{if(MP===me&&me.conn===c&&me.live){toast(T("The party ended","انتهت المجموعة"));mpLeave()}});
+};
+me.fail=()=>miss(curId);
+p.on("open",next);
+p.on("error",e=>{if(e.type==="peer-unavailable"){const m=String(e.message||"");if(!m||m.indexOf("mw1-"+curId)>=0)miss(curId)}else none(T("Online play is not available right now. Check your internet.","اللعب عبر الإنترنت غير متاح الآن. تأكد من اتصالك بالإنترنت."))});
+});
 }
 function mpJoin(){
-  if(MP.joining)return;
-  const code=($("pcode").value||"").trim().toUpperCase();
-  if(code.length!==4){$("pmsg").textContent=T("The code has 4 letters or numbers.","الرمز مكوّن من 4 أحرف أو أرقام.");return}
-  $("pmsg").textContent=T("Connecting…","جارٍ الاتصال…");MP.joining=true;
-  const jb=document.querySelector(".btn.green");if(jb)jb.disabled=true;
-  if(!MP.tok)MP.tok=Math.random().toString(36).slice(2)+Date.now().toString(36);
-  mpLoad(()=>{
-    MP.code=code;
-    const p=new Peer();MP.peer=p;
-    const fail=msg=>{if(!MP||MP.live)return;clearTimeout(MP.t);try{p.destroy()}catch(_){}MP.peer=null;MP.conn=null;MP.joining=false;mpJoinScreen(msg)};
-    MP.fail=fail;
-    const bad=()=>fail(T("Could not find that party. Check the code.","لم نجد هذه المجموعة. تأكد من الرمز."));
-    p.on("open",()=>{
-      const c=p.connect("mw1-"+code,{reliable:true});
-      MP.t=setTimeout(bad,12000);MP.conn=c;
-      c.on("data",mpGuestMsg);
-      c.on("open",()=>c.send({t:"hello",av:MP.myAv,tok:MP.tok}));
-      c.on("close",()=>{if(MP&&MP.conn===c&&MP.live){toast(T("The party ended","انتهت المجموعة"));mpLeave()}});
-    });
-    p.on("error",bad);
-  });
+if(MP.joining)return;
+const code=($("pcode").value||"").trim().toUpperCase();
+if(code.length!==4){$("pmsg").textContent=T("The code has 4 letters or numbers.","الرمز مكوّن من 4 أحرف أو أرقام.");return}
+$("pmsg").textContent=T("Connecting…","جارٍ الاتصال…");MP.joining=true;
+const jb=document.querySelector(".btn.green");if(jb)jb.disabled=true;
+if(!MP.tok)MP.tok=Math.random().toString(36).slice(2)+Date.now().toString(36);
+mpLoad(()=>{
+MP.code=code;
+const p=new Peer();MP.peer=p;
+const fail=msg=>{if(!MP||MP.live)return;clearTimeout(MP.t);try{p.destroy()}catch(_){}MP.peer=null;MP.conn=null;MP.joining=false;mpJoinScreen(msg)};
+MP.fail=fail;
+const bad=()=>fail(T("Could not find that party. Check the code.","لم نجد هذه المجموعة. تأكد من الرمز."));
+p.on("open",()=>{
+const c=p.connect("mw1-"+code,{reliable:true});
+MP.t=setTimeout(bad,12000);MP.conn=c;
+c.on("data",mpGuestMsg);
+c.on("open",()=>c.send({t:"hello",av:MP.myAv,tok:MP.tok}));
+c.on("close",()=>{if(MP&&MP.conn===c&&MP.live){toast(T("The party ended","انتهت المجموعة"));mpLeave()}});
+});
+p.on("error",bad);
+});
 }
 function mpGuestMsg(m){
-  if(!MP||!m)return;
-  if(m.t==="welcome"){clearTimeout(MP.t);MP.id=m.id;MP.w=m.w;MP.live=true}
-  else if(m.t==="full"){MP.fail(T("This party is full (4 players).","هذه المجموعة ممتلئة (4 لاعبين)."))}
-  else if(m.t==="busy"){MP.fail(T("This party is already playing. Try again after the round.","هذه المجموعة تلعب الآن. حاول بعد انتهاء الجولة."))}
-  else if(m.t==="roster"){
-    MP.players=m.players;
-    if(MP.myDone){const me=mpMe();if(me){me.done=true;me.score=MP.myScore}}
-    if(MP.live)mpRefresh();
-  }
-  else if(m.t==="start"){MP.players.forEach(p=>{p.done=false;p.score=0});mpStart(m.w,m.s,m.seed)}
-  else if(m.t==="chat"){chatAdd({id:m.id,av:m.av,txt:m.txt})}
+if(!MP||!m)return;
+if(m.t==="welcome"){clearTimeout(MP.t);MP.id=m.id;MP.w=m.w;MP.live=true}
+else if(m.t==="full"){MP.fail(T("This party is full (4 players).","هذه المجموعة ممتلئة (4 لاعبين)."))}
+else if(m.t==="busy"){MP.fail(T("This party is already playing. Try again after the round.","هذه المجموعة تلعب الآن. حاول بعد انتهاء الجولة."))}
+else if(m.t==="roster"){
+MP.players=m.players;
+if(MP.myDone){const me=mpMe();if(me){me.done=true;me.score=MP.myScore}}
+if(MP.live)mpRefresh();
+}
+else if(m.t==="start"){MP.players.forEach(p=>{p.done=false;p.score=0});mpStart(m.w,m.s,m.seed)}
+else if(m.t==="chat"){chatAdd({id:m.id,av:m.av,txt:m.txt})}
 }
 function mpPlayersRow(){return `<div class="center prow">${MP.players.map(p=>`<span class="pl ${p.id===MP.id?"me":""}">${p.av}</span>`).join("")}${MP.players.length<4?`<span class="pl empty">❔</span>`:""}</div>`}
 function mpLobby(){
-  clearTimer();G=null;MP.screen="lobby";MP.inRound=false;
-  const W=WORLDS[MP.w],n=MP.players.length;
-  app.innerHTML=`<div style="direction:ltr"><div class="pcode">🎟️ ${T("Party code","رمز المجموعة")}: <b>${MP.code}</b>${MP.pub||/^PB\d\d$/.test(MP.code)?" 🌍":""}</div></div>
-  ${hud()}<h1 class="center">${W.icon} ${tr(W.name)} · 👥 ${n}/4</h1>
-  ${mpPlayersRow()}
-  <p class="center">${n>1?T("Your party is ready!","مجموعتك جاهزة!"):T("Waiting for friends to join… (2 to 4 players)","بانتظار انضمام الأصدقاء… (من 2 إلى 4 لاعبين)")}</p>
-  ${n>1?(MP.host?`<h3 class="center">${T("Pick a step to play together","اختر خطوة لتلعبوا معاً")}</h3><div class="steps">${W.steps.map((s,i)=>`<div class="step" onclick="mpPick(${i})">${T("Step","الخطوة")} ${i+1}<br><b>${tr(s.n)}</b></div>`).join("")}<div class="step boss" onclick="mpPick(7)">${W.bossIcon} <b>${tr(W.boss)}</b><small>${T("BOSS · 10 questions","الزعيم · 10 أسئلة")}</small></div></div>`:`<p class="center"><b>${T("Waiting for the host to pick a step…","بانتظار أن يختار المضيف خطوة…")}</b></p>`):""}
-  <div class="center" style="margin-top:14px"><button class="btn red" onclick="mpLeave()">${T("Leave party","غادر المجموعة")}</button></div>`;
+clearTimer();G=null;MP.screen="lobby";MP.inRound=false;
+const W=WORLDS[MP.w],n=MP.players.length;
+app.innerHTML=`<div style="direction:ltr"><div class="pcode">🎟️ ${T("Party code","رمز المجموعة")}: <b>${MP.code}</b>${MP.pub||/^PB\d\d$/.test(MP.code)?" 🌍":""}</div></div>
+${hud()}<h1 class="center">${W.icon} ${tr(W.name)} · 👥 ${n}/4</h1>
+${mpPlayersRow()}
+<p class="center">${n>1?T("Your party is ready!","مجموعتك جاهزة!"):T("Waiting for friends to join… (2 to 4 players)","بانتظار انضمام الأصدقاء… (من 2 إلى 4 لاعبين)")}</p>
+${n>1?(MP.host?`<h3 class="center">${T("Pick a step to play together","اختر خطوة لتلعبوا معاً")}</h3><div class="steps">${W.steps.map((s,i)=>`<div class="step" onclick="mpPick(${i})">${T("Step","الخطوة")} ${i+1}<br><b>${tr(s.n)}</b></div>`).join("")}<div class="step boss" onclick="mpPick(7)">${W.bossIcon} <b>${tr(W.boss)}</b><small>${T("BOSS · 10 questions","الزعيم · 10 أسئلة")}</small></div></div>`:`<p class="center"><b>${T("Waiting for the host to pick a step…","بانتظار أن يختار المضيف خطوة…")}</b></p>`):""}
+<div class="center" style="margin-top:14px"><button class="btn red" onclick="mpLeave()">${T("Leave party","غادر المجموعة")}</button></div>`;
 }
 function mpPick(s){
-  if(MP.players.length<2)return;
-  const seed=(Math.random()*4294967296)>>>0;
-  MP.players.forEach(p=>{p.done=false;p.score=0});MP.playing=true;
-  mpBroadcast({t:"start",w:MP.w,s,seed});
-  mpStart(MP.w,s,seed);
+if(MP.players.length<2)return;
+const seed=(Math.random()*4294967296)>>>0;
+MP.players.forEach(p=>{p.done=false;p.score=0});MP.playing=true;
+mpBroadcast({t:"start",w:MP.w,s,seed});
+mpStart(MP.w,s,seed);
 }
 function mpStart(w,s,seed){
-  MP.inRound=true;MP.playing=true;MP.myDone=false;MP.myScore=0;MP.applied=false;MP.screen="play";
-  if(S.hearts<=0)S.hearts=5;
-  G={w,s,qs:questionsFor(w,s,seed),i:0,correct:0,boss:s===7,hints:0,locked:false,frozen:false,removed:[],mp:true,p0:S.points};
-  showQ();
+MP.inRound=true;MP.playing=true;MP.myDone=false;MP.myScore=0;MP.applied=false;MP.screen="play";
+if(S.hearts<=0)S.hearts=5;
+G={w,s,qs:questionsFor(w,s,seed),i:0,correct:0,boss:s===7,hints:0,locked:false,frozen:false,removed:[],mp:true,p0:S.points};
+showQ();
 }
 function mpFinish(){
-  clearTimer();
-  MP.myDone=true;MP.myScore=Math.max(0,S.points-G.p0);
-  const me=mpMe();if(me){me.done=true;me.score=MP.myScore}
-  G=null;MP.screen="wait";
-  if(MP.host)mpRoster();else{try{MP.conn.send({t:"done",score:MP.myScore})}catch(e){}mpWait()}
+clearTimer();
+MP.myDone=true;MP.myScore=Math.max(0,S.points-G.p0);
+const me=mpMe();if(me){me.done=true;me.score=MP.myScore}
+G=null;MP.screen="wait";
+if(MP.host)mpRoster();else{try{MP.conn.send({t:"done",score:MP.myScore})}catch(e){}mpWait()}
 }
 function mpWait(){
-  MP.screen="wait";
-  app.innerHTML=`${hud()}<div class="card center"><h1>⏳ ${T("Waiting for the others…","بانتظار الآخرين…")}</h1><p>${T("Your score","نتيجتك")}: ⭐ ${MP.myScore}</p>
-  <div class="prow">${MP.players.map(p=>`<span class="pl ${p.id===MP.id?"me":""}">${p.av}<small>${p.done?"✅":"⏳"}</small></span>`).join("")}</div>
-  <button class="btn red" onclick="mpLeave()">${T("Leave party","غادر المجموعة")}</button></div>`;
+MP.screen="wait";
+app.innerHTML=`${hud()}<div class="card center"><h1>⏳ ${T("Waiting for the others…","بانتظار الآخرين…")}</h1><p>${T("Your score","نتيجتك")}: ⭐ ${MP.myScore}</p>
+<div class="prow">${MP.players.map(p=>`<span class="pl ${p.id===MP.id?"me":""}">${p.av}<small>${p.done?"✅":"⏳"}</small></span>`).join("")}</div>
+<button class="btn red" onclick="mpLeave()">${T("Leave party","غادر المجموعة")}</button></div>`;
 }
 function mpCheck(){
-  if(!MP||!MP.inRound||!MP.myDone||MP.players.length<2)return;
-  if(MP.players.every(p=>p.done))mpResults();
+if(!MP||!MP.inRound||!MP.myDone||MP.players.length<2)return;
+if(MP.players.every(p=>p.done))mpResults();
 }
 function mpRank(){
-  const L=[...MP.players].sort((a,b)=>b.score-a.score||a.id-b.id),out=[];
-  for(let i=0;i<L.length;){let j=i;while(j+1<L.length&&L[j+1].score===L[i].score)j++;
-    const sl=BONUS.slice(i,j+1),b=sl.reduce((x,y)=>x+y,0)/sl.length;
-    for(let k=i;k<=j;k++)out.push({...L[k],rank:i,bonus:b});i=j+1}
-  return out;
+const L=[...MP.players].sort((a,b)=>b.score-a.score||a.id-b.id),out=[];
+for(let i=0;i<L.length;){let j=i;while(j+1<L.length&&L[j+1].score===L[i].score)j++;
+const sl=BONUS.slice(i,j+1),b=sl.reduce((x,y)=>x+y,0)/sl.length;
+for(let k=i;k<=j;k++)out.push({...L[k],rank:i,bonus:b});i=j+1}
+return out;
 }
 function mpResults(){
-  MP.inRound=false;MP.playing=false;MP.screen="results";
-  const R=mpRank(),mine=R.find(r=>r.id===MP.id);
-  if(!MP.applied){MP.applied=true;S.points+=mine.bonus;save()}
-  const head=mine.rank===0?T("🏆 You win!","🏆 فزت!"):T("👏 Good game!","👏 لعبة جيدة!");
-  app.innerHTML=`${hud()}<div class="card center"><h1>${head}</h1>
-   ${R.map(r=>`<div class="rrow ${r.id===MP.id?"me":""}"><span>${MEDAL[r.rank]} ${r.av}</span><span>⭐ ${r.score}</span><b>+${r.bonus}</b></div>`).join("")}
-   <p><b>${T("Your bonus","مكافأتك")}: +${mine.bonus} ${T("points","نقطة")}</b></p>
-   <button class="btn green" onclick="mpLobby()">${T("Back to party","العودة إلى المجموعة")}</button><button class="btn red" onclick="mpLeave()">${T("Leave party","غادر المجموعة")}</button></div>`;
+MP.inRound=false;MP.playing=false;MP.screen="results";
+const R=mpRank(),mine=R.find(r=>r.id===MP.id);
+if(!MP.applied){MP.applied=true;S.points+=mine.bonus;save()}
+const head=mine.rank===0?T("🏆 You win!","🏆 فزت!"):T("👏 Good game!","👏 لعبة جيدة!");
+app.innerHTML=`${hud()}<div class="card center"><h1>${head}</h1>
+${R.map(r=>`<div class="rrow ${r.id===MP.id?"me":""}"><span>${MEDAL[r.rank]} ${r.av}</span><span>⭐ ${r.score}</span><b>+${r.bonus}</b></div>`).join("")}
+<p><b>${T("Your bonus","مكافأتك")}: +${mine.bonus} ${T("points","نقطة")}</b></p>
+<button class="btn green" onclick="mpLobby()">${T("Back to party","العودة إلى المجموعة")}</button><button class="btn red" onclick="mpLeave()">${T("Leave party","غادر المجموعة")}</button></div>`;
 }
 /* ---- chat ---- */
 function chatBtn(){
-  if(!MP)return;let b=$("chatbtn");
-  if(!b){b=document.createElement("button");b.id="chatbtn";b.className="chatbtn";b.setAttribute("aria-label",T("Chat","الدردشة"));b.onclick=chatToggle;document.body.appendChild(b)}
-  b.innerHTML="💬"+(MP.unread?`<i>${MP.unread}</i>`:"");
+if(!MP)return;let b=$("chatbtn");
+if(!b){b=document.createElement("button");b.id="chatbtn";b.className="chatbtn";b.setAttribute("aria-label",T("Chat","الدردشة"));b.onclick=chatToggle;document.body.appendChild(b)}
+b.innerHTML="💬"+(MP.unread?`<i>${MP.unread}</i>`:"");
 }
 function chatToggle(){
-  if(!MP)return;let p=$("chatp");
-  if(p){p.remove();MP.chatOpen=false;return}
-  MP.chatOpen=true;MP.unread=0;chatBtn();
-  p=document.createElement("div");p.id="chatp";p.className="chatp";
-  p.innerHTML=`<div class="chl" id="chl"></div><div class="chr"><input id="chin" maxlength="120" autocomplete="off" placeholder="${T("Say something…","اكتب رسالة…")}"><button class="btn green" onclick="chatSend()">➤</button></div>`;
-  document.body.appendChild(p);
-  $("chin").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();chatSend()}});
-  chatRender();
+if(!MP)return;let p=$("chatp");
+if(p){p.remove();MP.chatOpen=false;return}
+MP.chatOpen=true;MP.unread=0;chatBtn();
+p=document.createElement("div");p.id="chatp";p.className="chatp";
+p.innerHTML=`<div class="chl" id="chl"></div><div class="chr"><input id="chin" maxlength="120" autocomplete="off" placeholder="${T("Say something…","اكتب رسالة…")}"><button class="btn green" onclick="chatSend()">➤</button></div>`;
+document.body.appendChild(p);
+$("chin").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();chatSend()}});
+chatRender();
 }
 function chatRender(){
-  const l=$("chl");if(!l||!MP)return;l.innerHTML="";
-  MP.chat.forEach(m=>{const d=document.createElement("div");d.className="cm"+(m.id===MP.id?" me":"");d.textContent=m.av+" "+m.txt;l.appendChild(d)});
-  l.scrollTop=l.scrollHeight;
+const l=$("chl");if(!l||!MP)return;l.innerHTML="";
+MP.chat.forEach(m=>{const d=document.createElement("div");d.className="cm"+(m.id===MP.id?" me":"");d.textContent=m.av+" "+m.txt;l.appendChild(d)});
+l.scrollTop=l.scrollHeight;
 }
 function chatSend(){
-  if(!MP)return;const i=$("chin");if(!i)return;const t=(i.value||"").trim().slice(0,120);if(!t)return;i.value="";
-  if(MP.host)mpChatIn(0,t);else{try{MP.conn.send({t:"chat",txt:t})}catch(e){}}
+if(!MP)return;const i=$("chin");if(!i)return;const t=(i.value||"").trim().slice(0,120);if(!t)return;i.value="";
+if(MP.host)mpChatIn(0,t);else{try{MP.conn.send({t:"chat",txt:t})}catch(e){}}
 }
 function mpChatIn(id,txt){
-  const p=MP.players.find(x=>x.id===id),m={id,av:p?p.av:"❔",txt};
-  mpBroadcast({t:"chat",id:m.id,av:m.av,txt:m.txt});chatAdd(m);
+const p=MP.players.find(x=>x.id===id),m={id,av:p?p.av:"❔",txt};
+mpBroadcast({t:"chat",id:m.id,av:m.av,txt:m.txt});chatAdd(m);
 }
 function chatAdd(m){if(!MP)return;MP.chat.push(m);if(MP.chatOpen)chatRender();else{MP.unread++;chatBtn()}}
 function mpLeave(){
-  if(MP){clearTimeout(MP.t);const cs=MP.host?MP.conns:[MP.conn],p=MP.peer;MP=null;cs.forEach(c=>{try{c&&c.close()}catch(e){}});try{p&&p.destroy()}catch(e){}}
-  ["chatbtn","chatp"].forEach(i=>{const e=$(i);if(e)e.remove()});
-  home();
+if(MP){clearTimeout(MP.t);const cs=MP.host?MP.conns:[MP.conn],p=MP.peer;MP=null;cs.forEach(c=>{try{c&&c.close()}catch(e){}});try{p&&p.destroy()}catch(e){}}
+["chatbtn","chatp"].forEach(i=>{const e=$(i);if(e)e.remove()});
+home();
 }
 
 /* ============ KEYBOARD ============ */
 document.addEventListener("keydown",e=>{
-  if(e.target&&e.target.tagName==="INPUT")return;
-  if(!G||!$("opts")||$("qd")||e.ctrlKey||e.metaKey||e.altKey)return;
-  const k=e.key;
-  if(/^[1-4]$/.test(k)){const b=$("o"+(k-1));if(b&&!b.disabled)answer(k-1)}
-  else if(k==="h"||k==="H")hint();
-  else if((k==="Enter"||k===" ")&&!(e.target&&e.target.tagName==="BUTTON")){
-    const n=document.querySelector("#nextwrap .go");if(n){e.preventDefault();n.click()}
-  }
+if(e.target&&e.target.tagName==="INPUT")return;
+if(!G||!$("opts")||$("qd")||e.ctrlKey||e.metaKey||e.altKey)return;
+const k=e.key;
+if(/^[1-4]$/.test(k)){const b=$("o"+(k-1));if(b&&!b.disabled)answer(k-1)}
+else if(k==="h"||k==="H")hint();
+else if((k==="Enter"||k===" ")&&!(e.target&&e.target.tagName==="BUTTON")){
+const n=document.querySelector("#nextwrap .go");if(n){e.preventDefault();n.click()}
+}
 });
 /* ============ ACCOUNTS (profiles on this device + save code) ============ */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const D=(en,ar)=>(S&&(S.lang==="en"||S.lang==="ar"))?T(en,ar):`${en} · ${ar}`;
 const pinHash=(pin,name)=>{let h=5381;const t=name.toLowerCase()+"|"+pin;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return String(h)};
 function accScreen(msg=""){
-  clearTimer();G=null;const a=accLoad(),names=Object.keys(a.users);
-  document.documentElement.dir="ltr";
-  app.innerHTML=`<div class="logo">MATH WORLD</div><div class="sub">${D("Who is playing?","من يلعب؟")}</div>
-  ${names.length?`<div class="boxes" style="flex-wrap:wrap">${names.map(n=>`<button class="lang m1" style="min-width:140px;font-size:1.4rem" onclick="accAsk(${JSON.stringify(n).replace(/"/g,"&quot;")})">👤 ${esc(n)}</button>`).join("")}</div>`:""}
-  <div class="msg" id="amsg">${msg}</div>
-  <div class="center">
-    <button class="btn green" onclick="accCreateForm()">➕ ${D("Create account","أنشئ حساباً")}</button>
+clearTimer();G=null;const a=accLoad(),names=Object.keys(a.users);
+document.documentElement.dir="ltr";
+app.innerHTML=`<div class="logo">WORLD OF EDUCATION</div><div class="sub">${D("Who is playing?","من يلعب؟")}</div>
+${names.length?`<div class="boxes" style="flex-wrap:wrap">${names.map(n=>`<button class="lang m1" style="min-width:140px;font-size:1.4rem" onclick="accAsk(${JSON.stringify(n).replace(/"/g,"&quot;")})">👤 ${esc(n)}</button>`).join("")}</div>`:""}
+<div class="msg" id="amsg">${msg}</div>
+<div class="center">
+<button class="btn green" onclick="accCreateForm()">➕ ${D("Create account","أنشئ حساباً")}</button>
 <button class="btn alt" onclick="accImportForm()">🔑 ${D("Log in","تسجيل الدخول")}</button>
-    <button class="btn" onclick="accGuest()">🧍 ${D("Play as guest","العب كضيف")}</button></div>`;
+<button class="btn" onclick="accGuest()">🧍 ${D("Play as guest","العب كضيف")}</button></div>`;
 }
 function accGuest(){const a=accLoad();a.guest=true;a.cur=null;accStore(a);ACC=null;S=load();if(S.lang==="en"||S.lang==="ar")LANG=S.lang;applyLang();home()}
 function accAsk(name,msg=""){
-  document.documentElement.dir="ltr";
-  app.innerHTML=`<div class="logo">MATH WORLD</div><div class="sub">👤 ${esc(name)}</div>
-  <p class="center">${D("Type your 4-digit PIN","اكتب الرمز السري المكوّن من 4 أرقام")}</p>
-  <div class="center"><input id="apin" class="codeinp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>
-  <div class="msg" id="amsg">${msg}</div>
-  <div class="center"><button class="btn green" id="abtn">${D("Go","ابدأ")}</button><button class="btn" onclick="accScreen()">${D("Back","رجوع")}</button></div>`;
-  const go=()=>accLogin(name,$("apin").value);
-  $("abtn").onclick=go;$("apin").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+document.documentElement.dir="ltr";
+app.innerHTML=`<div class="logo">WORLD OF EDUCATION</div><div class="sub">👤 ${esc(name)}</div>
+<p class="center">${D("Type your 4-digit PIN","اكتب الرمز السري المكوّن من 4 أرقام")}</p>
+<div class="center"><input id="apin" class="codeinp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>
+<div class="msg" id="amsg">${msg}</div>
+<div class="center"><button class="btn green" id="abtn">${D("Go","ابدأ")}</button><button class="btn" onclick="accScreen()">${D("Back","رجوع")}</button></div>`;
+const go=()=>accLogin(name,$("apin").value);
+$("abtn").onclick=go;$("apin").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
 }
 function accLogin(name,pin){
-  const a=accLoad(),u=a.users[name];
-  if(!u)return accScreen();
-  if(u.pin!==pinHash(pin,name)){accAsk(name,D("Wrong PIN","الرمز السري غير صحيح"));return}
-  a.cur=name;a.guest=false;accStore(a);ACC=name;S=Object.assign(fresh(),u.data);
-  if(S.lang==="en"||S.lang==="ar")LANG=S.lang;applyLang();home();
+const a=accLoad(),u=a.users[name];
+if(!u)return accScreen();
+if(u.pin!==pinHash(pin,name)){accAsk(name,D("Wrong PIN","الرمز السري غير صحيح"));return}
+a.cur=name;a.guest=false;accStore(a);ACC=name;S=Object.assign(fresh(),u.data);
+if(S.lang==="en"||S.lang==="ar")LANG=S.lang;applyLang();home();
 }
 function accCreateForm(msg=""){
-  document.documentElement.dir="ltr";
-  app.innerHTML=`<div class="logo">MATH WORLD</div><div class="sub">➕ ${D("Create account","أنشئ حساباً")}</div>
+document.documentElement.dir="ltr";
+app.innerHTML=`<div class="logo">WORLD OF EDUCATION</div><div class="sub">➕ ${D("Create account","أنشئ حساباً")}</div>
 <div class="center"><p>${D("Your name (up to 20 letters)","اسمك (حتى 20 حرفاً)")}</p><input id="aname" class="codeinp" style="letter-spacing:1px;font-size:1.5rem;text-transform:none" maxlength="20" autocomplete="off">
-  <p>${D("Make a 4-digit PIN","اختر رمزاً سرياً من 4 أرقام")}</p><input id="apin" class="codeinp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>
-  <div class="msg" id="amsg">${msg}</div>
-  <div class="center"><button class="btn green" id="abtn">${D("Create","إنشاء")}</button><button class="btn" onclick="${ACC?"accMenu()":"accScreen()"}">${D("Back","رجوع")}</button></div>`;
-  $("abtn").onclick=()=>accCreate($("aname").value,$("apin").value);
+<p>${D("Make a 4-digit PIN","اختر رمزاً سرياً من 4 أرقام")}</p><input id="apin" class="codeinp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>
+<div class="msg" id="amsg">${msg}</div>
+<div class="center"><button class="btn green" id="abtn">${D("Create","إنشاء")}</button><button class="btn" onclick="${ACC?"accMenu()":"accScreen()"}">${D("Back","رجوع")}</button></div>`;
+$("abtn").onclick=()=>accCreate($("aname").value,$("apin").value);
 }
 function accCreate(name,pin,data){
 name=(name||"").trim().slice(0,20);
-  if(!name)return accCreateForm(D("Type a name","اكتب اسماً"));
-  if(!/^\d{4}$/.test(pin||""))return accCreateForm(D("The PIN is 4 digits","الرمز السري 4 أرقام"));
-  const a=accLoad();
-  if(Object.keys(a.users).some(n=>n.toLowerCase()===name.toLowerCase()))return accCreateForm(D("That name is taken","هذا الاسم مستخدم"));
-  const base=data||(ACC?Object.assign(fresh(),{lang:S.lang,mode:S.mode,seenRules:true}):JSON.parse(JSON.stringify(S)));
-  a.users[name]={pin:pinHash(pin,name),data:base};a.cur=name;a.guest=false;accStore(a);
-  ACC=name;S=Object.assign(fresh(),base);if(S.lang==="en"||S.lang==="ar")LANG=S.lang;applyLang();
-  toast("✅ "+T("Account ready","الحساب جاهز"));home();
+if(!name)return accCreateForm(D("Type a name","اكتب اسماً"));
+if(!/^\d{4}$/.test(pin||""))return accCreateForm(D("The PIN is 4 digits","الرمز السري 4 أرقام"));
+const a=accLoad();
+if(Object.keys(a.users).some(n=>n.toLowerCase()===name.toLowerCase()))return accCreateForm(D("That name is taken","هذا الاسم مستخدم"));
+const base=data||(ACC?Object.assign(fresh(),{lang:S.lang,mode:S.mode,seenRules:true}):JSON.parse(JSON.stringify(S)));
+a.users[name]={pin:pinHash(pin,name),data:base};a.cur=name;a.guest=false;accStore(a);
+ACC=name;S=Object.assign(fresh(),base);if(S.lang==="en"||S.lang==="ar")LANG=S.lang;applyLang();
+toast("✅ "+T("Account ready","الحساب جاهز"));home();
 }
 function accImportForm(msg=""){
-  document.documentElement.dir="ltr";
-app.innerHTML=`<div class="logo">MATH WORLD</div><div class="sub">📥 ${D("Log in from another device","ادخل من جهاز آخر")}</div>
+document.documentElement.dir="ltr";
+app.innerHTML=`<div class="logo">WORLD OF EDUCATION</div><div class="sub">📥 ${D("Log in from another device","ادخل من جهاز آخر")}</div>
 <div class="center"><p>${D("On your other device: press 👤, then Save code, then Copy. Paste it here:","على جهازك الآخر: اضغط 👤 ثم رمز الحفظ ثم نسخ. الصقه هنا:")}</p><textarea id="acode" rows="4" style="width:min(520px,92vw);font:inherit;border-radius:12px;padding:8px;direction:ltr"></textarea>
-  <p>${D("Make a 4-digit PIN","اختر رمزاً سرياً من 4 أرقام")}</p><input id="apin" class="codeinp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>
-  <div class="msg" id="amsg">${msg}</div>
-  <div class="center"><button class="btn green" id="abtn">${D("Load","تحميل")}</button><button class="btn" onclick="${ACC?"accMenu()":"accScreen()"}">${D("Back","رجوع")}</button></div>`;
-  $("abtn").onclick=()=>{
-    let o;try{const c=$("acode").value.trim().replace(/\s+/g,"");if(!c.startsWith("MW1."))throw 0;o=JSON.parse(decodeURIComponent(escape(atob(c.slice(4)))));if(!o||!o.d||typeof o.d.points!=="number")throw 0}catch(e){return accImportForm(D("That code does not work","هذا الرمز لا يعمل"))}
+<p>${D("Make a 4-digit PIN","اختر رمزاً سرياً من 4 أرقام")}</p><input id="apin" class="codeinp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>
+<div class="msg" id="amsg">${msg}</div>
+<div class="center"><button class="btn green" id="abtn">${D("Load","تحميل")}</button><button class="btn" onclick="${ACC?"accMenu()":"accScreen()"}">${D("Back","رجوع")}</button></div>`;
+$("abtn").onclick=()=>{
+let o;try{const c=$("acode").value.trim().replace(/\s+/g,"");if(!c.startsWith("MW1."))throw 0;o=JSON.parse(decodeURIComponent(escape(atob(c.slice(4)))));if(!o||!o.d||typeof o.d.points!=="number")throw 0}catch(e){return accImportForm(D("That code does not work","هذا الرمز لا يعمل"))}
 const a=accLoad();let n=(o.n||"Player").trim().slice(0,20)||"Player",k=n,i=2;
-    while(Object.keys(a.users).some(x=>x.toLowerCase()===k.toLowerCase()))k=n.slice(0,10)+i++;
-    accCreate(k,$("apin").value,Object.assign(fresh(),o.d));
-  };
+while(Object.keys(a.users).some(x=>x.toLowerCase()===k.toLowerCase()))k=n.slice(0,10)+i++;
+accCreate(k,$("apin").value,Object.assign(fresh(),o.d));
+};
 }
 function accMenu(){
-  clearTimer();G=null;
-  app.innerHTML=`${hud()}<h1 class="center">👤 ${ACC?esc(ACC):T("Guest","ضيف")}</h1>
-  <p class="center">${ACC?T("Your progress is saved in this account on this device.","تقدمك محفوظ في هذا الحساب على هذا الجهاز."):T("You are playing as a guest. Create an account to keep your progress safe.","أنت تلعب كضيف. أنشئ حساباً لتحفظ تقدمك.")}</p>
-  <div class="center">
-    ${ACC?"":`<button class="btn green" onclick="accCreateForm()">➕ ${T("Create account","أنشئ حساباً")}</button>`}
+clearTimer();G=null;
+app.innerHTML=`${hud()}<h1 class="center">👤 ${ACC?esc(ACC):T("Guest","ضيف")}</h1>
+<p class="center">${ACC?T("Your progress is saved in this account on this device.","تقدمك محفوظ في هذا الحساب على هذا الجهاز."):T("You are playing as a guest. Create an account to keep your progress safe.","أنت تلعب كضيف. أنشئ حساباً لتحفظ تقدمك.")}</p>
+<div class="center">
+${ACC?"":`<button class="btn green" onclick="accCreateForm()">➕ ${T("Create account","أنشئ حساباً")}</button>`}
 ${ACC?`<button class="btn alt" onclick="accRenameForm()">✏️ ${T("Change name","غيّر الاسم")}</button>`:""}
 <button class="btn alt" onclick="accShowCode()">💾 ${T("Save code","رمز الحفظ")}</button>
 <button class="btn alt" onclick="accImportForm()">🔑 ${T("Log in","تسجيل الدخول")}</button>
-    <button class="btn" onclick="accSwitch()">🔁 ${T("Switch account","تبديل الحساب")}</button>
-    <button class="btn" onclick="home()">${back()}</button></div>`;
+<button class="btn" onclick="accSwitch()">🔁 ${T("Switch account","تبديل الحساب")}</button>
+<button class="btn" onclick="home()">${back()}</button></div>`;
 }
 function accRenameForm(msg=""){
 app.innerHTML=`${hud()}<h1 class="center">✏️ ${T("Change name","غيّر الاسم")}</h1>
@@ -1012,7 +1012,7 @@ function accSwitch(){const a=accLoad();a.cur=null;a.guest=false;accStore(a);ACC=
 function accCode(){const u=ACC?(accLoad().users[ACC]||{}):{};return"MW1."+btoa(unescape(encodeURIComponent(JSON.stringify({n:ACC||"",p:u.pin||"",d:S}))))}
 function accImportForm(msg=""){
 document.documentElement.dir="ltr";
-app.innerHTML=`<div class="logo">MATH WORLD</div><div class="sub">🔑 ${D("Log in","تسجيل الدخول")}</div>
+app.innerHTML=`<div class="logo">WORLD OF EDUCATION</div><div class="sub">🔑 ${D("Log in","تسجيل الدخول")}</div>
 <div class="center"><p>${D("Type your account code","اكتب رمز حسابك")}</p><textarea id="acode" rows="4" style="width:min(520px,92vw);font:inherit;border-radius:12px;padding:8px;direction:ltr"></textarea></div>
 <div class="msg" id="amsg">${msg}</div>
 <div class="center"><button class="btn green" id="abtn">${D("Log in","دخول")}</button><button class="btn" onclick="${ACC?"accMenu()":"accScreen()"}">${D("Back","رجوع")}</button></div>`;
@@ -1027,11 +1027,11 @@ ACC=k;S=Object.assign(fresh(),o.d);if(S.lang==="en"||S.lang==="ar")LANG=S.lang;a
 toast("✅ "+T("Welcome back","أهلاً بعودتك"));home();
 }
 function accShowCode(){
-  const c=accCode();
-  app.innerHTML=`${hud()}<h1 class="center">💾 ${T("Save code","رمز الحفظ")}</h1>
+const c=accCode();
+app.innerHTML=`${hud()}<h1 class="center">💾 ${T("Save code","رمز الحفظ")}</h1>
 <p class="center">${T("Copy this code. On your other device, press 'Log in' and type this code to get into your account.","انسخ هذا الرمز. على جهازك الآخر اضغط «تسجيل الدخول» واكتب هذا الرمز لتدخل حسابك.")}</p>
-  <div class="center"><textarea id="acode" rows="5" readonly style="width:min(520px,92vw);font:inherit;border-radius:12px;padding:8px;direction:ltr" onclick="this.select()">${c}</textarea></div>
-  <div class="center"><button class="btn green" onclick="accCopy()">📋 ${T("Copy","نسخ")}</button><button class="btn" onclick="accMenu()">${back()}</button></div>`;
+<div class="center"><textarea id="acode" rows="5" readonly style="width:min(520px,92vw);font:inherit;border-radius:12px;padding:8px;direction:ltr" onclick="this.select()">${c}</textarea></div>
+<div class="center"><button class="btn green" onclick="accCopy()">📋 ${T("Copy","نسخ")}</button><button class="btn" onclick="accMenu()">${back()}</button></div>`;
 }
 function accCopy(){const t=$("acode");t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast("📋 "+T("Copied","تم النسخ")),()=>{document.execCommand("copy");toast("📋 "+T("Copied","تم النسخ"))})}catch(e){try{document.execCommand("copy");toast("📋 "+T("Copied","تم النسخ"))}catch(_){}}}
 function boot(){const a=accLoad();if(ACC||a.guest)home();else langPick()}
@@ -1039,11 +1039,11 @@ function boot(){const a=accLoad();if(ACC||a.guest)home();else langPick()}
 const c53=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
 const isOwner=()=>{try{if(!ACC)return false;const u=accLoad().users[ACC];return !!u&&c53("own|"+ACC.toLowerCase()+"|"+u.pin)===1509654717244626}catch(e){return false}};
 function buy(i){
-  const it=window._items[i],own=!!it.skin&&S.skins.includes(it.ic);
-  if(!own&&!isOwner()&&S.gems<it.c){toast(T("Not enough gems 💎","جواهرك لا تكفي 💎"));return}
-  const err=it.f();if(err){toast(err);return}
-  if(!own){if(!isOwner())S.gems-=it.c;award("shop")}
-  save();shop();
+const it=window._items[i],own=!!it.skin&&S.skins.includes(it.ic);
+if(!own&&!isOwner()&&S.gems<it.c){toast(T("Not enough gems 💎","جواهرك لا تكفي 💎"));return}
+const err=it.f();if(err){toast(err);return}
+if(!own){if(!isOwner())S.gems-=it.c;award("shop")}
+save();shop();
 }
 boot();
 </script>
@@ -1057,8 +1057,31 @@ boot();
 <script src="mpfix12.js"></script>
 <script src="ownadd12.js"></script>
 <script src="refresh12.js"></script>
-<script src="rename14.js"></script>
 <script src="code14.js"></script>
+<script src="s15_01.js"></script>
+<script src="s15_02.js"></script>
+<script src="s15_03.js"></script>
+<script src="s15_04.js"></script>
+<script src="s15_05.js"></script>
+<script src="s15_06.js"></script>
+<script src="s15_07.js"></script>
+<script src="s15_08.js"></script>
+<script src="s15_09.js"></script>
+<script src="science15.js"></script>
+<script src="e15_01.js"></script>
+<script src="e15_02.js"></script>
+<script src="e15_03.js"></script>
+<script src="e15_04.js"></script>
+<script src="e15_05.js"></script>
+<script src="e15_06.js"></script>
+<script src="e15_07.js"></script>
+<script src="e15_08.js"></script>
+<script src="english15.js"></script>
+<script src="subjects15.js"></script>
+<script src="daily15.js"></script>
+<script src="learn15.js"></script>
+<script src="multi15.js"></script>
+<script src="boot15.js"></script>
 <script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>
