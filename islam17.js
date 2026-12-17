@@ -31,7 +31,8 @@ st.textContent=`.is{max-width:760px;margin:0 auto}.is h1,.is h2{text-align:cente
 .is-en{font-size:1.02rem;line-height:1.55;opacity:.95;margin:0 0 6px;padding:0 6px}
 .is-in{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:2px solid #ffffff40;background:#ffffff18;color:inherit;font:inherit;margin:6px 0}
 .is-cr{font-size:.8rem;opacity:.8;text-align:center;margin:10px 0}
-.is .btn{margin:4px}`;
+.is .btn{margin:4px}
+.w.on{color:#ff2d2d!important;text-shadow:0 0 8px #ff2d2d88}`;
 document.head.appendChild(st);
 function wrap(h){app.innerHTML=`${hud()}<div class="is">${h}</div>`}
 function home(){
@@ -108,7 +109,23 @@ async function sur(q){
 const TS={on:false,auto:false,id:0,au:null,mode:"ar"};
 const RB="https://cdn.islamic.network/quran/audio/128/ar.alafasy/";
 const canTTS=()=>"speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
-function stopL(){TS.on=false;TS.auto=false;TS.id++;try{speechSynthesis.cancel()}catch(e){}try{if(TS.au){TS.au.onended=TS.au.onerror=null;TS.au.pause();TS.au=null}}catch(e){}const b=document.getElementById("islmsg");if(b)b.textContent=""}
+const ww=t=>String(t).split(" ").map(w=>`<span class="w">${eh(w)}</span>`).join(" ");
+function clr(){document.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on"))}
+function hl(id,i){clr();const el=document.getElementById(id);if(!el)return;const s=el.querySelectorAll(".w")[i];if(s)s.classList.add("on")}
+function hlEnd(){try{TS.cx&&TS.cx()}catch(e){}TS.cx=null;clr()}
+function offs(t){const o=[];let p=0;for(const w of t.split(" ")){o.push(p);p+=w.length+1}return o}
+function track(id,text,lang,rate,box){
+  const ws=text.split(" "),per=ws.map(w=>(lang==="ar"?w.length*115+220:w.length*68+140)/rate);
+  let i=0,tm=null;
+  (function step(){if(box.b||i>=ws.length)return;hl(id,i);tm=setTimeout(()=>{i++;step()},per[i])})();
+  return()=>clearTimeout(tm)
+}
+function trackAu(id,text,au){
+  const w=text.split(" ").map(x=>x.length+1),tot=w.reduce((a,b)=>a+b,0);
+  const iv=setInterval(()=>{const d=au.duration;if(!d||!isFinite(d))return;const f=au.currentTime/d*tot;let a=0,k=0;for(;k<w.length-1;k++){a+=w[k];if(f<a)break}hl(id,k)},70);
+  return()=>clearInterval(iv)
+}
+function stopL(){hlEnd();TS.on=false;TS.auto=false;TS.id++;try{speechSynthesis.cancel()}catch(e){}try{if(TS.au){TS.au.onended=TS.au.onerror=null;TS.au.pause();TS.au=null}}catch(e){}const b=document.getElementById("islmsg");if(b)b.textContent=""}
 let VC=[];
 function loadV(){try{VC=speechSynthesis.getVoices()||[]}catch(e){}}
 if(canTTS()){loadV();try{speechSynthesis.addEventListener("voiceschanged",loadV)}catch(e){}}
@@ -120,8 +137,8 @@ function speak(){
   const n=V.n,p=V.p,d=window.QD[n],AR=arOf(n),a=p*5,b=Math.min(AR.length,a+5),last=b>=AR.length,items=[];
   let base=0;for(const m of window.QMETA){if(m[0]>=n)break;base+=m[5]}
   const wAr=TS.mode!=="en",wEn=TS.mode==="en";
-  if(wAr&&n!==1&&n!==9&&p===0&&window.QBAS)items.push({t:window.QBAS[0],l:"ar",g:1});
-  for(let i=a;i<b;i++){if(wAr)items.push({t:AR[i],l:"ar",g:base+i+1});if(wEn)items.push({t:d[1][i],l:"en"})}
+  if(wAr&&n!==1&&n!==9&&p===0&&window.QBAS)items.push({t:window.QBAS[0],l:"ar",g:1,id:"iab"});
+  for(let i=a;i<b;i++){if(wAr)items.push({t:AR[i],l:"ar",g:base+i+1,id:"ia"+i});if(wEn)items.push({t:d[1][i],l:"en",id:"ie"+i})}
   const my=++TS.id;TS.on=true;let k=0;
   const msg=document.getElementById("islmsg");
   if(msg)msg.textContent=(!wAr||!noAr())?"":T_("This device has no Arabic voice, so the Arabic is played as a recitation by Sheikh Mishary Alafasy.","لا يوجد صوت عربي في هذا الجهاز، لذلك تُسمع التلاوة بصوت الشيخ مشاري العفاسي.");
@@ -130,15 +147,22 @@ function speak(){
     if(!TS.on||my!==TS.id)return;
     if(k>=items.length){if(TS.auto&&!last){window.islRead(n,p+1);return}TS.on=false;TS.auto=false;return}
     const it=items[k++];
+    const el=document.getElementById(it.id);
+    if(el)try{el.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}
+    const fin=()=>{hlEnd();next()};
     if(it.l==="ar"&&noAr()){
       const au=new Audio(RB+it.g+".mp3");TS.au=au;
-      au.onended=()=>{TS.au=null;next()};au.onerror=()=>{TS.au=null;next()};
-      const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{TS.au=null;next()});
+      TS.cx=trackAu(it.id,it.t,au);
+      au.onended=()=>{TS.au=null;fin()};au.onerror=()=>{TS.au=null;fin()};
+      const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{TS.au=null;fin()});
       return;
     }
     const u=new SpeechSynthesisUtterance(it.t);u.lang=it.l==="ar"?"ar-SA":"en-US";
-    const v=pickV(it.l);if(v)u.voice=v;u.rate=it.l==="ar"?0.8:0.95;
-    u.onend=next;u.onerror=next;speechSynthesis.speak(u);
+    const v=pickV(it.l);if(v)u.voice=v;const rate=u.rate=it.l==="ar"?0.8:0.95;
+    const box={b:false},of=offs(it.t);
+    u.onboundary=e=>{if(!TS.on||my!==TS.id)return;if(e.name&&e.name!=="word")return;box.b=true;let w=0;for(let q=0;q<of.length;q++){if(of[q]<=e.charIndex)w=q}hl(it.id,w)};
+    TS.cx=track(it.id,it.t,it.l,rate,box);
+    u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);
   }
   setTimeout(next,500);
 }
@@ -146,14 +170,14 @@ window.islListen=function(mode){TS.mode=mode==="en"?"en":"ar";TS.auto=true;speak
 window.islStopL=stopL;
 const PG=5;
 async function read(n,p){
-  TS.id++;try{speechSynthesis.cancel()}catch(e){}
+  hlEnd();TS.id++;try{speechSynthesis.cancel()}catch(e){}
   try{await ensureQ();if(!window.QMETA.find(x=>x[0]===n))return sur()}catch(e){return qfail()}
   const m=window.QMETA.find(x=>x[0]===n),d=window.QD&&window.QD[n];if(!d)return qfail();
   const AR=d[0].slice();if(n!==1&&n!==9){const w=AR[0].split(" ");if(w.length>4)AR[0]=w.slice(4).join(" ")}
   const pages=Math.ceil(AR.length/PG);p=Math.max(0,Math.min(pages-1,p|0));V={mode:"read",n,p};
   const a=p*PG,b=Math.min(AR.length,a+PG),last=p===pages-1;
-  const bas=(n!==1&&n!==9&&p===0&&window.QBAS)?`<div class="is-ar2" style="text-align:center">${eh(window.QBAS[0])}</div>`:"";
-  const verses=[];for(let i=a;i<b;i++)verses.push(`<div class="is-ar2">${eh(AR[i])} ﴿${AI(i+1)}﴾</div>${LANG==="ar"?"":`<p class="is-en">${i+1}. ${eh(d[1][i])}</p>`}`);
+  const bas=(n!==1&&n!==9&&p===0&&window.QBAS)?`<div id="iab" class="is-ar2" style="text-align:center">${ww(window.QBAS[0])}</div>`:"";
+  const verses=[];for(let i=a;i<b;i++)verses.push(`<div id="ia${i}" class="is-ar2">${ww(AR[i])} ﴿${AI(i+1)}﴾</div>${LANG==="ar"?"":`<p id="ie${i}" class="is-en">${i+1}. ${ww(d[1][i])}</p>`}`);
   wrap(`<h2>📜 ${LANG==="ar"?"سورة "+eh(m[1]):n+". "+eh(m[2])+" — "+eh(m[3])}</h2><div class="is-bar"><i style="width:${Math.round(100*(p+1)/pages)}%"></i></div><p class="center is-s">${T_("Page","صفحة")} ${LANG==="ar"?AI(p+1)+" / "+AI(pages):(p+1)+" / "+pages} · ${T_("verses","الآيات")} ${LANG==="ar"?AI(a+1)+"–"+AI(b):(a+1)+"–"+b}</p>
   ${canTTS()?`<div class="center"><button class="btn green" onclick="islListen('ar')">🔊 ${T_("Arabic voice","صوت عربي")}</button>${LANG!=="ar"?`<button class="btn green" onclick="islListen('en')">🔊 English voice</button>`:""}<button class="btn red" onclick="islStopL()">⏹ ${T_("Stop","إيقاف")}</button></div><p id="islmsg" class="center is-s"></p>`:""}
   ${bas}${verses.join("")}${CREDIT()}
