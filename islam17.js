@@ -109,7 +109,7 @@ async function sur(q){
 const TS={on:false,auto:false,id:0,au:null,mode:"ar"};
 const RB="https://cdn.islamic.network/quran/audio/128/ar.alafasy/";
 const canTTS=()=>"speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
-const ww=t=>String(t).split(" ").map(w=>`<span class="w">${eh(w)}</span>`).join(" ");
+const ww=t=>String(t).split(" ").map(w=>/[\u0621-\u064A\u0671-\u06D3A-Za-z0-9]/.test(w)?`<span class="w">${eh(w)}</span>`:eh(w)).join(" ");
 function clr(){document.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on"))}
 function hl(id,i){clr();const el=document.getElementById(id);if(!el)return;const s=el.querySelectorAll(".w")[i];if(s)s.classList.add("on")}
 function hlEnd(){try{TS.cx&&TS.cx()}catch(e){}TS.cx=null;clr()}
@@ -125,6 +125,18 @@ function trackAu(id,text,au){
   const iv=setInterval(()=>{const d=au.duration;if(!d||!isFinite(d))return;const f=au.currentTime/d*tot;let a=0,k=0;for(;k<w.length-1;k++){a+=w[k];if(f<a)break}hl(id,k)},70);
   return()=>clearInterval(iv)
 }
+const SG={},SP={};
+function segLoad(n,v){
+  const pg=Math.ceil(v/50),k=n+"_"+pg;
+  if(!SP[k])SP[k]=fetch("https://api.quran.com/api/v4/verses/by_chapter/"+n+"?audio=7&per_page=50&page="+pg).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{for(const x of j.verses||[]){if(x.audio&&x.audio.segments&&x.audio.url)SG[n+":"+x.verse_number]={u:x.audio.url,s:x.audio.segments}}}).catch(()=>{delete SP[k]});
+  return SP[k];
+}
+function trackSeg(id,sg,au){
+  let raf=0,on=true,last=-1;
+  const f=()=>{if(!on)return;const ms=au.currentTime*1000;let w=-1;for(const g of sg){if(g[2]<=ms+15)w=g[0];else break}if(w!==last&&w>=0){last=w;hl(id,w)}raf=requestAnimationFrame(f)};
+  raf=requestAnimationFrame(f);
+  return()=>{on=false;cancelAnimationFrame(raf)}
+}
 function stopL(){hlEnd();TS.on=false;TS.auto=false;TS.id++;try{speechSynthesis.cancel()}catch(e){}try{if(TS.au){TS.au.onended=TS.au.onerror=null;TS.au.pause();TS.au=null}}catch(e){}const b=document.getElementById("islmsg");if(b)b.textContent=""}
 let VC=[];
 function loadV(){try{VC=speechSynthesis.getVoices()||[]}catch(e){}}
@@ -137,8 +149,8 @@ function speak(){
   const n=V.n,p=V.p,d=window.QD[n],AR=arOf(n),a=p*5,b=Math.min(AR.length,a+5),last=b>=AR.length,items=[];
   let base=0;for(const m of window.QMETA){if(m[0]>=n)break;base+=m[5]}
   const wAr=TS.mode!=="en",wEn=TS.mode==="en";
-  if(wAr&&n!==1&&n!==9&&p===0&&window.QBAS)items.push({t:window.QBAS[0],l:"ar",g:1,id:"iab"});
-  for(let i=a;i<b;i++){if(wAr)items.push({t:AR[i],l:"ar",g:base+i+1,id:"ia"+i});if(wEn)items.push({t:d[1][i],l:"en",id:"ie"+i})}
+  if(wAr&&n!==1&&n!==9&&p===0&&window.QBAS)items.push({t:window.QBAS[0],l:"ar",g:1,id:"iab",n:1,v:1});
+  for(let i=a;i<b;i++){if(wAr)items.push({t:AR[i],l:"ar",g:base+i+1,id:"ia"+i,n:n,v:i+1});if(wEn)items.push({t:d[1][i],l:"en",id:"ie"+i})}
   const my=++TS.id;TS.on=true;let k=0;
   const msg=document.getElementById("islmsg");
   if(msg)msg.textContent=(!wAr||!noAr())?"":T_("This device has no Arabic voice, so the Arabic is played as a recitation by Sheikh Mishary Alafasy.","لا يوجد صوت عربي في هذا الجهاز، لذلك تُسمع التلاوة بصوت الشيخ مشاري العفاسي.");
@@ -151,8 +163,9 @@ function speak(){
     if(el)try{el.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}
     const fin=()=>{hlEnd();next()};
     if(it.l==="ar"&&noAr()){
-      const au=new Audio(RB+it.g+".mp3");TS.au=au;
-      TS.cx=trackAu(it.id,it.t,au);
+      const sq=SG[it.n+":"+it.v];
+      const au=new Audio(sq?"https://verses.quran.com/"+sq.u:RB+it.g+".mp3");TS.au=au;
+      TS.cx=sq?trackSeg(it.id,sq.s,au):trackAu(it.id,it.t,au);
       au.onended=()=>{TS.au=null;fin()};au.onerror=()=>{TS.au=null;fin()};
       const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{TS.au=null;fin()});
       return;
@@ -164,7 +177,9 @@ function speak(){
     TS.cx=track(it.id,it.t,it.l,rate,box);
     u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);
   }
-  setTimeout(next,500);
+  const need=[];
+  if(wAr&&noAr()){for(const it of items)if(it.n&&!SG[it.n+":"+it.v])need.push(segLoad(it.n,it.v))}
+  Promise.race([Promise.all(need),new Promise(r=>setTimeout(r,3500))]).then(()=>setTimeout(next,need.length?0:500));
 }
 window.islListen=function(mode){TS.mode=mode==="en"?"en":"ar";TS.auto=true;speak()};
 window.islStopL=stopL;
