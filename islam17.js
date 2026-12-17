@@ -35,7 +35,7 @@ st.textContent=`.is{max-width:760px;margin:0 auto}.is h1,.is h2{text-align:cente
 document.head.appendChild(st);
 function wrap(h){app.innerHTML=`${hud()}<div class="is">${h}</div>`}
 function home(){
-  V={mode:"home"};
+  stopL();V={mode:"home"};
   const tot=D.reduce((n,s)=>n+s.topics.length,0),dn=D.reduce((n,s)=>n+s.topics.filter(t=>best(t.id)>=75).length,0);
   wrap(`<h1>☪️ ${T_("Islam","الإسلام")}</h1><p class="center is-s">${T_("Learn the Quran, the stories of the prophets and the basics of Islam. Finish a quiz with 75% or more to earn rewards.","تعلّم القرآن وقصص الأنبياء وأساسيات الإسلام. أنهِ الاختبار بنسبة ٧٥٪ أو أكثر لتحصل على مكافآت.")}</p>
   <div class="is-bar"><i style="width:${Math.round(100*dn/tot)}%"></i></div><p class="center is-s">${dn} / ${tot} ✔</p>
@@ -95,7 +95,7 @@ function ensureQ(){
 function qfail(){wrap(`<h2>📜</h2><div class="is-box center">${T_("Could not load the Quran text. Please check your internet and try again.","تعذّر تحميل نص القرآن. تأكد من الإنترنت وحاول مرة أخرى.")}</div><div class="center"><button class="btn" onclick="islHome()">${T_("⬅ Back","رجوع ➡")}</button></div>`)}
 const CREDIT=()=>`<div class="is-cr">${T_("Arabic text: Tanzil Quran Text (tanzil.net), CC BY 3.0. English: Translation by Talal Itani, ClearQuran.com. Please ask a parent or teacher to help you read and learn the Quran.","النص العربي: مشروع تنزيل (tanzil.net). الترجمة الإنجليزية: Talal Itani, ClearQuran.com. اطلب من والديك أو معلمك مساعدتك في قراءة القرآن وتعلّمه.")}</div>`;
 async function sur(q){
-  V={mode:"sur"};
+  stopL();V={mode:"sur"};
   try{await ensureQ()}catch(e){return qfail()}
   const M=window.QMETA||[];q=String(q||"").trim().toLowerCase();
   const list=M.filter(m=>!q||String(m[0])===q||m[1].includes(q)||m[2].toLowerCase().includes(q)||m[3].toLowerCase().includes(q));
@@ -105,8 +105,36 @@ async function sur(q){
   ${list.map(m=>`<button class="is-card" onclick="islRead(${m[0]},0)"><span class="is-ic" style="font-size:1.2rem;min-width:2.2em;text-align:center">${LANG==="ar"?AI(m[0]):m[0]}</span><span class="is-nm">${eh(m[1])}${LANG==="ar"?"":" · "+eh(m[2])}<br><span class="is-s">${LANG==="ar"?AI(m[5])+" آية · "+(m[4]==="M"?"مكية":"مدنية"):eh(m[3])+" · "+m[5]+" verses · "+(m[4]==="M"?"Meccan":"Medinan")}</span></span><span class="btn green" style="margin:0;white-space:nowrap">${rd(m[0])?"✔ ":""}📖 ${T_("Read","اقرأ")}</span></button>`).join("")||`<div class="is-box center">${T_("Nothing found.","لا توجد نتيجة.")}</div>`}
   ${CREDIT()}<div class="center"><button class="btn" onclick="islHome()">${T_("⬅ Back","رجوع ➡")}</button></div>`);
 }
+const TS={on:false,auto:false,id:0};
+const canTTS=()=>"speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
+function stopL(){TS.on=false;TS.auto=false;TS.id++;try{speechSynthesis.cancel()}catch(e){}const b=document.getElementById("islmsg");if(b)b.textContent=""}
+function pickV(l){try{return speechSynthesis.getVoices().find(x=>String(x.lang).toLowerCase().replace("_","-").startsWith(l))||null}catch(e){return null}}
+function arOf(n){const AR=window.QD[n][0].slice();if(n!==1&&n!==9){const w=AR[0].split(" ");if(w.length>4)AR[0]=w.slice(4).join(" ")}return AR}
+function speak(){
+  if(!V||V.mode!=="read"||!canTTS())return;
+  const n=V.n,p=V.p,d=window.QD[n],AR=arOf(n),a=p*5,b=Math.min(AR.length,a+5),last=b>=AR.length,items=[];
+  if(n!==1&&n!==9&&p===0&&window.QBAS)items.push({t:window.QBAS[0],l:"ar"});
+  for(let i=a;i<b;i++){items.push({t:AR[i],l:"ar"});if(LANG!=="ar")items.push({t:d[1][i],l:"en"})}
+  const my=++TS.id;TS.on=true;let k=0;
+  const msg=document.getElementById("islmsg");
+  if(msg)msg.textContent=pickV("ar")?"":T_("No Arabic voice was found on this device, so only the English can be spoken.","لم يتم العثور على صوت عربي في هذا الجهاز.");
+  try{speechSynthesis.cancel()}catch(e){}
+  function next(){
+    if(!TS.on||my!==TS.id)return;
+    if(k>=items.length){if(TS.auto&&!last){window.islRead(n,p+1);return}TS.on=false;TS.auto=false;return}
+    const it=items[k++];
+    if(it.l==="ar"&&!pickV("ar")&&LANG!=="ar"){next();return}
+    const u=new SpeechSynthesisUtterance(it.t);u.lang=it.l==="ar"?"ar-SA":"en-US";
+    const v=pickV(it.l);if(v)u.voice=v;u.rate=it.l==="ar"?0.8:0.95;
+    u.onend=next;u.onerror=next;speechSynthesis.speak(u);
+  }
+  setTimeout(next,150);
+}
+window.islListen=function(auto){TS.auto=!!auto;speak()};
+window.islStopL=stopL;
 const PG=5;
 async function read(n,p){
+  TS.id++;try{speechSynthesis.cancel()}catch(e){}
   try{await ensureQ();if(!window.QMETA.find(x=>x[0]===n))return sur()}catch(e){return qfail()}
   const m=window.QMETA.find(x=>x[0]===n),d=window.QD&&window.QD[n];if(!d)return qfail();
   const AR=d[0].slice();if(n!==1&&n!==9){const w=AR[0].split(" ");if(w.length>4)AR[0]=w.slice(4).join(" ")}
@@ -115,10 +143,12 @@ async function read(n,p){
   const bas=(n!==1&&n!==9&&p===0&&window.QBAS)?`<div class="is-ar2" style="text-align:center">${eh(window.QBAS[0])}</div>`:"";
   const verses=[];for(let i=a;i<b;i++)verses.push(`<div class="is-ar2">${eh(AR[i])} ﴿${AI(i+1)}﴾</div>${LANG==="ar"?"":`<p class="is-en">${i+1}. ${eh(d[1][i])}</p>`}`);
   wrap(`<h2>📜 ${LANG==="ar"?"سورة "+eh(m[1]):n+". "+eh(m[2])+" — "+eh(m[3])}</h2><div class="is-bar"><i style="width:${Math.round(100*(p+1)/pages)}%"></i></div><p class="center is-s">${T_("Page","صفحة")} ${LANG==="ar"?AI(p+1)+" / "+AI(pages):(p+1)+" / "+pages} · ${T_("verses","الآيات")} ${LANG==="ar"?AI(a+1)+"–"+AI(b):(a+1)+"–"+b}</p>
+  ${canTTS()?`<div class="center"><button class="btn" onclick="islListen(0)">🔊 ${T_("Listen to this page","استمع لهذه الصفحة")}</button><button class="btn green" onclick="islListen(1)">▶ ${T_("Listen to the whole surah","استمع للسورة كاملة")}</button><button class="btn red" onclick="islStopL()">⏹ ${T_("Stop","إيقاف")}</button></div><p id="islmsg" class="center is-s"></p>`:""}
   ${bas}${verses.join("")}${CREDIT()}
   <div class="center">${p>0?`<button class="btn" onclick="islRead(${n},${p-1})">${T_("⬅ Previous","السابق ➡")}</button>`:""}${!last?`<button class="btn green" onclick="islRead(${n},${p+1})">${T_("Next ➡","التالي ⬅")}</button>`:`<button class="btn green" onclick="islDone(${n})">✔ ${T_("I finished this surah","أنهيت هذه السورة")}</button>`}</div>
   <div class="center"><button class="btn red" onclick="islSur()">✖ ${T_("Close","إغلاق")}</button></div>`);
   window.scrollTo(0,0);
+  if(TS.auto)setTimeout(speak,300);
 }
 window.islSur=function(q){sur(q)};
 window.islRead=function(n,p){read(n|0,p|0)};
