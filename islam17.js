@@ -102,7 +102,7 @@ async function sur(q){
   wrap(`<h2>📜 ${T_("All 114 Surahs","سور القرآن الكريم (١١٤)")}</h2><p class="center is-s">${rdCount()} / 114 ✔</p>
   <input id="islq" class="is-in" placeholder="${T_("Search: name or number","ابحث: اسم السورة أو رقمها")}" value="${eh(q)}" onkeydown="if(event.key==='Enter')islSur(this.value)">
   <div class="center"><button class="btn" onclick="islSur(document.getElementById('islq').value)">🔍 ${T_("Search","بحث")}</button></div>
-  ${list.map(m=>`<button class="is-card" onclick="islRead(${m[0]},0)"><span class="is-ic" style="font-size:1.2rem;min-width:2.2em;text-align:center">${LANG==="ar"?AI(m[0]):m[0]}</span><span class="is-nm">${eh(m[1])}${LANG==="ar"?"":" · "+eh(m[2])}<br><span class="is-s">${LANG==="ar"?AI(m[5])+" آية · "+(m[4]==="M"?"مكية":"مدنية"):eh(m[3])+" · "+m[5]+" verses · "+(m[4]==="M"?"Meccan":"Medinan")}</span></span><span>${rd(m[0])?"✔":"›"}</span></button>`).join("")||`<div class="is-box center">${T_("Nothing found.","لا توجد نتيجة.")}</div>`}
+  ${list.map(m=>`<button class="is-card" onclick="islRead(${m[0]},0)"><span class="is-ic" style="font-size:1.2rem;min-width:2.2em;text-align:center">${LANG==="ar"?AI(m[0]):m[0]}</span><span class="is-nm">${eh(m[1])}${LANG==="ar"?"":" · "+eh(m[2])}<br><span class="is-s">${LANG==="ar"?AI(m[5])+" آية · "+(m[4]==="M"?"مكية":"مدنية"):eh(m[3])+" · "+m[5]+" verses · "+(m[4]==="M"?"Meccan":"Medinan")}</span></span><span class="btn green" style="margin:0;white-space:nowrap">${rd(m[0])?"✔ ":""}📖 ${T_("Read","اقرأ")}</span></button>`).join("")||`<div class="is-box center">${T_("Nothing found.","لا توجد نتيجة.")}</div>`}
   ${CREDIT()}<div class="center"><button class="btn" onclick="islHome()">${T_("⬅ Back","رجوع ➡")}</button></div>`);
 }
 const PG=5;
@@ -126,7 +126,7 @@ window.islDone=function(n){
   n=n|0;if(n<1||n>114)return;
   if(!own()){const e=isl();let r=typeof e.r==="string"?e.r:"";r=r.padEnd(114,"0");
     if(r[n-1]!=="1"){r=r.slice(0,n-1)+"1"+r.slice(n);e.r=r;S.gems+=1;S.points+=10;try{save()}catch(x){}
-      wrap(`<h2>🎉</h2><div class="is-box center">${T_("Masha Allah! You finished a surah!","ما شاء الله! أنهيت سورة!")}<p><b>🎁 +1 💎 · +10 ⭐</b></p></div><div class="center"><button class="btn green" onclick="islSur()">${T_("Continue ➡","متابعة ⬅")}</button></div>`);return}}
+      wrap(`<h2>🎉</h2><div class="is-box center">${T_("Masha Allah! You finished a surah!","ما شاء الله! أنهيت سورة!")}<p><b>🎁 +1 💎 · +10 ⭐</b></p></div><div class="center">${n<114?`<button class="btn green" onclick="islRead(${n+1},0)">📖 ${T_("Read the next surah","اقرأ السورة التالية")} ➡</button>`:""}<button class="btn" onclick="islRead(${n},0)">🔁 ${T_("Read again","اقرأ مرة أخرى")}</button><button class="btn alt" onclick="islSur()">${T_("All surahs","كل السور")}</button></div>`);return}}
   sur();
 };
 window.islOpen=function(){try{EDU.h.stopAll()}catch(e){}home()};
