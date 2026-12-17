@@ -516,7 +516,8 @@ try{
 if(!document.querySelector(".secs,.worlds"))return;
 const h=document.querySelector(".hud");
 if(h&&!document.getElementById("subbtn"))h.insertAdjacentHTML("afterend",`<div class="center" id="subbtn"><button class="btn alt" onclick="subjectsHome()">${T("⬅ Subjects","المواد ➡")}</button></div>`);
-const lg=document.querySelector(".logo");if(lg)lg.textContent=T("🔢 MATH WORLD","🔢 عالم الرياضيات");
+const lg=document.querySelector(".logo");if(lg)lg.textContent=T("WORLD OF EDUCATION","عالم التعليم");
+document.querySelectorAll("#app .sub").forEach(e=>{if(/MATH WORLD 1\.\d/.test(e.innerHTML))e.innerHTML=e.innerHTML.replace(/MATH WORLD 1\.\d[^<]*/,T("WORLD OF EDUCATION 1.0 · 🔢 Math","عالم التعليم 1.0 · 🔢 الرياضيات"))});
 }catch(e){}
 }
 window.home=function(){
