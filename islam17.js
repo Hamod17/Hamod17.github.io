@@ -32,7 +32,7 @@ st.textContent=`.is{max-width:760px;margin:0 auto}.is h1,.is h2{text-align:cente
 .is-in{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:2px solid #ffffff40;background:#ffffff18;color:inherit;font:inherit;margin:6px 0}
 .is-cr{font-size:.8rem;opacity:.8;text-align:center;margin:10px 0}
 .is .btn{margin:4px}
-.w.on{color:#ff2d2d!important;text-shadow:0 0 8px #ff2d2d88}`;
+.c.on{color:#ff2d2d!important;text-shadow:0 0 8px #ff2d2d88}`;
 document.head.appendChild(st);
 function wrap(h){app.innerHTML=`${hud()}<div class="is">${h}</div>`}
 function home(){
@@ -109,20 +109,23 @@ async function sur(q){
 const TS={on:false,auto:false,id:0,au:null,mode:"ar"};
 const RB="https://cdn.islamic.network/quran/audio/128/ar.alafasy/";
 const canTTS=()=>"speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
-const ww=t=>String(t).split(" ").map(w=>/[\u0621-\u064A\u0671-\u06D3A-Za-z0-9]/.test(w)?`<span class="w">${eh(w)}</span>`:eh(w)).join(" ");
-function clr(){document.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on"))}
-function hl(id,i){clr();const el=document.getElementById(id);if(!el)return;const s=el.querySelectorAll(".w")[i];if(s)s.classList.add("on")}
+const CL=x=>{const o=[];for(const ch of x){if(/\p{M}/u.test(ch)&&o.length)o[o.length-1]+=ch;else o.push(ch)}return o};
+const ww=t=>String(t).split(" ").map((w,i)=>/[\u0621-\u064A\u0671-\u06D3A-Za-z0-9]/.test(w)?`<span class="w" data-t="${i}">${CL(w).map(c=>`<span class="c">${eh(c)}</span>`).join("")}</span>`:eh(w)).join(" ");
+function clr(){document.querySelectorAll(".c.on").forEach(x=>x.classList.remove("on"))}
+function hl(id,i,f,tok){const el=document.getElementById(id);if(!el)return;const w=tok?el.querySelector('.w[data-t="'+i+'"]'):el.querySelectorAll(".w")[i];if(!w)return;const cs=w.querySelectorAll(".c");if(!cs.length)return;const t=cs[Math.min(cs.length-1,Math.floor(Math.max(0,Math.min(.999,f||0))*cs.length))];if(document.querySelector(".c.on")===t)return;clr();t.classList.add("on")}
 function hlEnd(){try{TS.cx&&TS.cx()}catch(e){}TS.cx=null;clr()}
 function offs(t){const o=[];let p=0;for(const w of t.split(" ")){o.push(p);p+=w.length+1}return o}
 function track(id,text,lang,rate,box){
   const ws=text.split(" "),per=ws.map(w=>(lang==="ar"?w.length*115+220:w.length*68+140)/rate);
-  let i=0,tm=null;
-  (function step(){if(box.b||i>=ws.length)return;hl(id,i);tm=setTimeout(()=>{i++;step()},per[i])})();
-  return()=>clearTimeout(tm)
+  let tm=null,gen=0;
+  function run(i){clearTimeout(tm);if(i>=ws.length)return;const g=++gen,t0=performance.now(),d=per[i]||300;
+    (function f(){if(g!==gen)return;const p=(performance.now()-t0)/d;hl(id,i,Math.min(p,.999),true);if(p<1)tm=setTimeout(f,35);else if(!box.b)run(i+1)})()}
+  box.run=run;run(0);
+  return()=>{gen++;clearTimeout(tm)}
 }
 function trackAu(id,text,au){
   const w=text.split(" ").map(x=>x.length+1),tot=w.reduce((a,b)=>a+b,0);
-  const iv=setInterval(()=>{const d=au.duration;if(!d||!isFinite(d))return;const f=au.currentTime/d*tot;let a=0,k=0;for(;k<w.length-1;k++){a+=w[k];if(f<a)break}hl(id,k)},70);
+  const iv=setInterval(()=>{const d=au.duration;if(!d||!isFinite(d))return;const f=au.currentTime/d*tot;let a=0,k=0;for(;k<w.length-1;k++){if(f<a+w[k])break;a+=w[k]}hl(id,k,(f-a)/w[k],true)},50);
   return()=>clearInterval(iv)
 }
 const SG={},SP={};
@@ -133,7 +136,7 @@ function segLoad(n,v){
 }
 function trackSeg(id,sg,au){
   let raf=0,on=true,last=-1;
-  const f=()=>{if(!on)return;const ms=au.currentTime*1000;let w=-1;for(const g of sg){if(g[2]<=ms+15)w=g[0];else break}if(w!==last&&w>=0){last=w;hl(id,w)}raf=requestAnimationFrame(f)};
+  const f=()=>{if(!on)return;const ms=au.currentTime*1000;let q=null;for(const g of sg){if(g[2]<=ms+15)q=g;else break}if(q)hl(id,q[0],(ms-q[2])/Math.max(1,q[3]-q[2]));raf=requestAnimationFrame(f)};
   raf=requestAnimationFrame(f);
   return()=>{on=false;cancelAnimationFrame(raf)}
 }
@@ -173,7 +176,7 @@ function speak(){
     const u=new SpeechSynthesisUtterance(it.t);u.lang=it.l==="ar"?"ar-SA":"en-US";
     const v=pickV(it.l);if(v)u.voice=v;const rate=u.rate=it.l==="ar"?0.8:0.95;
     const box={b:false},of=offs(it.t);
-    u.onboundary=e=>{if(!TS.on||my!==TS.id)return;if(e.name&&e.name!=="word")return;box.b=true;let w=0;for(let q=0;q<of.length;q++){if(of[q]<=e.charIndex)w=q}hl(it.id,w)};
+    u.onboundary=e=>{if(!TS.on||my!==TS.id)return;if(e.name&&e.name!=="word")return;box.b=true;let w=0;for(let q=0;q<of.length;q++){if(of[q]<=e.charIndex)w=q}box.run(w)};
     TS.cx=track(it.id,it.t,it.l,rate,box);
     u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);
   }
