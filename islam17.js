@@ -105,29 +105,36 @@ async function sur(q){
   ${list.map(m=>`<button class="is-card" onclick="islRead(${m[0]},0)"><span class="is-ic" style="font-size:1.2rem;min-width:2.2em;text-align:center">${LANG==="ar"?AI(m[0]):m[0]}</span><span class="is-nm">${eh(m[1])}${LANG==="ar"?"":" · "+eh(m[2])}<br><span class="is-s">${LANG==="ar"?AI(m[5])+" آية · "+(m[4]==="M"?"مكية":"مدنية"):eh(m[3])+" · "+m[5]+" verses · "+(m[4]==="M"?"Meccan":"Medinan")}</span></span><span class="btn green" style="margin:0;white-space:nowrap">${rd(m[0])?"✔ ":""}📖 ${T_("Read","اقرأ")}</span></button>`).join("")||`<div class="is-box center">${T_("Nothing found.","لا توجد نتيجة.")}</div>`}
   ${CREDIT()}<div class="center"><button class="btn" onclick="islHome()">${T_("⬅ Back","رجوع ➡")}</button></div>`);
 }
-const TS={on:false,auto:false,id:0};
+const TS={on:false,auto:false,id:0,au:null};
+const RB="https://cdn.islamic.network/quran/audio/128/ar.alafasy/";
 const canTTS=()=>"speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
-function stopL(){TS.on=false;TS.auto=false;TS.id++;try{speechSynthesis.cancel()}catch(e){}const b=document.getElementById("islmsg");if(b)b.textContent=""}
+function stopL(){TS.on=false;TS.auto=false;TS.id++;try{speechSynthesis.cancel()}catch(e){}try{if(TS.au){TS.au.onended=TS.au.onerror=null;TS.au.pause();TS.au=null}}catch(e){}const b=document.getElementById("islmsg");if(b)b.textContent=""}
 let VC=[];
 function loadV(){try{VC=speechSynthesis.getVoices()||[]}catch(e){}}
 if(canTTS()){loadV();try{speechSynthesis.addEventListener("voiceschanged",loadV)}catch(e){}}
 function pickV(l){loadV();const f=x=>String(x.lang).toLowerCase().replace("_","-");let v=VC.filter(x=>f(x).startsWith(l));if(l==="ar"){v=v.concat(VC.filter(x=>/arab|عرب/i.test(x.name)&&!v.includes(x)));v.sort((a,b)=>(f(b)==="ar-sa")-(f(a)==="ar-sa"))}return v[0]||null}
-const noAr=()=>{loadV();return VC.length>0&&!pickV("ar")}
+const noAr=()=>{loadV();return !pickV("ar")}
 function arOf(n){const AR=window.QD[n][0].slice();if(n!==1&&n!==9){const w=AR[0].split(" ");if(w.length>4)AR[0]=w.slice(4).join(" ")}return AR}
 function speak(){
   if(!V||V.mode!=="read"||!canTTS())return;
   const n=V.n,p=V.p,d=window.QD[n],AR=arOf(n),a=p*5,b=Math.min(AR.length,a+5),last=b>=AR.length,items=[];
-  if(n!==1&&n!==9&&p===0&&window.QBAS)items.push({t:window.QBAS[0],l:"ar"});
-  for(let i=a;i<b;i++){items.push({t:AR[i],l:"ar"});if(LANG!=="ar")items.push({t:d[1][i],l:"en"})}
+  let base=0;for(const m of window.QMETA){if(m[0]>=n)break;base+=m[5]}
+  if(n!==1&&n!==9&&p===0&&window.QBAS)items.push({t:window.QBAS[0],l:"ar",g:1});
+  for(let i=a;i<b;i++){items.push({t:AR[i],l:"ar",g:base+i+1});if(LANG!=="ar")items.push({t:d[1][i],l:"en"})}
   const my=++TS.id;TS.on=true;let k=0;
   const msg=document.getElementById("islmsg");
-  if(msg)msg.textContent=!noAr()?"":T_("No Arabic voice was found on this device, so only the English can be spoken.","لم يتم العثور على صوت عربي في هذا الجهاز.");
+  if(msg)msg.textContent=!noAr()?"":T_("This device has no Arabic voice, so the Arabic is played as a recitation by Sheikh Mishary Alafasy.","لا يوجد صوت عربي في هذا الجهاز، لذلك تُسمع التلاوة بصوت الشيخ مشاري العفاسي.");
   try{speechSynthesis.cancel()}catch(e){}
   function next(){
     if(!TS.on||my!==TS.id)return;
     if(k>=items.length){if(TS.auto&&!last){window.islRead(n,p+1);return}TS.on=false;TS.auto=false;return}
     const it=items[k++];
-    if(it.l==="ar"&&noAr()&&LANG!=="ar"){next();return}
+    if(it.l==="ar"&&noAr()){
+      const au=new Audio(RB+it.g+".mp3");TS.au=au;
+      au.onended=()=>{TS.au=null;next()};au.onerror=()=>{TS.au=null;next()};
+      const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{TS.au=null;next()});
+      return;
+    }
     const u=new SpeechSynthesisUtterance(it.t);u.lang=it.l==="ar"?"ar-SA":"en-US";
     const v=pickV(it.l);if(v)u.voice=v;u.rate=it.l==="ar"?0.8:0.95;
     u.onend=next;u.onerror=next;speechSynthesis.speak(u);
