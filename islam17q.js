@@ -1,0 +1,45 @@
+(function(){var PBUH=" ﷺ";(window.ISLD=window.ISLD||[]).push({id:"q",ic:"📖",t:"The Quran|القرآن الكريم",topics:[
+ {id:"q0",ic:"📖",t:"What is the Quran?|ما هو القرآن؟",s:[
+  "The Quran is the book of Allah. Muslims believe it is the words of Allah, sent down to Prophet Muhammad"+PBUH+".|القرآن الكريم هو كتاب الله. يؤمن المسلمون أنه كلام الله، أُنزل على النبي محمد"+PBUH+".",
+  "The angel Jibreel (Gabriel) brought the Quran to the Prophet"+PBUH+" little by little over about 23 years.|نزل جبريل عليه السلام بالقرآن على النبي"+PBUH+" شيئاً فشيئاً خلال نحو ثلاث وعشرين سنة.",
+  "The first word that came down was “Iqra” — “Read!” in the Cave of Hira. It began in the month of Ramadan.|أول ما نزل كلمة «اقرأ» في غار حراء، وكان ذلك في شهر رمضان.",
+  "The Quran has 114 surahs (chapters). The first is Al-Fatiha and the last is An-Nas. The longest is Al-Baqarah.|في القرآن ١١٤ سورة. أولها الفاتحة وآخرها الناس، وأطولها البقرة.",
+  "It was written down and also memorised by many people. Someone who memorises all of it is called a hafiz.|كُتب القرآن وحفظه كثير من الناس. ومن حفظه كله يسمى حافظاً."],
+  q:[["How many surahs are in the Quran?|كم عدد سور القرآن؟","114|١١٤","30|٣٠","99|٩٩","200|٢٠٠",0],
+     ["Which angel brought the Quran?|أي ملك نزل بالقرآن؟","Jibreel|جبريل","Mikail|ميكائيل","Israfil|إسرافيل","Malik|مالك",0],
+     ["What was the first word revealed?|ما أول كلمة نزلت؟","Iqra (Read)|اقرأ","Qul (Say)|قل","Bismillah|بسم الله","Alhamdulillah|الحمد لله",0],
+     ["Which surah is the first in the Quran?|ما أول سورة في القرآن؟","Al-Fatiha|الفاتحة","Al-Baqarah|البقرة","An-Nas|الناس","Al-Ikhlas|الإخلاص",0]]},
+ {id:"q1",ic:"🌟",t:"Surah Al-Fatiha|سورة الفاتحة",s:[
+  "Al-Fatiha means “The Opening”. It has 7 verses and Muslims read it in every rak'ah of the prayer.|الفاتحة معناها «الافتتاح». فيها سبع آيات، ويقرؤها المسلمون في كل ركعة من الصلاة.",
+  ["V","بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ\nالرَّحْمَٰنِ الرَّحِيمِ\nمَالِكِ يَوْمِ الدِّينِ","In the name of Allah, the Most Kind, the Most Merciful. All praise is for Allah, Lord of all the worlds. The Most Kind, the Most Merciful. Master of the Day of Judgement.|بسم الله الرحمن الرحيم. الثناء كله لله رب العالمين. الرحمن الرحيم. مالك يوم القيامة."],
+  ["V","إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ\nاهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ\nصِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ","You alone we worship and You alone we ask for help. Guide us to the straight path — the path of those You blessed, not of those who earned anger, nor of those who lost their way.|إياك وحدك نعبد وإياك وحدك نستعين. دلّنا على الطريق المستقيم، طريق الذين أنعمت عليهم، لا المغضوب عليهم ولا الضالين."],
+  "Al-Fatiha is a prayer: first we praise Allah, then we ask Him to guide us.|الفاتحة دعاء: نحمد الله أولاً ثم نسأله أن يهدينا."],
+  q:[["How many verses does Al-Fatiha have?|كم آية في الفاتحة؟","7|٧","4|٤","10|١٠","3|٣",0],
+     ["What does “Al-Fatiha” mean?|ماذا تعني «الفاتحة»؟","The Opening|الافتتاح","The Cow|البقرة","The Time|العصر","The People|الناس",0],
+     ["In Al-Fatiha we ask Allah to…|في الفاتحة نسأل الله أن…","Guide us|يهدينا","Make us rich|يغنينا","Give us toys|يعطينا ألعاباً","Make us fast|يجعلنا سريعين",0],
+     ["When do Muslims read Al-Fatiha?|متى يقرأ المسلمون الفاتحة؟","In every prayer rak'ah|في كل ركعة من الصلاة","Only on Fridays|يوم الجمعة فقط","Only in Ramadan|في رمضان فقط","Never|أبداً",0]]},
+ {id:"q2",ic:"1️⃣",t:"Surah Al-Ikhlas|سورة الإخلاص",s:[
+  "Al-Ikhlas has 4 short verses. It tells us who Allah is.|في سورة الإخلاص أربع آيات قصيرة. تعرّفنا بالله تعالى.",
+  ["V","قُلْ هُوَ اللَّهُ أَحَدٌ\nاللَّهُ الصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ","Say: He is Allah, the One. Allah, the One everyone needs. He has no children and no parents. And nobody is like Him.|قل: هو الله واحد. الله الذي يحتاجه كل أحد. لم يكن له ولد ولا والد. ولا أحد يشبهه."],
+  "The Prophet"+PBUH+" said that reading Al-Ikhlas is like reading a third of the Quran, because it teaches about Allah being One.|قال النبي"+PBUH+" إن قراءتها تعدل ثلث القرآن، لأنها تعلّمنا أن الله واحد.",
+  "“As-Samad” means the One that everyone needs, while He needs nobody.|«الصمد» هو الذي يحتاجه الجميع وهو لا يحتاج أحداً."],
+  q:[["How many verses are in Al-Ikhlas?|كم آية في الإخلاص؟","4|٤","7|٧","3|٣","6|٦",0],
+     ["Al-Ikhlas teaches us that Allah is…|تعلّمنا الإخلاص أن الله…","One|واحد","Two|اثنان","Many|كثيرون","A child|ولد",0],
+     ["“As-Samad” means…|معنى «الصمد»…","The one everyone needs|الذي يحتاجه الجميع","The tall one|الطويل","The one who sleeps|الذي ينام","The newest|الأحدث",0]]},
+ {id:"q3",ic:"🛡️",t:"Surah Al-Falaq and An-Nas|سورتا الفلق والناس",s:[
+  "These two surahs are for asking Allah to protect us. We read them especially in the morning, evening and before sleep.|هاتان السورتان نطلب فيهما حماية الله لنا. نقرؤهما خاصة في الصباح والمساء وقبل النوم.",
+  ["V","قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ\nمِنْ شَرِّ مَا خَلَقَ\nوَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ\nوَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ\nوَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ","Say: I ask the Lord of the daybreak to protect me from the harm of what He created, from the harm of the dark night when it comes, from those who blow on knots, and from the jealous person when they are jealous.|قل: ألجأ إلى رب الصبح ليحميني من شر ما خلق، ومن شر الليل إذا اشتد ظلامه، ومن شر السحرة، ومن شر الحاسد إذا حسد."],
+  ["V","قُلْ أَعُوذُ بِرَبِّ النَّاسِ\nمَلِكِ النَّاسِ\nإِلَٰهِ النَّاسِ\nمِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ\nالَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ\nمِنَ الْجِنَّةِ وَالنَّاسِ","Say: I ask the Lord of people, the King of people, the God of people, to protect me from the whisperer who hides, who whispers in people's hearts, from among jinn and people.|قل: ألجأ إلى رب الناس، ملك الناس، إله الناس، ليحميني من شر الشيطان الذي يوسوس ويختفي، الذي يوسوس في صدور الناس، من الجن والناس."],
+  "An-Nas is the very last surah in the Quran.|سورة الناس هي آخر سورة في القرآن."],
+  q:[["Which surah is the last in the Quran?|ما آخر سورة في القرآن؟","An-Nas|الناس","Al-Falaq|الفلق","Al-Ikhlas|الإخلاص","Al-Asr|العصر",0],
+     ["Why do we read Al-Falaq and An-Nas?|لماذا نقرأ الفلق والناس؟","To ask Allah for protection|لنطلب حماية الله","To play|لنلعب","To count|لنعدّ","For fun|للتسلية",0],
+     ["“Falaq” means…|معنى «الفلق»…","Daybreak|الصبح","Night|الليل","Water|الماء","Mountain|الجبل",0]]},
+ {id:"q4",ic:"⏳",t:"Surah Al-Kawthar and Al-Asr|سورتا الكوثر والعصر",s:[
+  "Al-Kawthar is the shortest surah in the Quran. It has only 3 verses.|الكوثر أقصر سورة في القرآن، وفيها ثلاث آيات فقط.",
+  ["V","إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ\nفَصَلِّ لِرَبِّكَ وَانْحَرْ\nإِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ","We have given you abundant good. So pray to your Lord and give the sacrifice. Truly the one who hates you is the one cut off.|إنا أعطيناك الخير الكثير. فصلّ لربك وانحر. إن مبغضك هو المقطوع."],
+  ["V","وَالْعَصْرِ\nإِنَّ الْإِنسَانَ لَفِي خُسْرٍ\nإِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ","By time! People are in loss — except those who believe, do good deeds, remind each other of the truth, and remind each other to be patient.|أقسم بالزمن! إن الإنسان لفي خسارة، إلا الذين آمنوا وعملوا الصالحات وأوصى بعضهم بعضاً بالحق وبالصبر."],
+  "Al-Asr gives four ways to win: believe, do good, speak the truth, be patient.|تعطينا العصر أربعة أسباب للنجاح: الإيمان، والعمل الصالح، والحق، والصبر."],
+  q:[["Which is the shortest surah?|ما أقصر سورة؟","Al-Kawthar|الكوثر","Al-Baqarah|البقرة","Al-Fatiha|الفاتحة","Yusuf|يوسف",0],
+     ["How many verses are in Al-Kawthar?|كم آية في الكوثر؟","3|٣","5|٥","7|٧","10|١٠",0],
+     ["Which is NOT one of the four things in Al-Asr?|أيها ليس من الأربعة في العصر؟","Being rich|الغنى","Patience|الصبر","Truth|الحق","Good deeds|العمل الصالح",0]]}
+]});})();
