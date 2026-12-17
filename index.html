@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b1464">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Math World">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MATH WORLD 1.1</title>
@@ -1047,5 +1053,6 @@ boot();
 <script src="sections12.js"></script>
 <script src="learn12.js"></script>
 <script src="learnb12.js"></script>
+<script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>
