@@ -10,7 +10,10 @@ const pick=(s,i)=>{const p=String(s).split("|");return(LANG==="ar"?(p[1]||p[0]):
 const T_=(a,b)=>LANG==="ar"?b:a;
 const E=()=>EDU.h.ed();
 function isl(){const e=E();if(!e.isl||typeof e.isl!=="object")e.isl={};if(!e.isl.d||typeof e.isl.d!=="object")e.isl.d={};return e.isl}
-const best=id=>{const e=E();return e.isl&&e.isl.d&&e.isl.d[id]||0};
+const own=()=>{try{return !!isOwner()}catch(e){return false}};
+const best=id=>{if(own())return 100;const e=E();return e.isl&&e.isl.d&&e.isl.d[id]||0};
+const rd=n=>{if(own())return true;const e=E();return !!(e.isl&&typeof e.isl.r==="string"&&e.isl.r[n-1]==="1")};
+const rdCount=()=>own()?114:((E().isl&&typeof E().isl.r==="string")?E().isl.r.split("1").length-1:0);
 const find=id=>{for(const s of D)for(const t of s.topics)if(t.id===id)return t;return null};
 const secOf=id=>D.find(s=>s.topics.some(t=>t.id===id));
 const eh=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -24,6 +27,10 @@ st.textContent=`.is{max-width:760px;margin:0 auto}.is h1,.is h2{text-align:cente
 .is-bar{height:10px;background:#ffffff30;border-radius:6px;overflow:hidden;margin:8px 0}.is-bar i{display:block;height:100%;background:var(--gold)}
 .is-opt{display:block;width:100%;text-align:start;margin:6px 0;padding:12px;border-radius:12px;border:2px solid #ffffff40;background:#ffffff18;color:inherit;font:inherit;font-size:1.05rem;cursor:pointer}
 .is-opt.ok{background:#1fa05a;border-color:#7dffb0}.is-opt.no{background:#b3392f;border-color:#ff9a90}
+.is-ar2{font-family:"Amiri","Scheherazade New","Traditional Arabic",serif;font-size:1.7rem;line-height:2.2;direction:rtl;text-align:right;background:#ffffff1f;border-radius:14px;padding:10px 14px;margin:8px 0}
+.is-en{font-size:1.02rem;line-height:1.55;opacity:.95;margin:0 0 6px;padding:0 6px}
+.is-in{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:2px solid #ffffff40;background:#ffffff18;color:inherit;font:inherit;margin:6px 0}
+.is-cr{font-size:.8rem;opacity:.8;text-align:center;margin:10px 0}
 .is .btn{margin:4px}`;
 document.head.appendChild(st);
 function wrap(h){app.innerHTML=`${hud()}<div class="is">${h}</div>`}
@@ -33,6 +40,7 @@ function home(){
   wrap(`<h1>☪️ ${T_("Islam","الإسلام")}</h1><p class="center is-s">${T_("Learn the Quran, the stories of the prophets and the basics of Islam. Finish a quiz with 75% or more to earn rewards.","تعلّم القرآن وقصص الأنبياء وأساسيات الإسلام. أنهِ الاختبار بنسبة ٧٥٪ أو أكثر لتحصل على مكافآت.")}</p>
   <div class="is-bar"><i style="width:${Math.round(100*dn/tot)}%"></i></div><p class="center is-s">${dn} / ${tot} ✔</p>
   ${D.map(s=>{const d=s.topics.filter(t=>best(t.id)>=75).length;return`<button class="is-card" onclick="islSec('${s.id}')"><span class="is-ic">${s.ic}</span><span class="is-nm">${eh(pick(s.t))}<br><span class="is-s">${d} / ${s.topics.length} ✔</span></span><span>›</span></button>`}).join("")}
+  <button class="is-card" onclick="islSur()"><span class="is-ic">📜</span><span class="is-nm">${T_("All 114 Surahs of the Quran","سور القرآن الكريم كلها (١١٤)")}<br><span class="is-s">${rdCount()} / 114 ✔</span></span><span>›</span></button>
   <div class="is-box is-s">🛡️ ${T_("These lessons are written for children. Ask a parent or teacher if you want to learn more.","هذه الدروس مكتوبة للأطفال. اسأل والديك أو معلمك إن أردت معرفة المزيد.")}</div>
   <div class="center"><button class="btn" onclick="islClose()">${T_("⬅ Back","رجوع ➡")}</button></div>`);
 }
@@ -72,6 +80,55 @@ function end(){
   <div class="center"><button class="btn" onclick="islTopic('${V.id}')">${T_("🔁 Again","🔁 من جديد")}</button>${nx&&p>=75?`<button class="btn green" onclick="islTopic('${nx.id}')">${T_("Next lesson ➡","الدرس التالي ⬅")}</button>`:""}<button class="btn alt" onclick="islSec('${secOf(V.id).id}')">${T_("⬅ Back","رجوع ➡")}</button></div>`);
   V.mode="end";
 }
+const AI=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const QB="https://cdn.jsdelivr.net/gh/risan/quran-json@6523a9ad3b73bb7e8cb3a9cdf0ea774b8bab3123/data/";
+let QP=null;
+function ensureQ(){
+  if(window.QMETA&&window.QD)return Promise.resolve();
+  if(!QP)QP=Promise.all(["tanzil/chapters.json","tanzil/simple.json","extra/english_itani.json"].map(f=>fetch(QB+f).then(r=>{if(!r.ok)throw new Error(f);return r.json()}))).then(([c,a,e])=>{
+    const D={};for(let n=1;n<=114;n++){D[n]=[a[n].map(v=>v.text),e[n].map(v=>v.text)]}
+    window.QMETA=c.chapters.map(x=>[x.id,x.name,x.transliteration,x.translation,x.type==="meccan"?"M":"D",x.total_verses,0]);
+    window.QBAS=[a[1][0].text,e[1][0].text];window.QD=D;
+  }).catch(err=>{QP=null;throw err});
+  return QP;
+}
+function qfail(){wrap(`<h2>📜</h2><div class="is-box center">${T_("Could not load the Quran text. Please check your internet and try again.","تعذّر تحميل نص القرآن. تأكد من الإنترنت وحاول مرة أخرى.")}</div><div class="center"><button class="btn" onclick="islHome()">${T_("⬅ Back","رجوع ➡")}</button></div>`)}
+const CREDIT=()=>`<div class="is-cr">${T_("Arabic text: Tanzil Quran Text (tanzil.net), CC BY 3.0. English: Translation by Talal Itani, ClearQuran.com. Please ask a parent or teacher to help you read and learn the Quran.","النص العربي: مشروع تنزيل (tanzil.net). الترجمة الإنجليزية: Talal Itani, ClearQuran.com. اطلب من والديك أو معلمك مساعدتك في قراءة القرآن وتعلّمه.")}</div>`;
+async function sur(q){
+  V={mode:"sur"};
+  try{await ensureQ()}catch(e){return qfail()}
+  const M=window.QMETA||[];q=String(q||"").trim().toLowerCase();
+  const list=M.filter(m=>!q||String(m[0])===q||m[1].includes(q)||m[2].toLowerCase().includes(q)||m[3].toLowerCase().includes(q));
+  wrap(`<h2>📜 ${T_("All 114 Surahs","سور القرآن الكريم (١١٤)")}</h2><p class="center is-s">${rdCount()} / 114 ✔</p>
+  <input id="islq" class="is-in" placeholder="${T_("Search: name or number","ابحث: اسم السورة أو رقمها")}" value="${eh(q)}" onkeydown="if(event.key==='Enter')islSur(this.value)">
+  <div class="center"><button class="btn" onclick="islSur(document.getElementById('islq').value)">🔍 ${T_("Search","بحث")}</button></div>
+  ${list.map(m=>`<button class="is-card" onclick="islRead(${m[0]},0)"><span class="is-ic" style="font-size:1.2rem;min-width:2.2em;text-align:center">${LANG==="ar"?AI(m[0]):m[0]}</span><span class="is-nm">${eh(m[1])}${LANG==="ar"?"":" · "+eh(m[2])}<br><span class="is-s">${LANG==="ar"?AI(m[5])+" آية · "+(m[4]==="M"?"مكية":"مدنية"):eh(m[3])+" · "+m[5]+" verses · "+(m[4]==="M"?"Meccan":"Medinan")}</span></span><span>${rd(m[0])?"✔":"›"}</span></button>`).join("")||`<div class="is-box center">${T_("Nothing found.","لا توجد نتيجة.")}</div>`}
+  ${CREDIT()}<div class="center"><button class="btn" onclick="islHome()">${T_("⬅ Back","رجوع ➡")}</button></div>`);
+}
+const PG=5;
+async function read(n,p){
+  try{await ensureQ();if(!window.QMETA.find(x=>x[0]===n))return sur()}catch(e){return qfail()}
+  const m=window.QMETA.find(x=>x[0]===n),d=window.QD&&window.QD[n];if(!d)return qfail();
+  const AR=d[0].slice();if(n!==1&&n!==9){const w=AR[0].split(" ");if(w.length>4)AR[0]=w.slice(4).join(" ")}
+  const pages=Math.ceil(AR.length/PG);p=Math.max(0,Math.min(pages-1,p|0));V={mode:"read",n,p};
+  const a=p*PG,b=Math.min(AR.length,a+PG),last=p===pages-1;
+  const bas=(n!==1&&n!==9&&p===0&&window.QBAS)?`<div class="is-ar2" style="text-align:center">${eh(window.QBAS[0])}</div>`:"";
+  const verses=[];for(let i=a;i<b;i++)verses.push(`<div class="is-ar2">${eh(AR[i])} ﴿${AI(i+1)}﴾</div>${LANG==="ar"?"":`<p class="is-en">${i+1}. ${eh(d[1][i])}</p>`}`);
+  wrap(`<h2>📜 ${LANG==="ar"?"سورة "+eh(m[1]):n+". "+eh(m[2])+" — "+eh(m[3])}</h2><div class="is-bar"><i style="width:${Math.round(100*(p+1)/pages)}%"></i></div><p class="center is-s">${T_("Page","صفحة")} ${LANG==="ar"?AI(p+1)+" / "+AI(pages):(p+1)+" / "+pages} · ${T_("verses","الآيات")} ${LANG==="ar"?AI(a+1)+"–"+AI(b):(a+1)+"–"+b}</p>
+  ${bas}${verses.join("")}${CREDIT()}
+  <div class="center">${p>0?`<button class="btn" onclick="islRead(${n},${p-1})">${T_("⬅ Previous","السابق ➡")}</button>`:""}${!last?`<button class="btn green" onclick="islRead(${n},${p+1})">${T_("Next ➡","التالي ⬅")}</button>`:`<button class="btn green" onclick="islDone(${n})">✔ ${T_("I finished this surah","أنهيت هذه السورة")}</button>`}</div>
+  <div class="center"><button class="btn red" onclick="islSur()">✖ ${T_("Close","إغلاق")}</button></div>`);
+  window.scrollTo(0,0);
+}
+window.islSur=function(q){sur(q)};
+window.islRead=function(n,p){read(n|0,p|0)};
+window.islDone=function(n){
+  n=n|0;if(n<1||n>114)return;
+  if(!own()){const e=isl();let r=typeof e.r==="string"?e.r:"";r=r.padEnd(114,"0");
+    if(r[n-1]!=="1"){r=r.slice(0,n-1)+"1"+r.slice(n);e.r=r;S.gems+=1;S.points+=10;try{save()}catch(x){}
+      wrap(`<h2>🎉</h2><div class="is-box center">${T_("Masha Allah! You finished a surah!","ما شاء الله! أنهيت سورة!")}<p><b>🎁 +1 💎 · +10 ⭐</b></p></div><div class="center"><button class="btn green" onclick="islSur()">${T_("Continue ➡","متابعة ⬅")}</button></div>`);return}}
+  sur();
+};
 window.islOpen=function(){try{EDU.h.stopAll()}catch(e){}home()};
 window.islHome=home;
 window.islSec=sec;
