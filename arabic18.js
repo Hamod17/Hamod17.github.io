@@ -25,7 +25,7 @@ const TIP={"ع":["Say it from deep in your throat, like a gentle squeeze.","اخ
 const VS=[["ب","b"],["ت","t"],["م","m"],["ن","n"],["ل","l"],["س","s"],["ك","k"],["ر","r"],["د","d"],["ف","f"]];
 const VW=[["َ","a","Fatha — a small line above: the sound 'a'.","الفتحة — خط صغير فوق الحرف: صوت «a»."],["ِ","i","Kasra — a small line below: the sound 'i'.","الكسرة — خط صغير تحت الحرف: صوت «i»."],["ُ","u","Damma — a little و above: the sound 'u'.","الضمة — واو صغيرة فوق الحرف: صوت «u»."],["ْ","","Sukun — a small circle: no vowel, the letter is quiet.","السكون — دائرة صغيرة: الحرف ساكن بلا حركة."]];
 const W=[["بَاب","door","🚪"],["بَيْت","house","🏠"],["شَمْس","sun","☀️"],["قَمَر","moon","🌙"],["كِتَاب","book","📖"],["قَلَم","pen","✏️"],["مَاء","water","💧"],["سَمَكَة","fish","🐟"],["وَرْدَة","rose","🌹"],["جَمَل","camel","🐪"],["فِيل","elephant","🐘"],["تُفَّاحَة","apple","🍎"],["مَوْز","banana","🍌"],["عِنَب","grapes","🍇"],["نَحْلَة","bee","🐝"],["بَطَّة","duck","🦆"],["أَسَد","lion","🦁"],["قِطَّة","cat","🐱"],["كَلْب","dog","🐶"],["شَجَرَة","tree","🌳"],["سَيَّارَة","car","🚗"],["طَائِرَة","plane","✈️"],["مَدْرَسَة","school","🏫"],["هَدِيَّة","gift","🎁"]];
-const DIA=/[ً-ٰٟـ]/g;
+const DIA=/[ً-ٰٟـ]/g;
 const norm=s=>String(s).replace(DIA,"").replace(/[إأآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^ء-ي]/g,"");
 const CL=x=>{const o=[];for(const ch of x){if(/\p{M}/u.test(ch)&&o.length)o[o.length-1]+=ch;else o.push(ch)}return o};
 const base=c=>norm(c).charAt(0);
@@ -60,15 +60,26 @@ const canTTS=()=>"speechSynthesis" in window&&typeof SpeechSynthesisUtterance!==
 let VC=[];function loadV(){try{VC=speechSynthesis.getVoices()||[]}catch(e){}}
 if(canTTS()){loadV();try{speechSynthesis.addEventListener("voiceschanged",loadV)}catch(e){}}
 function arVoice(){loadV();const f=x=>String(x.lang).toLowerCase().replace("_","-");let v=VC.filter(x=>f(x).startsWith("ar"));v=v.concat(VC.filter(x=>/arab|عرب/i.test(x.name)&&!v.includes(x)));v.sort((a,b)=>(f(b)==="ar-sa")-(f(a)==="ar-sa"));return v[0]||null}
-const hasVoice=()=>canTTS()&&!!arVoice();
+const devVoice=()=>canTTS()&&!!arVoice();
+const hasVoice=()=>devVoice()||(typeof Audio!=="undefined"&&navigator.onLine!==false);
+let AU=null;
 let gen=0,tm=null;
 function clr(){document.querySelectorAll(".ac.on").forEach(x=>x.classList.remove("on"))}
-function stopSay(){gen++;clearTimeout(tm);clr();try{speechSynthesis.cancel()}catch(e){}}
+function stopSay(){gen++;clearTimeout(tm);clr();try{speechSynthesis.cancel()}catch(e){}try{if(AU){AU.onended=AU.onerror=AU.onplaying=null;AU.pause();AU=null}}catch(e){}}
 /* speak Arabic text; red letter moves across the letters of element `id` while it is spoken */
 function say(text,id,rate,done){
   stopSay();const g=gen;rate=rate||.7;
   const el=id&&document.getElementById(id),cs=el?[...el.querySelectorAll(".ac")]:[];
-  if(!hasVoice()){const m=document.getElementById("armsg");if(m)m.textContent=T_("This device has no Arabic voice, so I cannot speak. Try Chrome on a phone or computer with Arabic voices.","لا يوجد صوت عربي في هذا الجهاز فلا أستطيع النطق. جرّب متصفح كروم على جهاز فيه أصوات عربية.");if(done)done(false);return false}
+  if(!hasVoice()){const m=document.getElementById("armsg");if(m)m.textContent=T_("There is no Arabic voice and no internet, so I cannot speak. Connect to the internet and try again.","لا يوجد صوت عربي ولا إنترنت فلا أستطيع النطق. اتصل بالإنترنت وحاول مرة أخرى.");if(done)done(false);return false}
+  if(!devVoice()){/* online Arabic voice when the device has none */
+    let fin2=false;const end2=ok=>{if(g!==gen||fin2)return;fin2=true;clearTimeout(tm);clr();if(done)done(ok)};
+    try{const a=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar"+(rate<.65?"&ttsspeed=0.3":"")+"&q="+encodeURIComponent(text));AU=a;let t0=0,ms=1500;
+      const step=()=>{if(g!==gen||fin2)return;const p=Math.min(.999,(performance.now()-t0)/ms);if(cs.length){const k=cs[Math.min(cs.length-1,Math.floor(p*cs.length))];if(!k.classList.contains("on")){clr();k.classList.add("on")}}tm=setTimeout(step,40)};
+      a.onplaying=()=>{t0=performance.now();ms=(isFinite(a.duration)&&a.duration>0?a.duration*1000:ms);step()};
+      a.onended=()=>end2(true);
+      a.onerror=()=>{const m=document.getElementById("armsg");if(m)m.textContent=T_("I could not load the Arabic voice. Check the internet and try again.","تعذّر تحميل الصوت العربي. تأكد من الإنترنت وحاول مرة أخرى.");end2(false)};
+      const pr=a.play();if(pr&&pr.catch)pr.catch(()=>a.onerror&&a.onerror())}catch(e){end2(false)}
+    return true}
   const u=new SpeechSynthesisUtterance(text);u.lang="ar-SA";u.voice=arVoice();u.rate=rate;
   const ms=Math.max(500,(text.replace(DIA,"").length*330+300)/rate);let t0=0,fin=false;
   const step=()=>{if(g!==gen||fin)return;const p=Math.min(.999,(performance.now()-t0)/ms);if(cs.length){const k=cs[Math.min(cs.length-1,Math.floor(p*cs.length))];if(!k.classList.contains("on")){clr();k.classList.add("on")}}tm=setTimeout(step,40)};
