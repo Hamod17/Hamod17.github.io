@@ -1,7 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><title>voice test 2</title><body style="font:16px sans-serif;background:#fff;color:#000"><h3>voice test 2</h3><div id="bt"></div><pre id="out">ready</pre><script>
-var Q=encodeURIComponent("بَطَّة");
-var C=[["CTRL quran mp3","https://verses.quran.com/Alafasy/mp3/001001.mp3"],["G1 googleapis gtx","https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=ar&q="+Q],["G2 google tw-ob","https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q="+Q],["S1 streamelements Zeina","https://api.streamelements.com/kappa/v2/speech?voice=Zeina&text="+Q],["S2 streamelements Hala","https://api.streamelements.com/kappa/v2/speech?voice=Hala&text="+Q],["T1 tts.google tl=ar-SA","https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar-SA&q="+Q]];
-function log(s){document.getElementById("out").textContent+="\n"+s}
-function t(n,u){var a=new Audio();a.onerror=function(){log(n+" ERROR code="+(a.error&&a.error.code))};a.onloadedmetadata=function(){log(n+" METADATA dur="+a.duration)};a.onplaying=function(){log(n+" PLAYING")};a.src=u;var p=a.play();if(p&&p.catch)p.catch(function(e){log(n+" rejected: "+e.name)})}
-C.forEach(function(c){var b=document.createElement("button");b.textContent=c[0];b.onclick=function(){t(c[0],c[1])};document.getElementById("bt").appendChild(b);document.getElementById("bt").appendChild(document.createElement("br"))});
-</script>
