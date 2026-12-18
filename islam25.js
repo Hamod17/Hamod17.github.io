@@ -24,8 +24,8 @@ function begin(id){
   stopRec();clearMarks(id);
   var R=SR(),el=document.getElementById(id);if(!el)return;
   if(!R){show(id,T_("This browser cannot listen to you. Open the game in Google Chrome or Microsoft Edge to use the microphone.","هذا المتصفح لا يستطيع الاستماع. افتح اللعبة في جوجل كروم أو مايكروسوفت إيدج."));return}
-  var nW=el.querySelectorAll(".w").length,acc="",cur="",err="",wantStop=false,finished=false,t0=Date.now(),maxMs=Math.min(60000,12000+nW*2500),silT=0,tm=0,r=null,ev=[],best="";
-  var S={stop:function(){wantStop=true;try{r&&r.stop()}catch(e){}},abort:function(){wantStop=true;finished=true;clearTimeout(tm);clearTimeout(silT);try{r&&r.abort()}catch(e){}}};
+  var nW=el.querySelectorAll(".w").length,acc="",cur="",err="",wantStop=false,finished=false,t0=Date.now(),maxMs=Math.min(60000,12000+nW*2500),silT=0,tm=0,r=null,ev=[],best="",tries=0;
+  var S={stop:function(){ev.push("stop");wantStop=true;try{r&&r.stop()}catch(e){}},abort:function(){ev.push("abort");wantStop=true;finished=true;clearTimeout(tm);clearTimeout(silT);try{r&&r.abort()}catch(e){}}};
   REC=S;CUR=id;
   function live(){show(id,'<div style="font-size:2rem">🎧</div>'+T_("I am listening… read the verse. Press the button when you finish.","أنا أستمع… اقرأ الآية. اضغط الزر عندما تنتهي.")+(cur.trim()?'<div class="is-s" style="direction:rtl">'+eh(cur.trim())+'</div>':''))}
   live();setBtn(id,true);
@@ -34,7 +34,7 @@ function begin(id){
     r=new R();r.lang="ar-SA";r.continuous=true;r.interimResults=true;r.maxAlternatives=1;cur="";
     r.onresult=function(e){var s2="";for(var k=0;k<e.results.length;k++)s2+=" "+e.results[k][0].transcript;cur=s2;err="";ev.push("result");if(nb(s2).length>=nb(best).length)best=s2;live();clearTimeout(silT);silT=setTimeout(function(){S.stop()},6000)};
     r.onerror=function(e){err=(e&&e.error)||"error";ev.push("error:"+err);if(err==="not-allowed"||err==="service-not-allowed"||err==="network"||err==="audio-capture"||err==="language-not-supported")wantStop=true};
-    r.onend=function(){ev.push("end");if(finished)return;acc+=" "+cur;cur="";if(!wantStop&&Date.now()-t0<maxMs){setTimeout(function(){if(!finished&&!wantStop){try{start()}catch(x){fin()}}else fin()},120);return}fin()};
+    r.onend=function(){ev.push("end");if(finished)return;acc+=" "+cur;cur="";if(!nb(acc).length&&!nb(best).length&&tries<6&&Date.now()-t0<maxMs&&(err==="aborted"||(wantStop&&Date.now()-t0<2500))&&err!=="not-allowed"&&err!=="network"&&err!=="audio-capture"){tries++;wantStop=false;err="";setTimeout(function(){if(!finished){try{start()}catch(x){fin()}}},400);return}if(!wantStop&&Date.now()-t0<maxMs){setTimeout(function(){if(!finished&&!wantStop){try{start()}catch(x){fin()}}else fin()},120);return}fin()};
     ev.push("start");try{r.start()}catch(e){err=err||"start";fin()}
   }
   tm=setTimeout(function(){S.stop()},maxMs);
