@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset="utf-8"><title>voice test</title><body style="font:16px sans-serif;background:#fff;color:#000"><h3>voice test</h3><button id="b1" onclick="t('A plain',U,0)">A plain</button> <button id="b2" onclick="t('B referrerPolicy',U,1)">B nref</button> <button id="b3" onclick="t('C gtx',U2,0)">C gtx</button> <button id="b4" onclick="t('D tw-ob+nref+gtx',U2,1)">D gtx nref</button> <button id="b5" onclick="f()">E fetch</button><pre id="out">ready</pre><script>
+var U="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q="+encodeURIComponent("بَطَّة");
+var U2="https://translate.google.com/translate_tts?ie=UTF-8&client=gtx&tl=ar&q="+encodeURIComponent("بَطَّة");
+function log(s){document.getElementById("out").textContent+="\n"+s}
+function t(n,u,nr){var a=new Audio();if(nr)a.referrerPolicy="no-referrer";a.onerror=function(){log(n+" ERROR code="+(a.error&&a.error.code)+" msg="+(a.error&&a.error.message))};a.onloadedmetadata=function(){log(n+" METADATA dur="+a.duration)};a.onplaying=function(){log(n+" PLAYING")};a.src=u;var p=a.play();if(p&&p.catch)p.catch(function(e){log(n+" play() rejected: "+e.name+" "+e.message)});log(n+" started")}
+function f(){fetch(U,{referrerPolicy:"no-referrer"}).then(function(r){log("E fetch status "+r.status+" type "+r.type);return r.blob()}).then(function(b){log("E blob "+b.size)}).catch(function(e){log("E fetch fail "+e)})}
+</script>
