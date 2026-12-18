@@ -24,21 +24,33 @@ function begin(id){
   stopRec();clearMarks(id);
   var R=SR(),el=document.getElementById(id);if(!el)return;
   if(!R){show(id,T_("This browser cannot listen to you. Open the game in Google Chrome or Microsoft Edge to use the microphone.","هذا المتصفح لا يستطيع الاستماع. افتح اللعبة في جوجل كروم أو مايكروسوفت إيدج."));return}
-  var nW=el.querySelectorAll(".w").length,fin="",interim="",denied=false,done=false,tm=0;
-  var r=new R();REC=r;CUR=id;r.lang="ar-SA";r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
-  show(id,'<div style="font-size:2rem">🎧</div>'+T_("I am listening… read the verse, then press the button again.","أنا أستمع… اقرأ الآية ثم اضغط الزر مرة أخرى."));
-  setBtn(id,true);
-  r.onresult=function(e){var f="",i2="";for(var k=0;k<e.results.length;k++){var t=e.results[k][0].transcript;if(e.results[k].isFinal)f+=" "+t;else i2+=" "+t}fin=f;interim=i2};
-  r.onerror=function(e){if(e&&(e.error==="not-allowed"||e.error==="service-not-allowed"))denied=true};
-  r.onend=function(){if(done)return;done=true;clearTimeout(tm);if(REC===r){REC=null;CUR=null}setBtn(id,false);judge(id,(fin+" "+interim).trim(),denied)};
-  tm=setTimeout(function(){try{r.stop()}catch(e){}},Math.min(45000,8000+nW*2200));
-  try{r.start()}catch(e){try{r.onend()}catch(x){}}
+  var nW=el.querySelectorAll(".w").length,acc="",cur="",err="",wantStop=false,finished=false,t0=Date.now(),maxMs=Math.min(60000,12000+nW*2500),silT=0,tm=0,r=null;
+  var S={stop:function(){wantStop=true;try{r&&r.stop()}catch(e){}},abort:function(){wantStop=true;finished=true;clearTimeout(tm);clearTimeout(silT);try{r&&r.abort()}catch(e){}}};
+  REC=S;CUR=id;
+  function live(){show(id,'<div style="font-size:2rem">🎧</div>'+T_("I am listening… read the verse. Press the button when you finish.","أنا أستمع… اقرأ الآية. اضغط الزر عندما تنتهي.")+(cur.trim()?'<div class="is-s" style="direction:rtl">'+eh(cur.trim())+'</div>':''))}
+  live();setBtn(id,true);
+  function fin(){if(finished)return;finished=true;clearTimeout(tm);clearTimeout(silT);if(REC===S){REC=null;CUR=null}setBtn(id,false);judge(id,(acc+" "+cur).trim(),err)}
+  function start(){
+    r=new R();r.lang="ar-SA";r.continuous=true;r.interimResults=true;r.maxAlternatives=1;cur="";
+    r.onresult=function(e){var s2="";for(var k=0;k<e.results.length;k++)s2+=" "+e.results[k][0].transcript;cur=s2;err="";live();clearTimeout(silT);silT=setTimeout(function(){S.stop()},3500)};
+    r.onerror=function(e){err=(e&&e.error)||"error";if(err==="not-allowed"||err==="service-not-allowed"||err==="network"||err==="audio-capture"||err==="language-not-supported")wantStop=true};
+    r.onend=function(){if(finished)return;acc+=" "+cur;cur="";if(!wantStop&&Date.now()-t0<maxMs){setTimeout(function(){if(!finished&&!wantStop){try{start()}catch(x){fin()}}else fin()},120);return}fin()};
+    try{r.start()}catch(e){err=err||"start";fin()}
+  }
+  tm=setTimeout(function(){S.stop()},maxMs);
+  start();
 }
-function judge(id,heard,denied){
+function judge(id,heard,err){
   var el=document.getElementById(id);if(!el)return;
-  if(denied){show(id,T_("I need permission to use the microphone. Allow it in your browser and try again.","أحتاج إذن الميكروفون. اسمح به في المتصفح ثم حاول من جديد."));return}
   var n=[].slice.call(nb(heard));
-  if(!n.length){show(id,T_("I did not hear anything. Press the microphone button and read a little louder.","لم أسمع شيئاً. اضغط زر الميكروفون واقرأ بصوت أعلى."));return}
+  if(!n.length){
+    var m;
+    if(err==="not-allowed"||err==="service-not-allowed")m=T_("I need permission to use the microphone. Allow it in your browser and try again.","أحتاج إذن الميكروفون. اسمح به في المتصفح ثم حاول من جديد.");
+    else if(err==="audio-capture")m=T_("I cannot find a microphone on this device. Plug one in and try again.","لا أجد ميكروفوناً في هذا الجهاز. وصّل ميكروفوناً وحاول من جديد.");
+    else if(err==="network"||err==="language-not-supported")m=T_("The listening service does not work in this app or browser. Please open the game website in Google Chrome or Microsoft Edge.","خدمة الاستماع لا تعمل في هذا التطبيق أو المتصفح. افتح موقع اللعبة في جوجل كروم أو مايكروسوفت إيدج.");
+    else if(heard.trim())m=T_("I heard something, but it was not Arabic letters:","سمعت شيئاً لكنه ليس حروفاً عربية:")+' '+eh(heard);
+    else m=T_("I did not hear anything. Press the microphone button and read a little louder.","لم أسمع شيئاً. اضغط زر الميكروفون واقرأ بصوت أعلى.")+(err&&err!=="no-speech"&&err!=="aborted"?'<div class="is-s">('+eh(err)+')</div>':'');
+    show(id,m);return}
   var spans=[].slice.call(el.querySelectorAll(".w .c")),T=[],TI=[];
   spans.forEach(function(s,i){var b=nb(s.textContent);for(var k=0;k<b.length;k++){T.push(b[k]);TI.push(i)}});
   if(!T.length)return;
