@@ -14,7 +14,9 @@ window.araReadMe=function(){
     var d=document.createElement("div");d.className="center";d.style.marginTop="6px";
     d.innerHTML='<button class="btn" onclick="araMic(\'en-US\')">🎤 '+T_("Speak English","تكلّم بالإنجليزية")+'</button> <button class="btn" onclick="araMic(\'ar-SA\')">🎤 '+T_("Speak Arabic","تكلّم بالعربية")+'</button><p id="arrm-mic" class="ar-s" style="margin:6px 0 0"></p>';
     row.parentNode.insertBefore(d,row.nextSibling)}catch(e){}};
+var origMic=window.araMic;
 window.araMic=function(lang){
+  if(typeof lang==="number"&&origMic)return origMic.apply(this,arguments);
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){msg(T_("Talking is not supported in this browser. Try Chrome, Edge or Safari, or type your words.","الكلام غير مدعوم في هذا المتصفح. جرّب كروم أو إيدج أو سفاري، أو اكتب كلماتك."));return}
   stopRec();try{window.araSayStop()}catch(e){}
