@@ -20,12 +20,22 @@ if(NA)window.Audio.prototype=NA.prototype;
 var au=null;
 function halt(){try{if(au){au.onended=au.onerror=null;au.pause();au=null}}catch(e){}}
 var os=window.araSayS,ostop=window.araSayStop;
+function play(id,fb){
+  halt();try{ostop&&ostop()}catch(e){}
+  var a=new Audio(RB+id+".mp3");au=a;
+  var p=a.play();if(p&&p.catch)p.catch(function(){if(au===a){au=null;try{fb&&fb()}catch(e){}}});
+}
 window.araSayS=function(t){
   var args=arguments,id=map()[nz(t)];
   if(!id)return os&&os.apply(this,args);
-  halt();try{ostop&&ostop()}catch(e){}
-  var a=new Audio(RB+id+".mp3");au=a;
-  var p=a.play();if(p&&p.catch)p.catch(function(){if(au===a){au=null;try{os&&os.apply(null,args)}catch(e){}}});
+  play(id,function(){os&&os.apply(null,args)});
+};
+var osw=window.araSayWord;
+window.araSayWord=function(i,r){
+  var args=arguments,w=null,id=0;
+  try{w=EDU.arabic.W[i];id=w&&map()[nz(w[0])]}catch(e){}
+  if(!id)return osw&&osw.apply(this,args);
+  play(id,function(){osw&&osw.apply(null,args)});
 };
 window.araSayStop=function(){halt();return ostop&&ostop.apply(this,arguments)};
 }catch(err){console.error("sheikh28 failed",err)}})();
