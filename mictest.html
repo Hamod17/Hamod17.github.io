@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Microphone test</title>
+<style>body{font-family:sans-serif;margin:0;padding:16px;background:#f4f7ff;color:#123}button{font-size:20px;padding:16px 20px;margin:6px 0;width:100%;border:0;border-radius:14px;background:#1e6fe0;color:#fff}#log{white-space:pre-wrap;background:#fff;border-radius:12px;padding:12px;font-size:15px;line-height:1.5;margin-top:10px}.ok{color:#087f23}.bad{color:#c62828;font-weight:bold}</style></head><body>
+<h2>Microphone test</h2>
+<p>Press the blue button, then say a word in Arabic or English clearly for 6 seconds. Then send me a screenshot or the text below.</p>
+<button id="go">Start the test</button>
+<div id="log"></div>
+<script>
+var L=document.getElementById("log"),t0=Date.now();
+function log(m,c){var d=document.createElement("div");if(c)d.className=c;d.textContent=((Date.now()-t0)/1000).toFixed(1)+"s  "+m;L.appendChild(d)}
+log("Browser: "+navigator.userAgent);
+log("Secure page (https): "+window.isSecureContext,window.isSecureContext?"ok":"bad");
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+log("Speech recognition available: "+!!SR,SR?"ok":"bad");
+log("Microphone API available: "+!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia),(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)?"ok":"bad");
+if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:"microphone"}).then(function(p){log("Microphone permission for this site: "+p.state,p.state==="granted"?"ok":(p.state==="denied"?"bad":""))}).catch(function(){})}
+function step2(){
+ if(!SR){log("STOP: this browser has no speech recognition.","bad");return}
+ var r=new SR();r.lang="ar-SA";r.interimResults=true;r.maxAlternatives=3;r.continuous=false;
+ ["start","audiostart","soundstart","speechstart","speechend","soundend","audioend","nomatch","end"].forEach(function(n){r.addEventListener(n,function(){log("event: "+n,n==="speechstart"?"ok":"")})});
+ r.onerror=function(e){log("ERROR: "+e.error+(e.message?" ("+e.message+")":""),"bad")};
+ r.onresult=function(e){var s=[];for(var i=0;i<e.results.length;i++)for(var j=0;j<e.results[i].length;j++)s.push(e.results[i][j].transcript+(e.results[i].isFinal?" [final]":""));log("HEARD: "+s.join(" | "),"ok")};
+ log("Step 2: speech recognition (Arabic). Speak now...");
+ try{r.start()}catch(e){log("start failed: "+e,"bad")}
+ setTimeout(function(){try{r.stop()}catch(e){}log("Test finished. Send me this page.")},8000);
+}
+document.getElementById("go").onclick=function(){
+ log("Step 1: asking for the microphone...");
+ if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){step2();return}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+  log("Microphone opened OK","ok");
+  var max=0,ac,an,buf,iv;
+  try{ac=new (window.AudioContext||window.webkitAudioContext)();var src=ac.createMediaStreamSource(s);an=ac.createAnalyser();src.connect(an);buf=new Uint8Array(an.fftSize);
+   iv=setInterval(function(){an.getByteTimeDomainData(buf);for(var i=0;i<buf.length;i++){var v=Math.abs(buf[i]-128);if(v>max)max=v}},50)}catch(e){log("level meter failed: "+e)}
+  log("Say something loud for 3 seconds...");
+  setTimeout(function(){clearInterval(iv);s.getTracks().forEach(function(t){t.stop()});try{ac.close()}catch(e){}
+   log("Loudest sound level heard: "+max+" (above 5 means the mic hears you)",max>5?"ok":"bad");
+   setTimeout(step2,800)},3000);
+ }).catch(function(e){log("Microphone BLOCKED: "+e.name+" - "+e.message,"bad");step2()});
+};
+</script></body></html>
